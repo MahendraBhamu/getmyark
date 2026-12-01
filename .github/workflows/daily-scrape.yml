@@ -1,0 +1,50 @@
+name: Daily MyArk Opportunity Scraper
+
+on:
+  schedule:
+    # Runs daily at 00:00 UTC (05:30 AM IST)
+    - cron: '0 0 * * *'
+  workflow_dispatch: # Allows manual trigger from GitHub Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  scrape-and-publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Python scraper dependencies
+        run: |
+          pip install -r requirements-scraper.txt
+          playwright install chromium
+
+      - name: Run discovery scraper & AI enrichment
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NVIDIA_MODEL: minimaxai/minimax-m3.1-flash
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python scripts/schedule_discovery.py --once --deep
+          python scripts/import_pending_scans.py --min-tier high --clear-pending
+          node scripts/generate-seo.mjs
+
+      - name: Commit and push updated catalog
+        run: |
+          git config --global user.name "MyArk Bot"
+          git config --global user.email "bot@getmyark.com"
+          git add src/data/opportunities.json src/data/pending-scans.json src/data/scan-report.json public/sitemap.xml public/robots.txt scripts/output/
+          git diff --staged --quiet || (git commit -m "chore: daily opportunity scan & SEO update" && git push)

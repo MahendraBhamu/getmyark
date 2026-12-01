@@ -1,6 +1,6 @@
 """
-Optional Gemini AI verification & structured extraction for MyArk.
-Activated automatically when GEMINI_API_KEY (or GOOGLE_API_KEY) is set.
+Optional AI verification & structured extraction for MyArk.
+Supports NVIDIA NIM API (NVIDIA_API_KEY) and Gemini API (GEMINI_API_KEY / GOOGLE_API_KEY).
 Falls back cleanly to the deterministic rule engine if no key is set or on API errors.
 """
 
@@ -21,6 +21,8 @@ except Exception:
     from urllib import request as urlrequest
 
 DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+DEFAULT_NVIDIA_MODEL = os.environ.get("NVIDIA_MODEL", "minimaxai/minimax-m3.1-flash")
+NVIDIA_ENDPOINT = "https://integrate.api.nvidia.com/v1/chat/completions"
 
 VALID_CATEGORIES = [
     "scholarships",
@@ -32,6 +34,7 @@ VALID_CATEGORIES = [
     "film_auditions",
     "foreign_exchanges",
     "creative_writing",
+    "sports_wellness",
 ]
 
 _RESPONSE_SCHEMA = {
@@ -96,8 +99,22 @@ def get_api_key() -> str:
     return _read_dotenv_value(("GEMINI_API_KEY", "GOOGLE_API_KEY"))
 
 
+def get_nvidia_api_key() -> str:
+    env_val = (os.environ.get("NVIDIA_API_KEY") or "").strip()
+    if env_val:
+        return env_val
+    return _read_dotenv_value(("NVIDIA_API_KEY",))
+
+
+def get_nvidia_model() -> str:
+    env_val = (os.environ.get("NVIDIA_MODEL") or "").strip()
+    if env_val:
+        return env_val
+    return _read_dotenv_value(("NVIDIA_MODEL",)) or DEFAULT_NVIDIA_MODEL
+
+
 def gemini_available() -> bool:
-    return bool(get_api_key())
+    return bool(get_nvidia_api_key() or get_api_key())
 
 
 def _post_gemini(payload: dict, api_key: str, model: str, timeout: int = 25) -> dict | None:
@@ -136,10 +153,78 @@ def _post_gemini(payload: dict, api_key: str, model: str, timeout: int = 25) -> 
     return None
 
 
+def _parse_json_object(text: str) -> dict | None:
+    if not text:
+        return None
+    cleaned = text.strip()
+    if cleaned.startswith("```"):
+        cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
+        cleaned = re.sub(r"\s*```$", "", cleaned)
+    try:
+        data = json.loads(cleaned)
+        return data if isinstance(data, dict) else None
+    except Exception:
+        match = re.search(r"\{[\s\S]*\}", cleaned)
+        if not match:
+            return None
+        try:
+            data = json.loads(match.group(0))
+            return data if isinstance(data, dict) else None
+        except Exception:
+            return None
+
+
+def _post_nvidia(prompt: str, api_key: str, model: str, timeout: int = 30) -> dict | None:
+    payload = {
+        "model": model,
+        "messages": [
+            {
+                "role": "system",
+                "content": (
+                    "You are a precise JSON extraction engine. Return ONLY a single valid JSON object "
+                    "matching the requested keys, with no markdown or commentary."
+                ),
+            },
+            {"role": "user", "content": prompt},
+        ],
+        "temperature": 0.1,
+        "max_tokens": 900,
+    }
+    body = json.dumps(payload).encode("utf-8")
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {api_key}",
+    }
+
+    for attempt in range(2):
+        try:
+            if _HAS_REQUESTS:
+                resp = requests.post(NVIDIA_ENDPOINT, data=body, headers=headers, timeout=timeout)
+                if resp.status_code == 429 and attempt == 0:
+                    time.sleep(1.5)
+                    continue
+                if resp.status_code >= 400:
+                    return None
+                raw = resp.json()
+            else:
+                req = urlrequest.Request(NVIDIA_ENDPOINT, data=body, headers=headers, method="POST")
+                with urlrequest.urlopen(req, timeout=timeout) as resp:
+                    raw = json.loads(resp.read().decode("utf-8"))
+            content = raw["choices"][0]["message"]["content"]
+            return _parse_json_object(content)
+        except Exception:
+            if attempt == 0:
+                time.sleep(0.8)
+                continue
+            return None
+    return None
+
+
 def analyze_opportunity(title: str, url: str, page_text: str, organizer: str = "", model: str = DEFAULT_MODEL) -> dict | None:
-    """Ask Gemini to verify K-12 relevance, open status, and extract structured fields."""
+    """Verify K-12 relevance, open status, and extract structured fields via NVIDIA NIM or Gemini."""
+    nv_key = get_nvidia_api_key()
     api_key = get_api_key()
-    if not api_key or not page_text or len(page_text.strip()) < 80:
+    if (not nv_key and not api_key) or not page_text or len(page_text.strip()) < 80:
         return None
 
     today = datetime.now(timezone.utc).strftime("%d %B %Y")
@@ -148,7 +233,7 @@ def analyze_opportunity(title: str, url: str, page_text: str, organizer: str = "
     prompt = (
         f"Today is {today}. You are verifying a discovered web page for MyArk, an Indian K-12 "
         f"(Class 1-12) student opportunities directory (olympiads, scholarships, hackathons, science fairs, "
-        f"debates/MUNs, arts/dance/music/film contests, foreign exchange programs).\n\n"
+        f"debates/MUNs, arts/dance/music/film contests, sports & wellness programs, foreign exchanges).\n\n"
         f"Source Organizer: {organizer or 'Unknown'}\n"
         f"Discovered Title: {title}\n"
         f"URL: {url}\n\n"
@@ -162,8 +247,20 @@ def analyze_opportunity(title: str, url: str, page_text: str, organizer: str = "
         "3. Extract ONLY facts stated in the text. Use empty string '' for unknown deadline/prize/gradeRange, "
         "empty array [] for unknown grades, and -1 for unknown feeAmount (0 if explicitly free).\n"
         "4. Format deadline as 'DD Month YYYY' (e.g. '15 December 2026') when known.\n"
-        "5. Provide 2-3 concise eligibilitySummary bullets and 2-3 pipeline steps."
+        "5. Provide 2-3 concise eligibilitySummary bullets and 2-3 pipeline steps.\n"
+        f"6. category MUST be one of: {', '.join(VALID_CATEGORIES)}.\n"
+        "7. Return JSON with exact keys: isSchoolOpportunity (bool), isOpenOrUpcoming (bool), rejectReason (str), "
+        "cleanTitle (str), category (str), deadline (str), grades (int[]), gradeRange (str), feeAmount (int), "
+        "prize (str), eligibilitySummary (str[]), pipeline (str[]), confidence (int 0-100)."
     )
+
+    if nv_key:
+        nv_data = _post_nvidia(prompt, nv_key, model=get_nvidia_model())
+        if nv_data:
+            return nv_data
+
+    if not api_key:
+        return None
 
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
@@ -179,12 +276,9 @@ def analyze_opportunity(title: str, url: str, page_text: str, organizer: str = "
         return None
     try:
         text = raw["candidates"][0]["content"]["parts"][0]["text"]
-        data = json.loads(text)
-        if isinstance(data, dict):
-            return data
+        return _parse_json_object(text)
     except Exception:
         return None
-    return None
 
 
 def apply_gemini_result(cand: dict, ai: dict) -> dict:
