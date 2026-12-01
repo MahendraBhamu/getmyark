@@ -22,13 +22,15 @@ php artisan install:api
 ```
 Copy the files from `backend/` in this repo into `~/myark-api/`:
 - `backend/app/Models/*` → `app/Models/`
+- `backend/app/Console/Commands/*` → `app/Console/Commands/`
 - `backend/app/Http/Controllers/Api/*` → `app/Http/Controllers/Api/`
 - `backend/database/migrations/*` → `database/migrations/`
 - `backend/routes/api.php` → `routes/api.php`
+- `backend/deploy.sh` → `deploy.sh`
 
 Configure `.env` in `~/myark-api/.env`:
 ```env
-APP_URL=https://api.myark.in
+APP_URL=https://api.getmyark.com
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
@@ -41,20 +43,35 @@ Create an admin user via `php artisan tinker`:
 ```php
 \App\Models\User::create([
   'name' => 'MyArk Admin',
-  'email' => 'admin@myark.in',
+  'email' => 'admin@getmyark.com',
   'password' => bcrypt('YOUR_STRONG_PASSWORD'),
 ]);
 ```
 
 ---
 
-## 3. Point Subdomain `api.myark.in` & Build Frontend
-1. In Hostinger hPanel → **Domains → Subdomains**, create `api.myark.in` pointing its document root to `~/myark-api/public`.
-2. In your local repo, create `.env.production`:
+## 3. Auto-Create & Auto-Update MySQL on Deployment
+Run `deploy.sh` on every Hostinger deployment (or in Hostinger's post-deploy hook):
+```bash
+bash ~/myark-api/deploy.sh ~/myark-api ~/getmyark/src/data/opportunities.json
+```
+This automatically:
+1. Runs `php artisan migrate --force` (auto-creates/updates all MySQL tables).
+2. Runs `php artisan myark:sync-catalog` (upserts every new or modified listing from `opportunities.json` into MySQL without overwriting live view/apply/share counts).
+
+---
+
+## 4. Point Subdomain `api.getmyark.com` & Build Frontend
+1. In Hostinger hPanel → **Domains → Subdomains**, create `api.getmyark.com` pointing its document root to `~/myark-api/public`.
+2. In your repo/Hostinger build environment, set:
    ```env
-   VITE_API_BASE_URL=https://api.myark.in/api
+   VITE_API_BASE_URL=https://api.getmyark.com/api
    ```
 3. Run `npm run build` and upload `dist/*` to `public_html/`.
+4. In GitHub Repo **Settings → Secrets → Actions**, add:
+   - `MYARK_API_URL=https://api.getmyark.com/api`
+   - `MYARK_SCRAPER_TOKEN=<same token as ~/myark-api/.env>`
+   so `daily-scrape.yml` automatically syncs new/updated opportunities into MySQL every day.
 
 ---
 

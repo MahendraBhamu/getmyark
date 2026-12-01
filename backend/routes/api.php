@@ -12,8 +12,9 @@ Route::post('/opportunities/{slug}/track', [OpportunityController::class, 'track
     ->middleware('throttle:60,1');
 Route::post('/submissions', [SubmissionController::class, 'store']);
 
-// Python Scraper Ingest (protected by X-Scraper-Token header)
+// Python Scraper Ingest & Catalog Sync (protected by X-Scraper-Token header)
 Route::post('/scraper/ingest', [ScraperController::class, 'ingest']);
+Route::post('/scraper/sync-catalog', [ScraperController::class, 'syncCatalog']);
 
 // Admin Auth
 Route::post('/admin/login', [AuthController::class, 'login']);
