@@ -115,10 +115,6 @@ export default function AboutPage({
       {/* Hero Section */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:pt-12 sm:pb-16">
         <div className="relative overflow-hidden rounded-[2rem] bg-ink text-white p-7 sm:p-12 border border-white/10">
-          <div
-            className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full opacity-25 blur-3xl"
-            style={{ background: 'radial-gradient(circle, #38bdf8 0%, transparent 70%)' }}
-          />
           <div className="relative max-w-3xl space-y-5">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold tracking-wider uppercase text-myark-subtle">
               <Sparkles className="w-3.5 h-3.5" />

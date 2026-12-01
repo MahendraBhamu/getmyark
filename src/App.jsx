@@ -183,6 +183,7 @@ export default function App() {
   const [isWellnessOpen, setIsWellnessOpen] = useState(false);
   const [isBookmarksOpen, setIsBookmarksOpen] = useState(false);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
+  const [bookmarkToast, setBookmarkToast] = useState(null);
 
   const rememberGrade = (grade) => {
     setSelectedGrade(grade);
@@ -377,10 +378,23 @@ export default function App() {
 
   // Handle Bookmark Toggle
   const toggleBookmark = (id) => {
-    setBookmarkedIds((prev) => 
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+    setBookmarkedIds((prev) => {
+      const exists = prev.includes(id);
+      const next = exists ? prev.filter((item) => item !== id) : [...prev, id];
+      setBookmarkToast(
+        exists
+          ? { text: 'Removed from shortlist', action: false }
+          : { text: `Saved to shortlist (${next.length} saved)`, action: true }
+      );
+      return next;
+    });
   };
+
+  useEffect(() => {
+    if (!bookmarkToast) return;
+    const t = setTimeout(() => setBookmarkToast(null), 3000);
+    return () => clearTimeout(t);
+  }, [bookmarkToast]);
 
   const clearAllBookmarks = () => {
     setBookmarkedIds([]);
@@ -656,6 +670,20 @@ export default function App() {
     return opportunities.filter((item) => bookmarkedIds.includes(item.id));
   }, [opportunities, bookmarkedIds]);
 
+  const spotlightItems = useMemo(() => {
+    return opportunities
+      .filter((item) => {
+        const days = getDaysRemaining(item.scannedDeadline || item.deadline);
+        if (days !== null && days < 0) return false;
+        if (selectedGrade !== 'all') {
+          const grades = Array.isArray(item.eligibleGrades) ? item.eligibleGrades : [];
+          if (!grades.includes(Number(selectedGrade))) return false;
+        }
+        return item.featured || isOpportunityClosingSoon(item);
+      })
+      .slice(0, 3);
+  }, [opportunities, selectedGrade]);
+
   if (isAdminRoute) {
     return (
       <Suspense
@@ -697,14 +725,18 @@ export default function App() {
       ) : (
         <>
       <Hero
-        totalCount={opportunities.length}
+        totalCount={categoryCounts.all ?? opportunities.length}
         selectedCategory={selectedCategory}
         setSelectedCategory={selectCategory}
         selectedGrade={selectedGrade}
+        onSelectGrade={rememberGrade}
         onOpenChecker={() => setIsCheckerOpen(true)}
+        categoryCounts={categoryCounts}
+        spotlightItems={spotlightItems}
+        onSelectOpportunity={openOpportunity}
       />
 
-      <section id="explore-section" className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pb-24 lg:pb-12">
+      <section id="explore-section" className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 pb-24 lg:pb-12">
         <div className="mb-5 lg:hidden">
           <ChildClassBar
             selectedGrade={selectedGrade}
@@ -906,6 +938,43 @@ export default function App() {
               </div>
             )}
 
+            {selectedCategory === 'all' &&
+              !searchQuery.trim() &&
+              activeSegment === 'all' &&
+              spotlightItems.length > 0 && (
+                <div className="p-4 rounded-2xl bg-white border border-ink/8 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-ink/55">
+                      Handpicked for {selectedGrade !== 'all' ? `Class ${selectedGrade}` : 'Students & Parents'}
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() => setActiveSegment('closing')}
+                      className="text-xs font-semibold text-myark hover:underline cursor-pointer"
+                    >
+                      See closing soon
+                    </button>
+                  </div>
+                  <div className="flex sm:grid sm:grid-cols-3 gap-2.5 overflow-x-auto scrollbar-none pb-0.5">
+                    {spotlightItems.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => openOpportunity(item)}
+                        className="shrink-0 w-[220px] sm:w-auto text-left p-3 rounded-xl bg-surface border border-ink/8 hover:border-myark/40 transition-colors cursor-pointer space-y-1"
+                      >
+                        <div className="text-xs font-bold text-ink line-clamp-1">
+                          {item.shortTitle || item.title}
+                        </div>
+                        <div className="text-[11px] text-ink/55 truncate">
+                          {item.gradeRange} · {item.deadline}
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
             {filteredOpportunities.length === 0 ? (
               <div className="py-16 text-center max-w-sm mx-auto space-y-3">
                 <h3 className="font-display text-xl font-semibold text-ink">
@@ -1043,6 +1112,24 @@ export default function App() {
         onOpenAbout={openAbout}
         onOpenAdmin={openAdmin}
       />
+
+      {bookmarkToast && (
+        <div className="fixed bottom-20 lg:bottom-5 left-4 right-4 sm:left-auto sm:right-5 z-50 bg-ink text-white px-4 py-2.5 rounded-2xl shadow-lg flex items-center justify-between sm:justify-start gap-3 text-xs font-semibold animate-fade-in">
+          <span>{bookmarkToast.text}</span>
+          {bookmarkToast.action && (
+            <button
+              type="button"
+              onClick={() => {
+                setBookmarkToast(null);
+                setIsBookmarksOpen(true);
+              }}
+              className="text-myark-subtle hover:text-white underline underline-offset-2 cursor-pointer"
+            >
+              View shortlist
+            </button>
+          )}
+        </div>
+      )}
 
     </div>
   );

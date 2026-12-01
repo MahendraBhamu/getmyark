@@ -1,6 +1,6 @@
 import React from 'react';
-import { ArrowRight, Layers } from 'lucide-react';
-import { CategoryGlyph } from '../utils/categoryMarks';
+import { ArrowRight, Calendar, Sparkles } from 'lucide-react';
+import { HeroCategoryIllustration } from '../utils/heroCategoryIllustrations';
 
 const CATEGORIES = [
   { id: 'all', label: 'Everything' },
@@ -16,91 +16,169 @@ const CATEGORIES = [
   { id: 'sports_wellness', label: 'Sports & health' },
 ];
 
+const QUICK_CLASSES = [
+  { label: 'Class 1–5', grade: 4 },
+  { label: 'Class 6–8', grade: 7 },
+  { label: 'Class 9–10', grade: 9 },
+  { label: 'Class 11–12', grade: 11 },
+];
+
 export default function Hero({
   totalCount,
   selectedCategory,
   setSelectedCategory,
   selectedGrade = 'all',
+  onSelectGrade,
   onOpenChecker,
+  categoryCounts = {},
+  spotlightItems = [],
+  onSelectOpportunity,
 }) {
   const remembersClass = selectedGrade !== 'all';
 
   return (
-    <section className="relative overflow-hidden">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-90"
-        aria-hidden="true"
-      >
-        <div className="absolute -top-24 left-1/2 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-myark/10 blur-3xl" />
-        <div className="absolute top-28 -right-16 h-56 w-56 rounded-full bg-myark-subtle/60 blur-3xl" />
-      </div>
+    <section className="relative bg-white border-b border-ink/8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-12 pb-6 sm:pb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          {/* Left: Human Copy + 1-Tap Class Chips */}
+          <div className="lg:col-span-7 space-y-3.5 sm:space-y-5">
+            <div className="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-surface border border-ink/10 text-[11px] sm:text-xs font-semibold text-ink/70">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+              <span>Updated daily from official circulars · Classes 1–12</span>
+            </div>
 
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-8 sm:pb-10">
-        <div className="max-w-3xl space-y-5">
-          <div className="animate-rise space-y-2">
-            <p className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-myark">
-              Myark
+            <h1 className="animate-rise-delay font-display text-[1.75rem] sm:text-5xl font-semibold tracking-tight text-ink leading-[1.12]">
+              Every verified Olympiad, scholarship &amp; stage in one calm place.
+            </h1>
+
+            <p className="animate-rise-late text-sm sm:text-lg text-ink/60 leading-relaxed max-w-xl">
+              {remembersClass
+                ? `Showing Class ${selectedGrade} · ${totalCount} open listings with clear eligibility and direct official links.`
+                : `Browse ${totalCount} school competitions, govt scholarships, and sports trials across India. No ads, no middlemen.`}
             </p>
-            <p className="text-sm sm:text-base font-semibold tracking-[0.04em] text-myark/80">
-              Become Remarkable
-            </p>
+
+            {/* 1-Tap Class Quick Selector */}
+            {onSelectGrade && (
+              <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto scrollbar-none pt-0.5 pb-0.5">
+                <span className="text-[11px] sm:text-xs font-semibold text-ink/45 shrink-0 mr-0.5">
+                  Class:
+                </span>
+                {QUICK_CLASSES.map((qc) => {
+                  const isActive =
+                    (qc.grade === 4 && selectedGrade >= 1 && selectedGrade <= 5) ||
+                    (qc.grade === 7 && selectedGrade >= 6 && selectedGrade <= 8) ||
+                    (qc.grade === 9 && selectedGrade >= 9 && selectedGrade <= 10) ||
+                    (qc.grade === 11 && selectedGrade >= 11 && selectedGrade <= 12);
+                  return (
+                    <button
+                      key={qc.label}
+                      type="button"
+                      onClick={() => onSelectGrade(isActive ? 'all' : qc.grade)}
+                      className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                        isActive
+                          ? 'bg-ink text-white border-ink'
+                          : 'bg-surface text-ink/70 border-ink/10 hover:border-myark/40 hover:text-ink'
+                      }`}
+                    >
+                      {qc.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="animate-rise-late flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+              <button
+                onClick={onOpenChecker}
+                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-myark hover:bg-myark-dark text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors cursor-pointer"
+              >
+                <span>{remembersClass ? `Change Class (${selectedGrade})` : 'Find by exact class'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <a
+                href="#explore-section"
+                className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-semibold text-ink/70 hover:text-ink hover:bg-surface transition-colors"
+              >
+                {remembersClass ? 'See matching list' : 'Browse all open'}
+              </a>
+            </div>
           </div>
 
-          <h1 className="animate-rise-delay font-display text-[2.15rem] sm:text-5xl lg:text-[3.25rem] font-semibold tracking-tight text-ink leading-[1.08]">
-            Find the next olympiad, scholarship, or stage — before the deadline.
-          </h1>
+          {/* Right: Live Weekly Spotlight (desktop; mobile uses compact strip above grid) */}
+          {spotlightItems.length > 0 && (
+            <div className="hidden lg:block lg:col-span-5">
+              <div className="rounded-3xl bg-surface border border-ink/10 p-5 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-myark">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    This Week&apos;s Spotlight
+                  </span>
+                  <span className="text-[11px] font-medium text-ink/45">Official links</span>
+                </div>
 
-          <p className="animate-rise-late text-base sm:text-lg text-ink/60 leading-relaxed max-w-xl">
-            {remembersClass
-              ? `Showing Class ${selectedGrade} · ${totalCount} open listings with class fit and official apply links.`
-              : `${totalCount} olympiads, scholarships, debates, arts, and exchanges for Classes 1–12 — class fit, real deadlines, official links.`}
-          </p>
-
-          <div className="animate-rise-late flex flex-wrap items-center gap-3 pt-1">
-            <button
-              onClick={onOpenChecker}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-myark hover:bg-myark-dark text-white text-sm font-semibold shadow-[0_3px_10px_rgba(27,87,201,0.28)] transition-colors cursor-pointer"
-            >
-              <span>{remembersClass ? 'Change class' : 'Filter by class'}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-            <a
-              href="#explore-section"
-              className="inline-flex items-center gap-2 px-4 py-3 rounded-full text-sm font-semibold text-ink/70 hover:text-ink hover:bg-white/70 transition-colors"
-            >
-              {remembersClass ? 'See matching list' : 'Browse open now'}
-            </a>
-          </div>
+                <div className="space-y-2.5">
+                  {spotlightItems.slice(0, 3).map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => onSelectOpportunity && onSelectOpportunity(item)}
+                      className="w-full text-left p-3.5 rounded-2xl bg-white border border-ink/8 hover:border-myark/40 hover:shadow-xs transition-all cursor-pointer group flex items-start justify-between gap-3"
+                    >
+                      <div className="min-w-0 space-y-1">
+                        <div className="text-sm font-bold text-ink group-hover:text-myark transition-colors truncate">
+                          {item.shortTitle || item.title}
+                        </div>
+                        <div className="flex items-center gap-2 text-[11px] text-ink/55">
+                          <span className="font-semibold text-ink/70">{item.gradeRange}</span>
+                          <span>·</span>
+                          <span className="inline-flex items-center gap-1 truncate">
+                            <Calendar className="w-3 h-3 shrink-0" />
+                            {item.deadline}
+                          </span>
+                        </div>
+                      </div>
+                      <span className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                        {item.feeAmount === 0 ? 'Free' : `₹${item.feeAmount}`}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
 
+        {/* Illustrated Category Cards Strip with Live Counts */}
         <nav
           aria-label="Categories"
-          className="animate-rise-late mt-10 pt-6 border-t border-ink/10 flex items-center gap-2 overflow-x-auto scrollbar-none pb-1"
+          className="animate-rise-late mt-6 sm:mt-9 pt-5 sm:pt-6 border-t border-ink/10 flex items-stretch gap-2.5 sm:gap-3 overflow-x-auto scrollbar-none pb-2"
         >
           {CATEGORIES.map((cat) => {
             const active = selectedCategory === cat.id;
+            const count = cat.id === 'all' ? totalCount : categoryCounts[cat.id];
             return (
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(active && cat.id !== 'all' ? 'all' : cat.id)}
-                className={`shrink-0 inline-flex items-center gap-1.5 pl-2.5 pr-3.5 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer border ${
+                className={`group relative overflow-hidden shrink-0 w-[104px] sm:w-[136px] pt-3 pb-2.5 px-2 sm:px-2.5 rounded-2xl flex flex-col items-center justify-between gap-1 sm:gap-1.5 transition-all cursor-pointer border ${
                   active
-                    ? 'bg-ink text-white border-ink shadow-[0_3px_8px_rgba(15,26,51,0.18)]'
-                    : 'bg-white/90 text-ink/65 border-ink/8 hover:border-ink/18 hover:text-ink hover:bg-white'
+                    ? 'bg-[#E2EEFF] border-myark ring-2 ring-myark/20 shadow-sm -translate-y-0.5'
+                    : 'bg-[#F2F7FF] border-ink/8 hover:border-myark/35 hover:bg-[#EBF3FF] hover:-translate-y-0.5'
                 }`}
               >
-                <span
-                  className={`inline-flex items-center justify-center w-6 h-6 rounded-full ${
-                    active ? 'bg-white/15 text-white' : 'bg-myark-light text-myark'
-                  }`}
-                >
-                  {cat.id === 'all' ? (
-                    <Layers className="w-3.5 h-3.5" />
-                  ) : (
-                    <CategoryGlyph category={cat.id} />
+                <div className="text-center">
+                  <span className="block text-xs sm:text-[13px] font-bold text-ink leading-tight">
+                    {cat.label}
+                  </span>
+                  {typeof count === 'number' && (
+                    <span className="block text-[10px] sm:text-[11px] font-medium text-ink/45 mt-0.5">
+                      {count} open
+                    </span>
                   )}
-                </span>
-                <span>{cat.label}</span>
+                </div>
+                <div className="transition-transform duration-200 group-hover:scale-105 scale-[0.82] sm:scale-100 -my-1 sm:my-0">
+                  <HeroCategoryIllustration category={cat.id} />
+                </div>
               </button>
             );
           })}

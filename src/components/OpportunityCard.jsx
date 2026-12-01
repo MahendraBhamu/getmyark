@@ -45,34 +45,28 @@ export default function OpportunityCard({
       className={`group relative bg-white border rounded-2xl transition-all duration-200 cursor-pointer overflow-hidden ${
         closed
           ? 'border-ink/6 opacity-75 shadow-none'
-          : 'border-ink/8 shadow-[0_3px_10px_rgba(21,36,31,0.06)] hover:shadow-[0_8px_22px_rgba(21,36,31,0.1)] hover:border-ink/14'
+          : status.tone === 'urgent'
+            ? 'border-ink/10 border-l-4 border-l-rose-500 shadow-[0_2px_8px_rgba(21,36,31,0.05)] hover:shadow-[0_8px_22px_rgba(21,36,31,0.1)]'
+            : 'border-ink/8 shadow-[0_2px_8px_rgba(21,36,31,0.04)] hover:shadow-[0_8px_22px_rgba(21,36,31,0.1)] hover:border-myark/30'
       }`}
     >
-      <div className="p-5 sm:p-5 space-y-3.5">
+      <div className="p-4 sm:p-5 space-y-3">
         <div className="flex items-start gap-3">
           <CategoryMark category={item.category} size="lg" />
 
-          <div className="min-w-0 flex-1 space-y-2">
+          <div className="min-w-0 flex-1 space-y-1.5">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-myark-light text-myark">
-                {categoryLabel}
-              </span>
-              {item.organizerType === 'Government' && (
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-ink/5 text-ink/60">
-                  Government
-                </span>
-              )}
               {isFree && (
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-100">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200/70">
                   Free
                 </span>
               )}
               <span
-                className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
                   status.tone === 'urgent'
-                    ? 'bg-rose-50 text-rose-700 border border-rose-100'
+                    ? 'bg-rose-50 text-rose-700 border border-rose-200/80'
                     : status.tone === 'open'
-                      ? 'bg-emerald-50 text-emerald-800 border border-emerald-100'
+                      ? 'bg-emerald-50 text-emerald-800 border border-emerald-200/70'
                       : status.tone === 'fresh'
                         ? 'bg-myark-light text-myark'
                         : 'bg-ink/5 text-ink/45'
@@ -82,10 +76,13 @@ export default function OpportunityCard({
               </span>
             </div>
 
-            <h3 className="font-display text-[1.12rem] sm:text-xl font-semibold text-ink leading-snug tracking-tight group-hover:text-myark-dark transition-colors line-clamp-2">
+            <h3 className="font-display text-[1.06rem] sm:text-xl font-semibold text-ink leading-snug tracking-tight group-hover:text-myark-dark transition-colors line-clamp-2">
               {item.shortTitle || item.title}
             </h3>
-            <p className="text-sm text-ink/50 truncate">{item.organizer}</p>
+
+            <p className="text-xs font-medium text-ink/50 truncate">
+              {categoryLabel} · {item.organizer}
+            </p>
           </div>
 
           <button
