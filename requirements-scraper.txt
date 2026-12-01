@@ -1,0 +1,6 @@
+# Recommended scraper dependencies (all fall back gracefully if omitted,
+# but strongly recommended for JS portals, PDF circulars, and resilient HTTP)
+playwright>=1.49.0
+pymupdf>=1.24.0
+beautifulsoup4>=4.12.0
+requests>=2.31.0

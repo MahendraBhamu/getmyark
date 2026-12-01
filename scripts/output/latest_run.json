@@ -1,0 +1,376 @@
+{
+  "id": "run-1795771588",
+  "startedAt": "2026-11-27T09:26:28.763864+00:00",
+  "completedAt": "2026-11-27T11:06:02.288356+00:00",
+  "durationSec": 5973,
+  "status": "success",
+  "trigger": "Nationwide discovery scan",
+  "sourcesChecked": 105,
+  "foundCount": 100,
+  "updatedCount": 29,
+  "brokenLinksCount": 12,
+  "logs": [
+    "[09:26:28 UTC] Full discovery across 105 hubs (central 23, state 43, arts 22, debate/tech 17); Playwright=on; deep=True",
+    "[OK] CBSE Academic Circulars -> 286 links (+5 sub), 94 new",
+    "[OK] IAPT Science Olympiads -> 62 links (+0 sub), 9 new",
+    "[WARN] Samagra Shiksha (https://samagra.education.gov.in/) -> RuntimeError: Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://samagra.education.gov.in/\nCall log:\n  - navigating to \"https://samagra.education.gov.in/\", waiting until \"domcontentloaded\"\n",
+    "[WARN] Ministry of Education (https://www.education.gov.in/) -> RuntimeError: Failed to fetch https://www.education.gov.in/",
+    "[WARN] CBSE Main Portal (https://www.cbse.gov.in/) -> RuntimeError: Failed to fetch https://www.cbse.gov.in/",
+    "[OK] ISRO Student Programs -> 285 links (+15 sub), 23 new",
+    "[OK] CIET-NCERT Digital Contests -> 102 links (+1 sub), 2 new",
+    "[OK] CCRT Ministry of Culture -> 39 links (+9 sub), 15 new",
+    "[OK] Atal Innovation Mission (ATL) -> 128 links (+12 sub), 41 new",
+    "[OK] Kendriya Vidyalaya Sangathan -> 196 links (+0 sub), 1 new",
+    "[OK] MTA(I) Math Olympiad -> 69 links (+7 sub), 16 new",
+    "[WARN] Bal Shree / NCERT Talent (https://ncert.nic.in/balshree.php) -> RuntimeError: Failed to fetch https://ncert.nic.in/balshree.php",
+    "[OK] Maharashtra SCERT -> 150 links (+1 sub), 0 new",
+    "[OK] HBCSE-TIFR Olympiads -> 47 links (+11 sub), 156 new",
+    "[OK] UP Basic Education -> 85 links (+8 sub), 1 new",
+    "[OK] Gujarat Secondary Education -> 16 links (+0 sub), 0 new",
+    "[OK] Rajasthan SJE -> 90 links (+2 sub), 24 new",
+    "[WARN] Karnataka School Education (https://schooleducation.kar.nic.in/) -> RuntimeError: Error: Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://schooleducation.kar.nic.in/\nCall log:\n  - navigating to \"https://schooleducation.kar.nic.in/\", waiting until \"domcontentloaded\"\n",
+    "[OK] NIOS -> 120 links (+26 sub), 8 new",
+    "[OK] Rajasthan Education -> 44 links (+0 sub), 0 new",
+    "[OK] Delhi Directorate of Education -> 67 links (+14 sub), 7 new",
+    "[OK] Kerala General Education -> 114 links (+9 sub), 6 new",
+    "[WARN] MP School Education (https://educationportal.mp.gov.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://educationportal.mp.gov.in/\", waiting until \"domcontentloaded\"\n",
+    "[OK] Assam Higher/School Ed -> 87 links (+10 sub), 5 new",
+    "[OK] Tamil Nadu Schools -> 0 links (+0 sub), 0 new",
+    "[OK] West Bengal School Education -> 112 links (+3 sub), 6 new",
+    "[OK] TN Directorate of Govt Exams -> 55 links (+0 sub), 2 new",
+    "[OK] Punjab School Education -> 1213 links (+2 sub), 199 new",
+    "[OK] Goa Education -> 44 links (+0 sub), 5 new",
+    "[OK] Meghalaya Education -> 124 links (+19 sub), 82 new",
+    "[OK] Mizoram School Education -> 118 links (+16 sub), 9 new",
+    "[OK] Nagaland School Education -> 42 links (+11 sub), 5 new",
+    "[OK] Manipur Education -> 55 links (+10 sub), 16 new",
+    "[OK] Tripura Education -> 90 links (+13 sub), 5 new",
+    "[OK] Puducherry Education -> 173 links (+13 sub), 111 new",
+    "[OK] Sikkim Education -> 140 links (+28 sub), 6 new",
+    "[WARN] Ladakh Education (https://ladakh.nic.in/) -> RuntimeError: Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://ladakh.nic.in/\nCall log:\n  - navigating to \"https://ladakh.nic.in/\", waiting until \"domcontentloaded\"\n",
+    "[WARN] National Film Archive / Festival (https://www.nfaipune.gov.in/) -> RuntimeError: Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.nfaipune.gov.in/\nCall log:\n  - navigating to \"https://www.nfaipune.gov.in/\", waiting until \"domcontentloaded\"\n",
+    "[WARN] J&K Scholarships (https://jk.gov.in/) -> RuntimeError: Error: Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://jk.gov.in/\nCall log:\n  - navigating to \"https://jk.gov.in/\", waiting until \"domcontentloaded\"\n",
+    "[WARN] Children's Film Society India (https://www.cfsindia.org/) -> RuntimeError: Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.cfsindia.org/\nCall log:\n  - navigating to \"https://www.cfsindia.org/\", waiting until \"domcontentloaded\"\n",
+    "[WARN] SCIFF / School Cinema (https://www.schoolcinema.net/) -> RuntimeError: Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.schoolcinema.net/\nCall log:\n  - navigating to \"https://www.schoolcinema.net/\", waiting until \"domcontentloaded\"\n",
+    "[OK] Navodaya Vidyalaya -> 698 links (+19 sub), 0 new",
+    "[OK] NFFTY Youth Film -> 55 links (+17 sub), 54 new",
+    "[OK] NCERT Announcements -> 1040 links (+21 sub), 54 new",
+    "[WARN] Films Division India (https://filmsdivision.org/) -> RuntimeError: Error: Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://filmsdivision.org/\nCall log:\n  - navigating to \"https://filmsdivision.org/\", waiting until \"domcontentloaded\"\n",
+    "[OK] SPIC MACAY -> 66 links (+2 sub), 7 new",
+    "[OK] Lalit Kala Akademi -> 253 links (+37 sub), 46 new",
+    "[WARN] NCERT Arts Education (https://ncert.nic.in/departments/nie/deaa/index.php) -> RuntimeError: Failed to fetch https://ncert.nic.in/departments/nie/deaa/index.php",
+    "[OK] Alliance Française India -> 6 links (+0 sub), 0 new",
+    "[OK] Prasar Bharati / DD -> 130 links (+6 sub), 26 new",
+    "[OK] Arunachal Education -> 44 links (+12 sub), 1 new",
+    "[OK] Silverzone Olympiads -> 0 links (+0 sub), 0 new",
+    "[OK] Sangeet Natak Akademi -> 118 links (+8 sub), 109 new",
+    "[OK] Unified Council -> 93 links (+8 sub), 7 new",
+    "[OK] IRIS National Fair -> 40 links (+0 sub), 0 new",
+    "[WARN] Ministry of Culture Schemes (https://www.indiaculture.gov.in/) -> RuntimeError: Error: Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.indiaculture.gov.in/\nCall log:\n  - navigating to \"https://www.indiaculture.gov.in/\", waiting until \"domcontentloaded\"\n",
+    "[OK] Sahitya Akademi -> 61 links (+10 sub), 24 new",
+    "[OK] GENIUS Olympiad -> 55 links (+10 sub), 41 new",
+    "[OK] Oxford Schools Debating -> 47 links (+26 sub), 45 new",
+    "[WARN] National Youth Festival (https://yas.nic.in/) -> RuntimeError: Error: Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://yas.nic.in/\nCall log:\n  - navigating to \"https://yas.nic.in/\", waiting until \"domcontentloaded\"\n",
+    "[OK] MyGov Innovate India -> 61 links (+8 sub), 11 new",
+    "[OK] MyGov Quiz Portal -> 60 links (+7 sub), 7 new",
+    "[OK] DIKSHA Contests -> 54 links (+4 sub), 10 new",
+    "[OK] MyGov Contests -> 285 links (+15 sub), 20 new",
+    "[OK] DST INSPIRE-MANAK -> 48 links (+2 sub), 6 new",
+    "[OK] National Scholarship Portal -> 65 links (+16 sub), 20 new",
+    "[OK] MY Bharat / Youth Affairs -> 76 links (+24 sub), 35 new",
+    "[OK] MahaDBT (Maharashtra) -> 86 links (+16 sub), 29 new",
+    "[OK] SSP (Karnataka) -> 61 links (+6 sub), 6 new",
+    "[OK] WB Oasis -> 27 links (+0 sub), 7 new",
+    "[OK] Digital Gujarat -> 47 links (+1 sub), 1 new",
+    "[WARN] MP Scholarship Portal (https://scholarshipportal.mp.nic.in/) -> RuntimeError: Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://scholarshipportal.mp.nic.in/\nCall log:\n  - navigating to \"https://scholarshipportal.mp.nic.in/\", waiting until \"domcontentloaded\"\n",
+    "[OK] Odisha State Scholarship -> 25 links (+3 sub), 6 new",
+    "[OK] Kerala e-Grantz -> 60 links (+9 sub), 8 new",
+    "[OK] Telangana ePASS -> 37 links (+0 sub), 8 new",
+    "[OK] AP Jnanabhumi -> 35 links (+1 sub), 4 new",
+    "[OK] Delhi e-District -> 54 links (+4 sub), 1 new",
+    "[WARN] Har-Chhatravritti (https://harchhatravritti.highereduhry.ac.in/) -> RuntimeError: Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://harchhatravritti.highereduhry.ac.in/\nCall log:\n  - navigating to \"https://harchhatravritti.highereduhry.ac.in/\", waiting until \"domcontentloaded\"\n",
+    "[OK] e-Kalyan Jharkhand -> 43 links (+1 sub), 1 new",
+    "[OK] UP Scholarship Portal -> 111 links (+23 sub), 1 new",
+    "[WARN] Uttarakhand Scholarships (https://scholarships.uk.gov.in/) -> RuntimeError: Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://scholarships.uk.gov.in/\nCall log:\n  - navigating to \"https://scholarships.uk.gov.in/\", waiting until \"domcontentloaded\"\n",
+    "[WARN] Punjab Scholarships (https://www.scholarships.punjab.gov.in/) -> RuntimeError: Failed to fetch https://www.scholarships.punjab.gov.in/",
+    "[WARN] Bihar Scholarship (https://pmsonline.bih.nic.in/) -> RuntimeError: Error: Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://pmsonline.bih.nic.in/\nCall log:\n  - navigating to \"https://pmsonline.bih.nic.in/\", waiting until \"domcontentloaded\"\n",
+    "[WARN] Chhattisgarh Scholarships (https://ekyc.cg.nic.in/) -> RuntimeError: Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://ekyc.cg.nic.in/\nCall log:\n  - navigating to \"https://ekyc.cg.nic.in/\", waiting until \"domcontentloaded\"\n",
+    "[OK] Dance World Cup India -> 29 links (+0 sub), 1 new",
+    "[OK] World of Dance India -> 8 links (+4 sub), 5 new",
+    "[WARN] Himachal Scholarships (https://hpepass.cgg.gov.in/) -> RuntimeError: Error: Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://hpepass.cgg.gov.in/\nCall log:\n  - navigating to \"https://hpepass.cgg.gov.in/\", waiting until \"domcontentloaded\"\n",
+    "[OK] Hip Hop International India -> 46 links (+0 sub), 3 new",
+    "[OK] Trinity College London India -> 140 links (+27 sub), 78 new",
+    "[WARN] Kala Utsav (https://kalautsav.education.gov.in/) -> RuntimeError: Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://kalautsav.education.gov.in/\nCall log:\n  - navigating to \"https://kalautsav.education.gov.in/\", waiting until \"domcontentloaded\"\n",
+    "[WARN] British Council India Creative (https://www.britishcouncil.in/) -> RuntimeError: Error: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.britishcouncil.in/\nCall log:\n  - navigating to \"https://www.britishcouncil.in/\", waiting until \"domcontentloaded\"\n",
+    "[OK] ABRSM Graded Exams -> 313 links (+26 sub), 203 new",
+    "[WARN] Goethe-Institut India (https://www.goethe.de/ins/in/en/index.html) -> RuntimeError: Failed to fetch https://www.goethe.de/ins/in/en/index.html",
+    "[OK] Harvard MUN India -> 16 links (+1 sub), 1 new",
+    "[WARN] World Scholar's Cup (https://www.worldscholarscup.org/) -> RuntimeError: Failed to fetch https://www.worldscholarscup.org/",
+    "[OK] Indian Debating League -> 20 links (+0 sub), 2 new",
+    "[OK] SOF Olympiads -> 380 links (+23 sub), 83 new",
+    "[OK] CREST Olympiads -> 275 links (+55 sub), 226 new",
+    "[OK] Breakthrough Junior Challenge -> 26 links (+0 sub), 3 new",
+    "[OK] Regeneron ISEF -> 139 links (+9 sub), 19 new",
+    "[OK] Tata Building India -> 29 links (+1 sub), 1 new",
+    "[WARN] Conrad Challenge (https://www.conradchallenge.org/) -> RuntimeError: Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.conradchallenge.org/\nCall log:\n  - navigating to \"https://www.conradchallenge.org/\", waiting until \"domcontentloaded\"\n",
+    "[OK] Reliance Foundation Scholarships -> 10 links (+2 sub), 2 new",
+    "[WARN] Doodle for Google India (https://doodles.google/doodle-for-google/) -> RuntimeError: Failed to fetch https://doodles.google/doodle-for-google/",
+    "[OK] Vidyasaarathi -> 27 links (+0 sub), 7 new",
+    "[GEMINI] Model=gemini-2.5-flash checked=50 verified=0 rejected=0",
+    "[ENRICH] Read 2083 new + 2002 cached -> 100 balanced listings (96 high). Mix: {'film_auditions': 12, 'dance_arts': 12, 'music_theatre': 12, 'debate_mun': 14, 'foreign_exchanges': 5, 'tech_science': 16, 'olympiads': 14, 'creative_writing': 12, 'scholarships': 3}",
+    "[CATALOG] Re-checking 118 curated official links...",
+    "[CATALOG] 106 live links."
+  ],
+  "hubStats": {
+    "total": 105,
+    "central": 23,
+    "states": 43,
+    "arts": 22,
+    "debate_tech": 17,
+    "playwright_flagged": 45
+  },
+  "playwright": "on",
+  "findings": [
+    {
+      "type": "new",
+      "source": "NFFTY",
+      "title": "Pitch Competition | Post Production Finishing Fund",
+      "detail": "Opportunity wording, School or student context, Specific title, Deadline 22 January 2027, Official page opened"
+    },
+    {
+      "type": "new",
+      "source": "Breakthrough Prize Foundation (Founded by Mark Zuckerberg, Priscilla Chan, Yuri Milner)",
+      "title": "Breakthrough Junior Challenge (Global Science Video)",
+      "detail": "Curated school opportunity, Balanced discovery spotlight"
+    },
+    {
+      "type": "new",
+      "source": "Central Institute of Educational Technology (CIET), NCERT, Govt of India",
+      "title": "All India Children’s Educational e-Content Competition (AICEeCC)",
+      "detail": "Curated school opportunity, Balanced discovery spotlight"
+    },
+    {
+      "type": "new",
+      "source": "AAHSFF Foundation & AMC Theatres Times Square",
+      "title": "All American High School Film Festival (AAHSFF - World's Largest)",
+      "detail": "Curated school opportunity, Balanced discovery spotlight"
+    },
+    {
+      "type": "new",
+      "source": "The Talented Youth Inc. (Seattle, USA)",
+      "title": "National Film Festival for Talented Youth (NFFTY)",
+      "detail": "Curated school opportunity, Balanced discovery spotlight"
+    },
+    {
+      "type": "new",
+      "source": "Children's Film Society India (CFSI) & Ministry of Information and Broadcasting",
+      "title": "International Children’s Film Festival India (ICFFI - The Golden Elephant)",
+      "detail": "Curated school opportunity, Balanced discovery spotlight"
+    },
+    {
+      "type": "new",
+      "source": "LXL Ideas & School Cinema Foundation",
+      "title": "School Cinema International Film Festival (SCIFF)",
+      "detail": "Curated school opportunity, Balanced discovery spotlight"
+    },
+    {
+      "type": "new",
+      "source": "Lalit Kala Akademi",
+      "title": "MAHA KUMBH PHOTOGRAPHY CONTEST",
+      "detail": "Curated school opportunity, Balanced discovery spotlight"
+    },
+    {
+      "type": "new",
+      "source": "NFFTY",
+      "title": "Submitting Films",
+      "detail": "Curated school opportunity, Balanced discovery spotlight"
+    },
+    {
+      "type": "new",
+      "source": "NFFTY",
+      "title": "SUBMIT YOUR FILM",
+      "detail": "Curated school opportunity, Balanced discovery spotlight"
+    },
+    {
+      "type": "new",
+      "source": "CIET-NCERT",
+      "title": "National ICT Award",
+      "detail": "Curated school opportunity, Balanced discovery spotlight"
+    },
+    {
+      "type": "new",
+      "source": "Oxford Union",
+      "title": "Tom Hanks Film",
+      "detail": "Curated school opportunity, Balanced discovery spotlight"
+    },
+    {
+      "type": "new",
+      "source": "Zee TV, Sony Entertainment Television, Colors TV & Star Plus",
+      "title": "National TV Reality Show Auditions (Dance India Dance Li'l Masters, Super Dancer, Sa Re Ga Ma Pa Li'l Champs, Indian Idol Junior)",
+      "detail": "Curated school opportunity, Balanced discovery spotlight"
+    },
+    {
+      "type": "new",
+      "source": "Department of School Education and Literacy, Ministry of Education & NCERT",
+      "title": "Kala Utsav - National Secondary School Arts Festival",
+      "detail": "Curated school opportunity, Balanced discovery spotlight"
+    },
+    {
+      "type": "new",
+      "source": "World of Dance Championship Series (USA) & WOD India",
+      "title": "World of Dance (WOD) Junior Division India Qualifiers",
+      "detail": "Curated school opportunity, Balanced discovery spotlight"
+    },
+    {
+      "type": "new",
+      "source": "Dance World Cup (UK) & DWC India Committee",
+      "title": "Dance World Cup (DWC) India Qualifiers",
+      "detail": "Curated school opportunity, Balanced discovery spotlight"
+    },
+    {
+      "type": "new",
+      "source": "Hip Hop International (USA) & HHI India",
+      "title": "Hip Hop International (HHI) India Championship",
+      "detail": "Curated school opportunity, Balanced discovery spotlight"
+    },
+    {
+      "type": "new",
+      "source": "World Forum for Art and Culture (WFAC) & Art of Living International",
+      "title": "Jhankriti - International Inter-School Cultural Fest",
+      "detail": "Curated school opportunity, Balanced discovery spotlight"
+    },
+    {
+      "type": "new",
+      "source": "Ministry of Youth Affairs and Sports, Govt of India",
+      "title": "National Youth Festival - Ministry of Youth Affairs & Sports",
+      "detail": "Curated school opportunity, Balanced discovery spotlight"
+    },
+    {
+      "type": "new",
+      "source": "CBSE",
+      "title": "CBSE Skill Expo and Guidance Festival â 2025-26",
+      "detail": "Opportunity wording, School or student context, Specific title, Class 6 - 10, Free entry"
+    },
+    {
+      "type": "updated",
+      "source": "Catalog link check",
+      "title": "PM YASASVI Pre-Matric Scholarship Scheme",
+      "detail": "Official page states deadline 30 November 2026. Catalog says August 31, 2026."
+    },
+    {
+      "type": "updated",
+      "source": "Catalog link check",
+      "title": "PM YASASVI Top Class School Education Scheme",
+      "detail": "Official page states deadline 30 November 2026. Catalog says September 15, 2026."
+    },
+    {
+      "type": "updated",
+      "source": "Catalog link check",
+      "title": "IOQM - Indian Olympiad Qualifier in Mathematics (PRMO Stage 1)",
+      "detail": "Official page states deadline 1 April 2025. Catalog says August 12, 2026."
+    },
+    {
+      "type": "updated",
+      "source": "Catalog link check",
+      "title": "INSPIRE Scholarship for Higher Education & MANAK Scheme",
+      "detail": "Official page states deadline 15 November 2026. Catalog says October 15, 2026."
+    },
+    {
+      "type": "updated",
+      "source": "Catalog link check",
+      "title": "RMO - Regional Mathematical Olympiad (Stage 2)",
+      "detail": "Official page states deadline 12 January 2024. Catalog says Qualified automatically via IOQM."
+    },
+    {
+      "type": "updated",
+      "source": "Catalog link check",
+      "title": "NSEJS - National Standard Examination in Junior Science (Stage 1)",
+      "detail": "Official page states deadline 16 October 2026. Catalog says September 14, 2026."
+    },
+    {
+      "type": "updated",
+      "source": "Catalog link check",
+      "title": "NSEC - National Standard Examination in Chemistry (Stage 1)",
+      "detail": "Official page states deadline 16 October 2026. Catalog says September 14, 2026."
+    },
+    {
+      "type": "updated",
+      "source": "Catalog link check",
+      "title": "NSEP - National Standard Examination in Physics (Stage 1)",
+      "detail": "Official page states deadline 16 October 2026. Catalog says September 14, 2026."
+    },
+    {
+      "type": "updated",
+      "source": "Catalog link check",
+      "title": "NSEB - National Standard Examination in Biology (Stage 1)",
+      "detail": "Official page states deadline 16 October 2026. Catalog says September 14, 2026."
+    },
+    {
+      "type": "updated",
+      "source": "Catalog link check",
+      "title": "NSEA - National Standard Examination in Astronomy (Stage 1)",
+      "detail": "Official page states deadline 16 October 2026. Catalog says September 14, 2026."
+    },
+    {
+      "type": "broken",
+      "source": "Catalog link check",
+      "title": "ATL Marathon - National School Innovation Challenge",
+      "detail": "broken"
+    },
+    {
+      "type": "broken",
+      "source": "Catalog link check",
+      "title": "International Competition for Young Debaters (ICYD) & Oxford/Cambridge Schools",
+      "detail": "Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://oxfordschools.oxford-union.org/\nCall log:\n  - navigating to \"https://oxfordschools.oxford-union.org/\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "type": "broken",
+      "source": "Catalog link check",
+      "title": "Conrad Challenge (Global High School Tech & Entrepreneurship)",
+      "detail": "Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.conradchallenge.org/\nCall log:\n  - navigating to \"https://www.conradchallenge.org/\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "type": "updated",
+      "source": "Catalog link check",
+      "title": "School Cinema International Film Festival (SCIFF)",
+      "detail": "Official page states deadline 15 January 2027. Catalog says September 30, 2026."
+    },
+    {
+      "type": "broken",
+      "source": "Catalog link check",
+      "title": "International Children’s Film Festival India (ICFFI - The Golden Elephant)",
+      "detail": "Error: Page.goto: net::ERR_CONNECTION_RESET at https://cfsindia.org/\nCall log:\n  - navigating to \"https://cfsindia.org/\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "type": "broken",
+      "source": "Catalog link check",
+      "title": "SOF Olympiads (NSO, IMO, IEO, IGKO, ICSO, ISSO, IHO, ICO)",
+      "detail": "Error: Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.sofworld.org/\nCall log:\n  - navigating to \"https://www.sofworld.org/\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "type": "broken",
+      "source": "Catalog link check",
+      "title": "Akhil Bharatiya Sanskrutik Sangh (ABSS) Global Cultural Olympiad",
+      "detail": "Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.abss.org.in/\nCall log:\n  - navigating to \"https://www.abss.org.in/\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "type": "broken",
+      "source": "Catalog link check",
+      "title": "International Youth Music Competitions (IYMC)",
+      "detail": "Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.iymcusa.com/\nCall log:\n  - navigating to \"https://www.iymcusa.com/\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "type": "broken",
+      "source": "Catalog link check",
+      "title": "The New York Times Student Contests & Writing Challenges",
+      "detail": "broken"
+    },
+    {
+      "type": "broken",
+      "source": "Catalog link check",
+      "title": "All India Children’s Educational e-Content Competition (AICEeCC)",
+      "detail": "Error: Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://ciet.nic.in/\nCall log:\n  - navigating to \"https://ciet.nic.in/\", waiting until \"domcontentloaded\"\n"
+    }
+  ],
+  "queuedCount": 100
+}

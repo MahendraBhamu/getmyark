@@ -1,0 +1,1049 @@
+import React, { useState, useEffect, useMemo, Suspense, lazy } from 'react';
+import categoriesMeta from './data/categories.json';
+import {
+  loadPublishedOpportunities,
+  loadScanDiscoveries,
+  addPendingSubmission,
+  fetchCatalogFromApi,
+  submitOpportunityToApi,
+  trackOpportunityClick,
+} from './services/opportunityStore';
+import {
+  getDaysRemaining,
+  isOpportunityClosingSoon,
+  parseDeadlineTimestamp,
+} from './utils/opportunityUtils';
+import {
+  ABOUT_SEO,
+  HOME_SEO,
+  SITE_URL,
+  aboutPath,
+  aboutUrl,
+  applyDocumentSeo,
+  categoryPath,
+  categorySeo,
+  categoryUrl,
+  opportunityJsonLd,
+  opportunityPath,
+  opportunityTitle,
+  opportunityDescription,
+  opportunityUrl,
+  parseAppLocation,
+  websiteJsonLd,
+} from './utils/seo';
+
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import ChildClassBar from './components/ChildClassBar';
+import FilterSidebar from './components/FilterSidebar';
+import MobileFilterDrawer from './components/MobileFilterDrawer';
+import OpportunityCard from './components/OpportunityCard';
+import OpportunityModal from './components/OpportunityModal';
+import EligibilityCheckerModal from './components/EligibilityCheckerModal';
+import WhatsAppAlertModal from './components/WhatsAppAlertModal';
+import SubmitOpportunityModal from './components/SubmitOpportunityModal';
+import BookmarksDrawer from './components/BookmarksDrawer';
+import WellnessModal from './components/WellnessModal';
+import AboutPage from './components/AboutPage';
+import Footer from './components/Footer';
+
+import { Filter, X } from 'lucide-react';
+
+const CHILD_GRADE_KEY = 'myark_child_grade';
+const HIDE_CLOSED_KEY = 'myark_hide_closed';
+
+const AdminPanel = lazy(() => import('./components/admin/AdminPanel'));
+
+const ORGANIZER_TYPES = new Set([
+  'Government',
+  'Autonomous/Academic',
+  'Private/Foundation',
+  'International',
+]);
+
+function readBootOpportunityId() {
+  try {
+    return window.__MYARK_BOOT__?.opportunityId || null;
+  } catch {
+    return null;
+  }
+}
+
+function readBootCategory() {
+  try {
+    return window.__MYARK_BOOT__?.category || null;
+  } catch {
+    return null;
+  }
+}
+
+function resolveInitialRoute() {
+  const loc = parseAppLocation();
+  const list = loadPublishedOpportunities();
+  const bootId = readBootOpportunityId();
+  const bootCat = readBootCategory();
+
+  if (loc.kind === 'admin') {
+    return { isAdmin: true, isAbout: false, category: 'all', opportunity: null, grade: null };
+  }
+
+  if (loc.kind === 'about') {
+    return { isAdmin: false, isAbout: true, category: 'all', opportunity: null, grade: null };
+  }
+
+  if (loc.kind === 'opportunity' || bootId) {
+    const id = loc.kind === 'opportunity' ? loc.id : bootId;
+    return {
+      isAdmin: false,
+      category: 'all',
+      opportunity: list.find((o) => o.id === id) || null,
+      grade: null,
+      legacyOpportunity: Boolean(loc.legacy),
+    };
+  }
+
+  if (loc.kind === 'category' || bootCat) {
+    const category = loc.kind === 'category' ? loc.category : bootCat;
+    return {
+      isAdmin: false,
+      category: categoriesMeta[category] ? category : 'all',
+      opportunity: null,
+      grade: null,
+      legacyCategory: Boolean(loc.legacy),
+    };
+  }
+
+  return {
+    isAdmin: false,
+    category: 'all',
+    opportunity: null,
+    grade: loc.grade,
+  };
+}
+
+export default function App() {
+  const initial = useMemo(() => resolveInitialRoute(), []);
+
+  const [isAdminRoute, setIsAdminRoute] = useState(() => initial.isAdmin);
+  const [isAboutRoute, setIsAboutRoute] = useState(() => Boolean(initial.isAbout));
+
+  // Opportunities State (Seed + Admin-managed LocalStorage)
+  const [opportunities, setOpportunities] = useState(() => loadPublishedOpportunities());
+  const discoveries = useMemo(() => loadScanDiscoveries(), []);
+
+  // Bookmarks State
+  const [bookmarkedIds, setBookmarkedIds] = useState(() => {
+    try {
+      const saved = localStorage.getItem('myark_bookmarks');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  // Filter States (initialized lazily from URL params)
+  const [searchQuery, setSearchQuery] = useState(() => {
+    try {
+      return new URLSearchParams(window.location.search).get('q') || '';
+    } catch {
+      return '';
+    }
+  });
+  const [activeSegment, setActiveSegment] = useState('all'); // 'all' | 'closing' | 'govt' | 'scholarships'
+  const [selectedCategory, setSelectedCategory] = useState(() => initial.category);
+  const [selectedGrade, setSelectedGrade] = useState(() => {
+    if (initial.grade) return initial.grade;
+    try {
+      const saved = Number(localStorage.getItem(CHILD_GRADE_KEY));
+      if (saved >= 1 && saved <= 12) return saved;
+    } catch {
+      /* ignore */
+    }
+    return 'all';
+  });
+  const [selectedFee, setSelectedFee] = useState('all');
+  const [selectedMode, setSelectedMode] = useState('all');
+  const [selectedOrganizer, setSelectedOrganizer] = useState('all');
+  const [sortBy, setSortBy] = useState('open');
+  const [selectedInterests, setSelectedInterests] = useState([]);
+  const [hideClosed, setHideClosed] = useState(() => {
+    try {
+      const saved = localStorage.getItem(HIDE_CLOSED_KEY);
+      return saved === null ? true : saved === '1';
+    } catch {
+      return true;
+    }
+  });
+
+  // Modal States
+  const [activeOpportunity, setActiveOpportunity] = useState(() => initial.opportunity);
+  const [isCheckerOpen, setIsCheckerOpen] = useState(false);
+  const [isSubmitOpen, setIsSubmitOpen] = useState(false);
+  const [isWhatsAppOpen, setIsWhatsAppOpen] = useState(false);
+  const [isWellnessOpen, setIsWellnessOpen] = useState(false);
+  const [isBookmarksOpen, setIsBookmarksOpen] = useState(false);
+  const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
+
+  const rememberGrade = (grade) => {
+    setSelectedGrade(grade);
+    try {
+      if (grade === 'all') localStorage.removeItem(CHILD_GRADE_KEY);
+      else localStorage.setItem(CHILD_GRADE_KEY, String(grade));
+    } catch {
+      /* ignore */
+    }
+  };
+
+  const browsePath = (category = selectedCategory) =>
+    category && category !== 'all' ? categoryPath(category) : '/';
+
+  const openAdmin = () => {
+    window.history.pushState(null, '', '/admin');
+    setIsAdminRoute(true);
+  };
+
+  const exitAdmin = () => {
+    window.history.pushState(null, '', '/');
+    setIsAdminRoute(false);
+  };
+
+  const openAbout = () => {
+    setActiveOpportunity(null);
+    setIsAboutRoute(true);
+    window.history.pushState(null, '', aboutPath());
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const exitAbout = () => {
+    setIsAboutRoute(false);
+    window.history.pushState(null, '', '/');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openOpportunity = (opp) => {
+    setActiveOpportunity(opp);
+    if (opp?.id) {
+      trackOpportunityClick(opp.id, 'view');
+      window.history.pushState({ opportunityId: opp.id }, '', opportunityPath(opp.id));
+    }
+  };
+
+  const closeOpportunity = () => {
+    setActiveOpportunity(null);
+    window.history.pushState(null, '', browsePath());
+  };
+
+  // One-time: migrate legacy ?id= / ?category= to clean paths; honor prerender boot
+  useEffect(() => {
+    const loc = parseAppLocation();
+    if (loc.kind === 'opportunity' && loc.legacy && loc.id) {
+      window.history.replaceState({ opportunityId: loc.id }, '', opportunityPath(loc.id));
+    } else if (loc.kind === 'category' && loc.legacy && loc.category && categoriesMeta[loc.category]) {
+      window.history.replaceState(null, '', categoryPath(loc.category));
+    }
+  }, []);
+
+  useEffect(() => {
+    const onPop = () => {
+      const loc = parseAppLocation();
+      if (loc.kind === 'admin') {
+        setIsAdminRoute(true);
+        setIsAboutRoute(false);
+        setActiveOpportunity(null);
+        return;
+      }
+      setIsAdminRoute(false);
+      if (loc.kind === 'about') {
+        setIsAboutRoute(true);
+        setActiveOpportunity(null);
+        return;
+      }
+      setIsAboutRoute(false);
+      if (loc.kind === 'opportunity') {
+        const item = opportunities.find((o) => o.id === loc.id) || null;
+        setActiveOpportunity(item);
+        return;
+      }
+      setActiveOpportunity(null);
+      if (loc.kind === 'category' && categoriesMeta[loc.category]) {
+        setSelectedCategory(loc.category);
+        setSelectedInterests([]);
+      } else {
+        setSelectedCategory('all');
+      }
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [opportunities]);
+
+  // Document SEO + clean URLs while browsing in-app
+  useEffect(() => {
+    if (isAdminRoute) {
+      document.title = 'Admin · Myark';
+      return;
+    }
+
+    if (isAboutRoute) {
+      applyDocumentSeo({
+        title: ABOUT_SEO.title,
+        description: ABOUT_SEO.description,
+        url: aboutUrl(),
+        jsonLd: websiteJsonLd(),
+      });
+      return;
+    }
+
+    if (activeOpportunity) {
+      applyDocumentSeo({
+        title: opportunityTitle(activeOpportunity),
+        description: opportunityDescription(activeOpportunity),
+        url: opportunityUrl(activeOpportunity.id),
+        type: 'article',
+        jsonLd: opportunityJsonLd(activeOpportunity),
+      });
+      const expected = opportunityPath(activeOpportunity.id);
+      if (!window.location.pathname.replace(/\/+$/, '').endsWith(`/o/${activeOpportunity.id}`)) {
+        window.history.replaceState(
+          { opportunityId: activeOpportunity.id },
+          '',
+          expected
+        );
+      }
+      return;
+    }
+
+    if (selectedCategory !== 'all' && categoriesMeta[selectedCategory]) {
+      const seo = categorySeo(
+        selectedCategory,
+        categoriesMeta[selectedCategory],
+        opportunities.filter((o) => o.category === selectedCategory).length
+      );
+      applyDocumentSeo({
+        title: seo.title,
+        description: seo.description,
+        url: categoryUrl(selectedCategory),
+        jsonLd: websiteJsonLd(),
+      });
+      const expected = categoryPath(selectedCategory);
+      if (!window.location.pathname.replace(/\/+$/, '').endsWith(`/c/${selectedCategory}`)) {
+        window.history.replaceState(null, '', expected);
+      }
+      return;
+    }
+
+    applyDocumentSeo({
+      title: HOME_SEO.title,
+      description: HOME_SEO.description,
+      url: `${SITE_URL}/`,
+      jsonLd: websiteJsonLd(),
+    });
+    if (window.location.pathname !== '/' && !window.location.pathname.startsWith('/o/')) {
+      // keep /c cleared when "all"
+      if (window.location.pathname.startsWith('/c/')) {
+        window.history.replaceState(null, '', '/');
+      }
+    }
+  }, [activeOpportunity, selectedCategory, isAdminRoute, isAboutRoute, opportunities]);
+
+  // Hydrate from Laravel API if VITE_API_BASE_URL is configured
+  useEffect(() => {
+    let active = true;
+    fetchCatalogFromApi().then((apiItems) => {
+      if (active && apiItems && apiItems.length > 0) {
+        setOpportunities(apiItems);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Sync Bookmarks with LocalStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem('myark_bookmarks', JSON.stringify(bookmarkedIds));
+    } catch (e) {
+      console.error(e);
+    }
+  }, [bookmarkedIds]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(HIDE_CLOSED_KEY, hideClosed ? '1' : '0');
+    } catch {
+      /* ignore */
+    }
+  }, [hideClosed]);
+
+  // Handle Bookmark Toggle
+  const toggleBookmark = (id) => {
+    setBookmarkedIds((prev) => 
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const clearAllBookmarks = () => {
+    setBookmarkedIds([]);
+  };
+
+  // Handle New Community Opportunity Submission (Laravel API if configured, else local queue)
+  const handleAddNewOpportunity = (newOpp) => {
+    addPendingSubmission(newOpp);
+    submitOpportunityToApi(newOpp);
+  };
+
+  // Reset Filters
+  const handleResetFilters = () => {
+    setSearchQuery('');
+    setActiveSegment('all');
+    setSelectedCategory('all');
+    rememberGrade('all');
+    setSelectedFee('all');
+    setSelectedMode('all');
+    setSelectedOrganizer('all');
+    setSelectedInterests([]);
+    setSortBy('open');
+    if (!activeOpportunity) {
+      window.history.pushState(null, '', '/');
+    }
+  };
+
+  const selectCategory = (cat) => {
+    setSelectedCategory(cat);
+    setSelectedInterests([]);
+    if (!activeOpportunity) {
+      window.history.pushState(null, '', cat && cat !== 'all' ? categoryPath(cat) : '/');
+    }
+  };
+
+  const activeFiltersCount = [
+    selectedCategory !== 'all',
+    selectedGrade !== 'all',
+    selectedFee !== 'all',
+    selectedMode !== 'all',
+    selectedOrganizer !== 'all',
+    activeSegment !== 'all',
+    selectedInterests.length > 0,
+  ].filter(Boolean).length;
+
+  const hasActiveFilters = searchQuery !== '' || activeFiltersCount > 0;
+
+  // Apply filters from the Eligibility Wizard
+  const handleApplyWizardFilters = ({ grade, categories, fee }) => {
+    rememberGrade(grade);
+    if (categories && categories.length === 1) {
+      setSelectedCategory(categories[0]);
+      setSelectedInterests([]);
+    } else {
+      setSelectedCategory('all');
+      setSelectedInterests(categories || []);
+    }
+    if (fee) setSelectedFee(fee);
+    
+    const el = document.getElementById('explore-section');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  // Filtered & Sorted Opportunities
+  const filteredOpportunities = useMemo(() => {
+    const source = activeSegment === 'fresh' ? discoveries : opportunities;
+    return source.filter((item) => {
+      if (activeSegment === 'fresh') {
+        if (!item.fromScan) return false;
+      } else if (item.fromScan) {
+        return false;
+      }
+
+      if (hideClosed && activeSegment !== 'fresh') {
+        const days = getDaysRemaining(item.scannedDeadline || item.deadline);
+        if (days !== null && days < 0) return false;
+      }
+
+      // Search query check
+      if (searchQuery.trim() !== '') {
+        const query = searchQuery.toLowerCase();
+        const matchesTitle = item.title?.toLowerCase().includes(query);
+        const matchesShort = item.shortTitle?.toLowerCase().includes(query);
+        const matchesOrganizer = item.organizer?.toLowerCase().includes(query);
+        const matchesTags = item.tags && item.tags.some((t) => t.toLowerCase().includes(query));
+        const matchesPrize = item.prize && item.prize.toLowerCase().includes(query);
+        if (!matchesTitle && !matchesShort && !matchesOrganizer && !matchesTags && !matchesPrize) {
+          return false;
+        }
+      }
+
+      // Quick Segment Tabs
+      if (activeSegment === 'closing') {
+        if (!isOpportunityClosingSoon(item)) return false;
+      } else if (activeSegment === 'govt') {
+        if (item.organizerType !== 'Government' && item.organizerType !== 'Autonomous/Academic') return false;
+      } else if (activeSegment === 'scholarships') {
+        if (item.category !== 'scholarships') return false;
+      }
+
+      // Category check. The wizard can select several interests at once.
+      if (selectedInterests.length > 0) {
+        if (!selectedInterests.includes(item.category)) return false;
+      } else if (selectedCategory !== 'all' && item.category !== selectedCategory) {
+        return false;
+      }
+
+      // Grade check
+      if (selectedGrade !== 'all') {
+        const gNum = Number(selectedGrade);
+        const grades = Array.isArray(item.eligibleGrades) ? item.eligibleGrades : [];
+        if (!grades.includes(gNum)) {
+          return false;
+        }
+      }
+
+      // Fee check
+      if (selectedFee === 'free' && item.feeAmount !== 0) {
+        return false;
+      } else if (selectedFee === 'nominal' && !(item.feeAmount > 0 && item.feeAmount <= 250)) {
+        return false;
+      } else if (selectedFee === 'paid' && !(item.feeAmount > 250)) {
+        return false;
+      }
+
+      // Mode check
+      if (selectedMode === 'online' && !item.format.toLowerCase().includes('online')) {
+        return false;
+      } else if (selectedMode === 'offline' && item.format.toLowerCase().includes('online') && !item.format.toLowerCase().includes('in-person')) {
+        return false;
+      }
+
+      // Organizer check (supports both organizerType from sidebar & keyword from Hero)
+      if (selectedOrganizer && selectedOrganizer !== 'all') {
+        if (ORGANIZER_TYPES.has(selectedOrganizer)) {
+          if (item.organizerType !== selectedOrganizer) return false;
+        } else {
+          if (!item.organizer.toLowerCase().includes(selectedOrganizer.toLowerCase())) {
+            return false;
+          }
+        }
+      }
+
+      return true;
+    }).sort((a, b) => {
+      if (sortBy === 'open') {
+        const rank = (item) => {
+          const days = getDaysRemaining(item.scannedDeadline || item.deadline);
+          if (days === null) return 5000;
+          if (days < 0) return 10000 + Math.abs(days);
+          return days;
+        };
+        return rank(a) - rank(b);
+      } else if (sortBy === 'featured') {
+        if (a.featured && !b.featured) return -1;
+        if (!a.featured && b.featured) return 1;
+        return (b.registeredCount || 0) - (a.registeredCount || 0);
+      } else if (sortBy === 'title') {
+        return a.title.localeCompare(b.title);
+      } else if (sortBy === 'deadline') {
+        const tsA = parseDeadlineTimestamp(a.deadline);
+        const tsB = parseDeadlineTimestamp(b.deadline);
+        if (tsA !== null && tsB !== null) return tsA - tsB;
+        if (tsA !== null) return -1;
+        if (tsB !== null) return 1;
+        return a.deadline.localeCompare(b.deadline);
+      } else if (sortBy === 'popular') {
+        return (b.registeredCount || 0) - (a.registeredCount || 0);
+      }
+      return 0;
+    });
+  }, [
+    opportunities,
+    discoveries,
+    searchQuery,
+    activeSegment,
+    selectedCategory,
+    selectedInterests,
+    selectedGrade,
+    selectedFee,
+    selectedMode,
+    selectedOrganizer,
+    hideClosed,
+    sortBy
+  ]);
+
+  // Category counts must match what the list would show (class, fee, closed, etc.)
+  // — excluding the category filter itself so every discipline badge stays useful.
+  const categoryCounts = useMemo(() => {
+    const source = activeSegment === 'fresh' ? discoveries : opportunities;
+    const visible = source.filter((item) => {
+      if (activeSegment === 'fresh') {
+        if (!item.fromScan) return false;
+      } else if (item.fromScan) {
+        return false;
+      }
+
+      if (hideClosed && activeSegment !== 'fresh') {
+        const days = getDaysRemaining(item.scannedDeadline || item.deadline);
+        if (days !== null && days < 0) return false;
+      }
+
+      if (searchQuery.trim() !== '') {
+        const query = searchQuery.toLowerCase();
+        const matchesTitle = item.title?.toLowerCase().includes(query);
+        const matchesShort = item.shortTitle?.toLowerCase().includes(query);
+        const matchesOrganizer = item.organizer?.toLowerCase().includes(query);
+        const matchesTags = item.tags && item.tags.some((t) => t.toLowerCase().includes(query));
+        const matchesPrize = item.prize && item.prize.toLowerCase().includes(query);
+        if (!matchesTitle && !matchesShort && !matchesOrganizer && !matchesTags && !matchesPrize) {
+          return false;
+        }
+      }
+
+      if (activeSegment === 'closing' && !isOpportunityClosingSoon(item)) return false;
+      if (
+        activeSegment === 'govt' &&
+        item.organizerType !== 'Government' &&
+        item.organizerType !== 'Autonomous/Academic'
+      ) {
+        return false;
+      }
+      if (activeSegment === 'scholarships' && item.category !== 'scholarships') return false;
+
+      if (selectedGrade !== 'all') {
+        const grades = Array.isArray(item.eligibleGrades) ? item.eligibleGrades : [];
+        if (!grades.includes(Number(selectedGrade))) return false;
+      }
+
+      if (selectedFee === 'free' && item.feeAmount !== 0) return false;
+      if (selectedFee === 'nominal' && !(item.feeAmount > 0 && item.feeAmount <= 250)) return false;
+      if (selectedFee === 'paid' && !(item.feeAmount > 250)) return false;
+
+      if (selectedMode === 'online' && !item.format?.toLowerCase().includes('online')) return false;
+      if (
+        selectedMode === 'offline' &&
+        item.format?.toLowerCase().includes('online') &&
+        !item.format?.toLowerCase().includes('in-person')
+      ) {
+        return false;
+      }
+
+      if (selectedOrganizer && selectedOrganizer !== 'all') {
+        if (ORGANIZER_TYPES.has(selectedOrganizer)) {
+          if (item.organizerType !== selectedOrganizer) return false;
+        } else if (!item.organizer?.toLowerCase().includes(selectedOrganizer.toLowerCase())) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+
+    const counts = { all: visible.length };
+    visible.forEach((item) => {
+      counts[item.category] = (counts[item.category] || 0) + 1;
+    });
+    return counts;
+  }, [
+    opportunities,
+    discoveries,
+    activeSegment,
+    hideClosed,
+    searchQuery,
+    selectedGrade,
+    selectedFee,
+    selectedMode,
+    selectedOrganizer,
+  ]);
+
+  // Bookmarked Items
+  const bookmarkedItems = useMemo(() => {
+    return opportunities.filter((item) => bookmarkedIds.includes(item.id));
+  }, [opportunities, bookmarkedIds]);
+
+  if (isAdminRoute) {
+    return (
+      <Suspense
+        fallback={
+          <div className="min-h-screen bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-500">
+            Loading Admin Console...
+          </div>
+        }
+      >
+        <AdminPanel
+          onExit={exitAdmin}
+          onCatalogUpdated={(nextList) => setOpportunities(nextList)}
+        />
+      </Suspense>
+    );
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col font-sans text-ink">
+      <Navbar
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+        bookmarksCount={bookmarkedIds.length}
+        onOpenBookmarks={() => setIsBookmarksOpen(true)}
+        onOpenSubmit={() => setIsSubmitOpen(true)}
+        onOpenChecker={() => setIsCheckerOpen(true)}
+        onOpenWhatsApp={() => setIsWhatsAppOpen(true)}
+        onOpenWellness={() => setIsWellnessOpen(true)}
+        onOpenAbout={openAbout}
+      />
+
+      {isAboutRoute ? (
+        <AboutPage
+          opportunities={opportunities}
+          onBackHome={exitAbout}
+          onOpenWellness={() => setIsWellnessOpen(true)}
+          onOpenChecker={() => setIsCheckerOpen(true)}
+        />
+      ) : (
+        <>
+      <Hero
+        totalCount={opportunities.length}
+        selectedCategory={selectedCategory}
+        setSelectedCategory={selectCategory}
+        selectedGrade={selectedGrade}
+        onOpenChecker={() => setIsCheckerOpen(true)}
+      />
+
+      <section id="explore-section" className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pb-24 lg:pb-12">
+        <div className="mb-5 lg:hidden">
+          <ChildClassBar
+            selectedGrade={selectedGrade}
+            setSelectedGrade={rememberGrade}
+            compact={selectedGrade !== 'all'}
+          />
+        </div>
+
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-ink/10 pb-4">
+          <div className="flex items-center gap-1 overflow-x-auto scrollbar-none">
+            {[
+              { id: 'all', label: 'For my class' },
+              { id: 'closing', label: 'Closing soon' },
+              { id: 'govt', label: 'Government', desktopOnly: true },
+              { id: 'scholarships', label: 'Scholarships' },
+              ...(discoveries.length > 0
+                ? [{ id: 'fresh', label: 'Newly found' }]
+                : []),
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveSegment(tab.id)}
+                className={`px-3 py-2 text-sm font-medium whitespace-nowrap cursor-pointer transition-colors relative ${
+                  tab.desktopOnly ? 'hidden sm:inline-flex' : ''
+                } ${
+                  activeSegment === tab.id
+                    ? 'text-ink'
+                    : 'text-ink/40 hover:text-ink/70'
+                }`}
+              >
+                {tab.label}
+                {activeSegment === tab.id && (
+                  <span className="absolute left-3 right-3 -bottom-[17px] h-0.5 bg-myark rounded-full" />
+                )}
+              </button>
+            ))}
+          </div>
+
+          <button
+            onClick={() => setHideClosed((v) => !v)}
+            className="text-xs font-semibold text-ink/45 hover:text-ink px-2 py-2 cursor-pointer shrink-0"
+          >
+            {hideClosed ? 'Show closed cycles' : 'Hide closed cycles'}
+          </button>
+        </div>
+
+        {/* 2-Column Responsive Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
+          
+          {/* Desktop Left Sticky Filter Sidebar (HIDDEN on Mobile to eliminate scrolling 1,000px!) */}
+          <aside className="hidden lg:block lg:col-span-1 lg:sticky lg:top-20 space-y-4">
+            <ChildClassBar
+              selectedGrade={selectedGrade}
+              setSelectedGrade={rememberGrade}
+              compact={selectedGrade !== 'all'}
+            />
+            <FilterSidebar
+              categories={categoriesMeta}
+              selectedCategory={selectedCategory}
+              setSelectedCategory={selectCategory}
+              selectedFee={selectedFee}
+              setSelectedFee={setSelectedFee}
+              selectedMode={selectedMode}
+              setSelectedMode={setSelectedMode}
+              selectedOrganizer={selectedOrganizer}
+              setSelectedOrganizer={setSelectedOrganizer}
+              categoryCounts={categoryCounts}
+              onResetFilters={handleResetFilters}
+              hasActiveFilters={hasActiveFilters}
+            />
+          </aside>
+
+          <main className="lg:col-span-3 space-y-4">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="font-display text-xl font-semibold text-ink tracking-tight">
+                  {filteredOpportunities.length}{' '}
+                  {filteredOpportunities.length === 1 ? 'opportunity' : 'opportunities'}
+                </p>
+                {(selectedGrade !== 'all' || selectedCategory !== 'all') && (
+                  <p className="text-sm text-ink/45 mt-0.5">
+                    {selectedGrade !== 'all' ? `Class ${selectedGrade}` : ''}
+                    {selectedGrade !== 'all' && selectedCategory !== 'all' ? ' · ' : ''}
+                    {selectedCategory !== 'all'
+                      ? categoriesMeta[selectedCategory]?.name.split('&')[0]
+                      : ''}
+                  </p>
+                )}
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setIsMobileFilterOpen(true)}
+                  className="lg:hidden flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/80 border border-ink/10 text-ink text-xs font-semibold cursor-pointer"
+                >
+                  <Filter className="w-3.5 h-3.5 text-myark" />
+                  <span>Filters</span>
+                  {activeFiltersCount > 0 && (
+                    <span className="min-w-4 h-4 px-1 rounded-md bg-myark text-white text-[10px] font-bold inline-flex items-center justify-center">
+                      {activeFiltersCount}
+                    </span>
+                  )}
+                </button>
+
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
+                  className="px-3 py-2 rounded-xl border border-ink/10 bg-white/80 text-xs font-semibold text-ink/70 focus:outline-none focus:border-myark/40 cursor-pointer"
+                >
+                  <option value="open">Open first</option>
+                  <option value="featured">Recommended</option>
+                  <option value="popular">Most watched</option>
+                  <option value="deadline">By deadline</option>
+                  <option value="title">A to Z</option>
+                </select>
+              </div>
+            </div>
+
+            {hasActiveFilters && (
+              <div className="flex flex-wrap items-center gap-2">
+                {searchQuery.trim() !== '' && (
+                  <button
+                    onClick={() => setSearchQuery('')}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 border border-ink/10 text-xs font-medium text-ink/70 cursor-pointer"
+                  >
+                    <span>“{searchQuery}”</span>
+                    <X className="w-3 h-3 text-ink/35" />
+                  </button>
+                )}
+                {activeSegment !== 'all' && (
+                  <button
+                    onClick={() => setActiveSegment('all')}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-myark-light text-xs font-medium text-myark cursor-pointer"
+                  >
+                    <span>{activeSegment}</span>
+                    <X className="w-3 h-3" />
+                  </button>
+                )}
+                {selectedGrade !== 'all' && (
+                  <button
+                    onClick={() => rememberGrade('all')}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-myark-light text-xs font-medium text-myark cursor-pointer"
+                  >
+                    <span>Class {selectedGrade}</span>
+                    <X className="w-3 h-3" />
+                  </button>
+                )}
+                {selectedInterests.length > 0 && (
+                  <button
+                    onClick={() => setSelectedInterests([])}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-myark-light text-xs font-medium text-myark cursor-pointer"
+                  >
+                    <span>{selectedInterests.length} interests</span>
+                    <X className="w-3 h-3" />
+                  </button>
+                )}
+                {selectedCategory !== 'all' && (
+                  <button
+                    onClick={() => selectCategory('all')}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-myark-light text-xs font-medium text-myark cursor-pointer"
+                  >
+                    <span>{categoriesMeta[selectedCategory]?.name.split('&')[0]}</span>
+                    <X className="w-3 h-3" />
+                  </button>
+                )}
+                {selectedFee !== 'all' && (
+                  <button
+                    onClick={() => setSelectedFee('all')}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 border border-ink/10 text-xs font-medium text-ink/70 cursor-pointer"
+                  >
+                    <span>Fee: {selectedFee}</span>
+                    <X className="w-3 h-3" />
+                  </button>
+                )}
+                {selectedMode !== 'all' && (
+                  <button
+                    onClick={() => setSelectedMode('all')}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 border border-ink/10 text-xs font-medium text-ink/70 cursor-pointer"
+                  >
+                    <span>{selectedMode}</span>
+                    <X className="w-3 h-3" />
+                  </button>
+                )}
+                {selectedOrganizer !== 'all' && (
+                  <button
+                    onClick={() => setSelectedOrganizer('all')}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 border border-ink/10 text-xs font-medium text-ink/70 cursor-pointer"
+                  >
+                    <span>{selectedOrganizer}</span>
+                    <X className="w-3 h-3" />
+                  </button>
+                )}
+                <button
+                  onClick={handleResetFilters}
+                  className="text-xs font-semibold text-ink/40 hover:text-ink px-2 py-1 cursor-pointer"
+                >
+                  Clear all
+                </button>
+              </div>
+            )}
+
+            {filteredOpportunities.length === 0 ? (
+              <div className="py-16 text-center max-w-sm mx-auto space-y-3">
+                <h3 className="font-display text-xl font-semibold text-ink">
+                  Nothing matches this view
+                </h3>
+                <p className="text-sm text-ink/50 leading-relaxed">
+                  Clear a filter or pick All classes. Many school cycles reopen each year.
+                </p>
+                <button
+                  onClick={handleResetFilters}
+                  className="px-4 py-2.5 bg-ink hover:bg-ink/90 text-white rounded-2xl text-sm font-semibold transition-colors cursor-pointer"
+                >
+                  Reset filters
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {filteredOpportunities.map((item) => (
+                  <OpportunityCard
+                    key={item.id}
+                    item={item}
+                    isBookmarked={bookmarkedIds.includes(item.id)}
+                    onToggleBookmark={toggleBookmark}
+                    onSelect={openOpportunity}
+                  />
+                ))}
+              </div>
+            )}
+          </main>
+
+        </div>
+
+      </section>
+        </>
+      )}
+
+      <div className="lg:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-30">
+        <button
+          onClick={() => setIsMobileFilterOpen(true)}
+          className="px-5 py-3 rounded-2xl bg-ink text-white text-sm font-semibold flex items-center gap-2 cursor-pointer"
+        >
+          <Filter className="w-4 h-4 text-myark-subtle" />
+          <span>Filters</span>
+          {activeFiltersCount > 0 && (
+            <span className="min-w-5 h-5 px-1.5 rounded-lg bg-myark text-white text-[11px] font-bold inline-flex items-center justify-center">
+              {activeFiltersCount}
+            </span>
+          )}
+        </button>
+      </div>
+
+      {/* Mobile Bottom-Sheet Filter Drawer */}
+      <MobileFilterDrawer
+        isOpen={isMobileFilterOpen}
+        onClose={() => setIsMobileFilterOpen(false)}
+        categories={categoriesMeta}
+        selectedCategory={selectedCategory}
+        setSelectedCategory={selectCategory}
+        selectedGrade={selectedGrade}
+        setSelectedGrade={rememberGrade}
+        selectedFee={selectedFee}
+        setSelectedFee={setSelectedFee}
+        selectedMode={selectedMode}
+        setSelectedMode={setSelectedMode}
+        selectedOrganizer={selectedOrganizer}
+        setSelectedOrganizer={setSelectedOrganizer}
+        categoryCounts={categoryCounts}
+        onResetFilters={handleResetFilters}
+        totalResults={filteredOpportunities.length}
+      />
+
+      {/* Modals & Overlays */}
+      {activeOpportunity && (
+        <OpportunityModal
+          item={activeOpportunity}
+          onClose={closeOpportunity}
+          isBookmarked={bookmarkedIds.includes(activeOpportunity.id)}
+          onToggleBookmark={toggleBookmark}
+        />
+      )}
+
+      {isCheckerOpen && (
+        <EligibilityCheckerModal
+          onClose={() => setIsCheckerOpen(false)}
+          onApplyFilters={handleApplyWizardFilters}
+          totalOpportunities={opportunities}
+        />
+      )}
+
+      {isWhatsAppOpen && (
+        <WhatsAppAlertModal
+          onClose={() => setIsWhatsAppOpen(false)}
+        />
+      )}
+
+      {isWellnessOpen && (
+        <WellnessModal
+          onClose={() => setIsWellnessOpen(false)}
+          onExploreSports={() => {
+            selectCategory('sports_wellness');
+            const el = document.getElementById('explore-section');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }}
+        />
+      )}
+
+      {isSubmitOpen && (
+        <SubmitOpportunityModal
+          onClose={() => setIsSubmitOpen(false)}
+          onSubmitNewOpportunity={handleAddNewOpportunity}
+          categories={categoriesMeta}
+        />
+      )}
+
+      <BookmarksDrawer
+        isOpen={isBookmarksOpen}
+        onClose={() => setIsBookmarksOpen(false)}
+        bookmarkedItems={bookmarkedItems}
+        onRemoveBookmark={toggleBookmark}
+        onClearAll={clearAllBookmarks}
+        onSelect={openOpportunity}
+        onOpenWellness={() => setIsWellnessOpen(true)}
+      />
+
+      {/* Footer */}
+      <Footer
+        onSelectCategory={(cat) => {
+          setIsAboutRoute(false);
+          selectCategory(cat);
+          const el = document.getElementById('explore-section');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }}
+        onOpenWhatsApp={() => setIsWhatsAppOpen(true)}
+        onOpenWellness={() => setIsWellnessOpen(true)}
+        onOpenAbout={openAbout}
+        onOpenAdmin={openAdmin}
+      />
+
+    </div>
+  );
+}

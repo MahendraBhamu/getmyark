@@ -1,0 +1,16 @@
+{
+  "short_name": "Myark",
+  "name": "Myark - K-12 Student Opportunity Discovery Platform",
+  "icons": [
+    {
+      "src": "/myark-logo.jpg",
+      "type": "image/jpeg",
+      "sizes": "1024x1024"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#EEF1F7",
+  "theme_color": "#1B57C9",
+  "display": "standalone",
+  "orientation": "portrait"
+}

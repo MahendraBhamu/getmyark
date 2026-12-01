@@ -1,0 +1,1058 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Scholarship",
+    "name": "PM YASASVI Pre-Matric Scholarship Scheme",
+    "description": "Eligible for Class 9 - 10. ₹4,000 per annum academic allowance + full tuition fee coverage. Application deadline: August 31, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Ministry of Social Justice and Empowerment, Govt of India"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=pm-yasasvi-pre-matric"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Scholarship",
+    "name": "PM YASASVI Top Class School Education Scheme",
+    "description": "Eligible for Class 9 - 12. Up to ₹75,000/yr (Class 9-10) and ₹1,25,000/yr (Class 11-12) to cover full tuition, hostel & books. Application deadline: September 15, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Ministry of Social Justice and Empowerment, Govt of India"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=pm-yasasvi-top-class"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Scholarship",
+    "name": "Vidyasaarathi Corporate CSR Scholarships for School Students",
+    "description": "Eligible for Class 1 - 12. ₹10,000 to ₹50,000 per academic year per student. Application deadline: October 31, 2026 (Rolling deadlines).",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Protean eGov Technologies (formerly NSDL) & Corporate Donors (Tata, ACC, JSW, Care)"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=vidyasaarathi-scholarships"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Scholarship",
+    "name": "INSPIRE Scholarship for Higher Education & MANAK Scheme",
+    "description": "Eligible for Class 6 - 12. ₹10,000 prototype award (MANAK) | ₹80,000/year (₹60k cash + ₹20k summer research mentorship). Application deadline: October 15, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Department of Science and Technology (DST), Govt of India"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=inspire-she-dst"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Scholarship",
+    "name": "Reliance Foundation Undergraduate & Junior Scholarships",
+    "description": "Eligible for Class 11 - 12 (Entering UG). Up to ₹2,00,000 grant over degree duration + leadership development alumni network. Application deadline: October 6, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Reliance Foundation"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=reliance-foundation-scholarships"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "IOQM - Indian Olympiad Qualifier in Mathematics (PRMO Stage 1)",
+    "description": "Eligible for Class 8 - 12. Official Qualification Certificate + Direct Entry to Regional Mathematical Olympiad (RMO). Application deadline: August 12, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Mathematics Teachers' Association (India) & HBCSE-TIFR"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "250",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=ioqm-prmo-maths"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "RMO - Regional Mathematical Olympiad (Stage 2)",
+    "description": "Eligible for Class 8 - 12 (IOQM Qualifiers). Regional Merit Certificate + Qualification for INMO. Application deadline: Qualified automatically via IOQM.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "HBCSE-TIFR & Regional Coordinators"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=rmo-regional-maths"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "INMO - Indian National Mathematical Olympiad (Stage 3)",
+    "description": "Eligible for Class 8 - 12 (RMO Qualifiers). INMO Awardee Title + Direct Admission Interview Call for CMI / ISI B.Math without entrance test. Application deadline: Automatic qualification from RMO.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Homi Bhabha Centre for Science Education (HBCSE - TIFR)"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=inmo-indian-national-maths"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "IMO - International Mathematical Olympiad (Team India)",
+    "description": "Eligible for Class 8 - 12 (Top 6 Indian Qualifiers). Gold, Silver, Bronze Olympic Medals + President of India Felicitation + Global University Prestige (MIT, Stanford, Cambridge). Application deadline: Selection through IMOTC (May 2027).",
+    "organizer": {
+      "@type": "Organization",
+      "name": "International Mathematical Olympiad Board & Govt of India (DAE / NBHM)"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=imo-international-maths"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "NSEJS - National Standard Examination in Junior Science (Stage 1)",
+    "description": "Eligible for Class 8 - 10. National Top 1% Certificate + Selection for INJSO (Stage 2). Application deadline: September 14, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Indian Association of Physics Teachers (IAPT) & HBCSE"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "200",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=nsejs-science-olympiad"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "NSEP - National Standard Examination in Physics (Stage 1)",
+    "description": "Eligible for Class 11 - 12. Top 1% National Certificate + Qualification for INPhO. Application deadline: September 14, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "IAPT & HBCSE"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "200",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=nsep-physics-olympiad"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "NSEC - National Standard Examination in Chemistry (Stage 1)",
+    "description": "Eligible for Class 11 - 12. Top 1% Certificate + Selection for INChO. Application deadline: September 14, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "IAPT, ACT & HBCSE"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "200",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=nsec-chemistry-olympiad"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "NSEB - National Standard Examination in Biology (Stage 1)",
+    "description": "Eligible for Class 11 - 12. Top 1% Certificate + Selection for INBO. Application deadline: September 14, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "IAPT, ATBS & HBCSE"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "200",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=nseb-biology-olympiad"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "NSEA - National Standard Examination in Astronomy (Stage 1)",
+    "description": "Eligible for Class 11 - 12. Top 1% Certificate + Selection for INAO. Application deadline: September 14, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "IAPT & HBCSE"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "200",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=nsea-astronomy-olympiad"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "INJSO - Indian National Junior Science Olympiad (Stage 2)",
+    "description": "Eligible for Class 8 - 10 (NSEJS Qualifiers). National Merit Certificate + Top 35 invited to HBCSE Mumbai Camp. Application deadline: Auto-qualify via NSEJS.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "HBCSE-TIFR"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=injso-junior-science"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "Indian National Olympiads (INPhO, INChO, INBO, INAO - Stage 2)",
+    "description": "Eligible for Class 11 - 12 (NSE Qualifiers). National Olympiad Awardee + Orientation Camp at HBCSE Mumbai. Application deadline: Auto-qualify via NSE.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "HBCSE-TIFR"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=inpho-incho-inbo-inao-national"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "International Science Olympiads (IJSO, IPhO, IChO, IBO, IOAA - Team India)",
+    "description": "Eligible for Class 8 - 12 (Selected National Representatives). Olympic Gold/Silver/Bronze Medals + Prime Minister & President Felicitation. Application deadline: Selection in May 2027.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "International Olympiad Steering Committees & DAE/DST Govt of India"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=international-science-olympiads-team-india"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "SOF Olympiads (NSO, IMO, IEO, IGKO, ICSO, ISSO, IHO, ICO)",
+    "description": "Eligible for Class 1 - 12. International Winner: ₹50,000 + Gold Medal | Zonal Winner: ₹25,000 | School Medals + Student Performance Report. Application deadline: August 31, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Science Olympiad Foundation (SOF)"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "150",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=sof-all-olympiads"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "CREST Olympiads (CMO, CSO, CEO, CCO, CRO, CIDO, IGWO, CMMO, Spell Bee)",
+    "description": "Eligible for Prep/KG - Class 10. Achiever Trophies, Medals, Cash vouchers, Merit Certificates, and 2 Free Practice Mock Tests. Application deadline: October 10, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "CREST Olympiads"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "225",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=crest-olympiads-suite"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "SilverZone Olympiads (IOM, IOS, IOEL, IIO, SKGKO, ISSO, IRAO, AI & STEM Innovation, Little Star)",
+    "description": "Eligible for Little Star (KG-2) & Class 1 - 12. 1st Rank: ₹20,000 + Gold Medal | 2nd: ₹10,000 | 3rd: ₹5,000 | Class Topper Medals. Application deadline: August 31, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "SilverZone Foundation New Delhi"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "150",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=silverzone-olympiads-suite"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "IRIS National Science Fair (India Affiliate to Regeneron ISEF)",
+    "description": "Eligible for Class 8 - 12 (Ages 14 - 18). Selected Team India represents India at Regeneron ISEF in the United States with full sponsorship. Application deadline: September 30, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "DST Govt of India & EXSTEMPLAR Education Linkers Foundation"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=iris-national-science-fair"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "Regeneron International Science and Engineering Fair (ISEF)",
+    "description": "Eligible for Class 9 - 12 (Ages 14 - 18). $9,000,000+ total prize pool, George D. Yancopoulos Innovator Award ($75,000), MIT Lincoln Lab naming. Application deadline: Qualify via IRIS by Jan 2027.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Society for Science (USA)"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=regeneron-isef"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "Breakthrough Junior Challenge (Global Science Video)",
+    "description": "Eligible for Ages 13 - 18 (Class 8 - 12). $400,000 Grand Prize: $250k College Scholarship + $50k Teacher Award + $100k Modern Science Lab for School. Application deadline: June 25, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Breakthrough Prize Foundation (Founded by Mark Zuckerberg, Priscilla Chan, Yuri Milner)"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=breakthrough-junior-challenge"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "ATL Marathon - National School Innovation Challenge",
+    "description": "Eligible for Class 6 - 12. Top Teams get Student Innovator Program (SIP) internships with corporate giants (Intel, Dell, IBM) + Patent filing support. Application deadline: January 26, 2027.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Atal Innovation Mission (AIM), NITI Aayog, Govt of India"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=atl-marathon-niti-aayog"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "Conrad Challenge (Global High School Tech & Entrepreneurship)",
+    "description": "Eligible for Ages 13 - 18 (Class 8 - 12). Pete Conrad Scholar Title, Menlo College & Clarkson University Scholarships ($20,000+/yr), Patent assistance. Application deadline: November 1, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Pete Conrad Foundation & NASA Space Center Houston"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "3500",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=conrad-challenge"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "GENIUS Olympiad (International High School Environmental Projects)",
+    "description": "Eligible for Class 8 - 12. RIT College Scholarships ($10,000 - $25,000/yr) + Gold, Silver, Bronze Olympic Medals. Application deadline: March 1, 2027.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Terra Science and Education & Rochester Institute of Technology (RIT), New York"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "4000",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=genius-olympiad"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "Harvard US-India MUN (HMUN India) - Model United Nations",
+    "description": "Eligible for Class 9 - 12. Best Delegate Gavel, Outstanding Delegate, Diplomatic Commendations + Harvard IRC Citation. Application deadline: May 31, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Harvard International Relations Council (IRC) & Worldview Education"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "12500",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=hmun-india"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "National Youth Parliament Festival & Viksit Bharat Parliament",
+    "description": "Eligible for Class 10 - 12 (Ages 15 - 29). 1st Prize: ₹2,00,000 | 2nd Prize: ₹1,50,000 | 3rd Prize: ₹1,00,000 + Certificate presented by Lok Sabha Speaker. Application deadline: November 20, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Ministry of Youth Affairs and Sports & Ministry of Parliamentary Affairs, Govt of India"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=national-youth-parliament-festival"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "World Schools Debating Championships (WSDC - Team India Selection)",
+    "description": "Eligible for Class 8 - 12 (Under 19 years). Represent Republic of India at the World Championship + National Debating Blazer + Global University Recognition. Application deadline: September 15, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Indian National Debating Squad & World Schools Debating Council"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "1000",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=wsdc-team-india-debating"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "World Scholar’s Cup (WSC - Regional, Global & Yale Tournament)",
+    "description": "Eligible for Junior (Ages 10-14) & Senior (Ages 15+). Gold & Silver Medals, Alpaca Trophies, Qualification to Tournament of Champions at Yale University (USA). Application deadline: Rolling (Depends on City Round).",
+    "organizer": {
+      "@type": "Organization",
+      "name": "The World Scholar’s Cup Foundation"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "6500",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=world-scholars-cup-india"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "Indian Debating League (IDL - National Inter-School Debate)",
+    "description": "Eligible for Primary, Junior & Senior Tracks. National Champion Trophies + ₹1,00,000 Cash Pool + Certificates endorsed by IIT Delhi faculty. Application deadline: October 20, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "IIT Delhi Alumni & AugLi Innovations"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "799",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=indian-debating-league-idl"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "International Competition for Young Debaters (ICYD) & Oxford/Cambridge Schools",
+    "description": "Eligible for Class 7 - 12 (Under 15 for ICYD; Under 19 for Oxford Schools). Finals Day Invitation at Oxford Union / Cambridge Union + International Speaker Awards. Application deadline: November 30, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "The Oxford Union Society & Cambridge Union Society"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "4500",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=icyd-oxford-cambridge-debating"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "Yale Model United Nations (YMUN & YMUN India)",
+    "description": "Eligible for Class 9 - 12. Best Delegate Award, Yale Association Commendation, Leadership Citations. Application deadline: November 15, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Yale International Relations Association (YIRA) & Yale University"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "9500",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=ymun-yale-model-un"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "All India Children’s Educational e-Content Competition (AICEeCC)",
+    "description": "Eligible for Class 6 - 12 (Children Category). National Award Plaque + Cash Prize up to ₹40,000 + Broadcast on PM e-VIDYA national TV channels. Application deadline: November 30, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Central Institute of Educational Technology (CIET), NCERT, Govt of India"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=ciet-ncert-econtent-competition"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "All American High School Film Festival (AAHSFF - World's Largest)",
+    "description": "Eligible for Class 8 - 12 (Ages 13 - 18). $500,000+ in College Scholarships + Screened on Times Square Big Screens + Hollywood Agency Reviews. Application deadline: June 1, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "AAHSFF Foundation & AMC Theatres Times Square"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "2500",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=aahsff-high-school-film-fest"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "National Film Festival for Talented Youth (NFFTY)",
+    "description": "Eligible for Ages 14 - 24. Jury Awards, Audience Awards, and Distribution deals with national networks. Application deadline: January 8, 2027.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "The Talented Youth Inc. (Seattle, USA)"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "2000",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=nffty-talented-youth-film"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "International Children’s Film Festival India (ICFFI - The Golden Elephant)",
+    "description": "Eligible for Class 1 - 12 (Little Directors Section). Golden Elephant Trophy + Cash Award up to ₹2,00,000 + National Recognition. Application deadline: August 15, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Children's Film Society India (CFSI) & Ministry of Information and Broadcasting"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=icffi-golden-elephant"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "School Cinema International Film Festival (SCIFF)",
+    "description": "Eligible for Class 4 - 12. SCIFF Trophies + Certificate signed by cinema stalwarts + Screenings to 1M+ school students. Application deadline: September 30, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "LXL Ideas & School Cinema Foundation"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=sciff-school-cinema-festival"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "National School of Drama (NSD) Bal Sangam & Children’s Theatre Festival",
+    "description": "Eligible for Ages 5 - 18. NSD National Plaque + Travel & Stay Allowance by Ministry of Culture + Workshops with master actors. Application deadline: August 31, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Sanskaar Rang Toli (Theatre-in-Education Company), National School of Drama, New Delhi"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=nsd-bal-sangam-theatre"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "National TV Reality Show Auditions (Dance India Dance Li'l Masters, Super Dancer, Sa Re Ga Ma Pa Li'l Champs, Indian Idol Junior)",
+    "description": "Eligible for Ages 4 - 15 (Class 1 - 10). ₹10,00,000 to ₹25,00,000 Trophy + National Television Stardom + Music/Film Contracts. Application deadline: Rolling (Auditions announced bi-annually).",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Zee TV, Sony Entertainment Television, Colors TV & Star Plus"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=tv-reality-show-auditions"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "Kala Utsav - National Secondary School Arts Festival",
+    "description": "Eligible for Class 9 - 12. 1st Prize: ₹25,000 + Trophy | 2nd Prize: ₹20,000 | 3rd Prize: ₹15,000 per art category. Application deadline: September 30, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Department of School Education and Literacy, Ministry of Education & NCERT"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=kala-utsav-ministry-education"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "CCRT Cultural Talent Search Scholarship Scheme (CTSSS)",
+    "description": "Eligible for Ages 10 - 14. ₹3,600 per year stipend + Reimbursement of actual tuition fee paid to Guru (up to ₹9,000/yr) until age 20. Application deadline: September 30, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Centre for Cultural Resources and Training (CCRT), Ministry of Culture, Govt of India"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=ccrt-cultural-talent-scholarship"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "World of Dance (WOD) Junior Division India Qualifiers",
+    "description": "Eligible for Junior Division (Ages 17 & under). Champion Trophies + Official Invitation to World of Dance Finals in Los Angeles, USA. Application deadline: January 15, 2027.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "World of Dance Championship Series (USA) & WOD India"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "2500",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=wod-junior-division-india"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "Dance World Cup (DWC) India Qualifiers",
+    "description": "Eligible for Mini (under 9), Children (10-13), Junior (14-17). Gold, Silver, Bronze Medals + Qualification to represent India at DWC World Finals with 6,000+ dancers from 65 countries. Application deadline: November 30, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Dance World Cup (UK) & DWC India Committee"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "3000",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=dance-world-cup-india"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "Hip Hop International (HHI) India Championship",
+    "description": "Eligible for Junior (Ages 7-12) & Varsity (Ages 13-17). National Champion Gold Medals + Official qualification to World Hip Hop Championship in Phoenix, Arizona. Application deadline: December 15, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Hip Hop International (USA) & HHI India"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "2000",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=hhi-hip-hop-international-india"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "Jhankriti - International Inter-School Cultural Fest",
+    "description": "Eligible for Class 1 - 12. Jhankriti Kala Ratna Titles + Cash Awards + Certificates signed by Gurudev Sri Sri Ravi Shankar. Application deadline: October 10, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "World Forum for Art and Culture (WFAC) & Art of Living International"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "500",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=jhankriti-art-of-living"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "National Youth Festival - Ministry of Youth Affairs & Sports",
+    "description": "Eligible for Ages 15 - 29 (Class 10 - 12). National Youth Championship Trophies + Certificates + Inaugurated by Hon'ble Prime Minister of India. Application deadline: November 30, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Ministry of Youth Affairs and Sports, Govt of India"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=national-youth-festival-myas"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "Akhil Bharatiya Sanskrutik Sangh (ABSS) Global Cultural Olympiad",
+    "description": "Eligible for All Ages (Class 1 - 12 & Youth). Rashtriya Nritya Shiromani & Sangeet Ratna Titles + UNESCO International Dance Council Certification. Application deadline: April 30, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Akhil Bharatiya Sanskrutik Sangh (Affiliated to UNESCO International Dance Council)"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "1500",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=abss-global-cultural-olympiad"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "Trinity College London Graded Music & Drama Assessments",
+    "description": "Eligible for Initial to Grade 8 (Class 1 - 12). Internationally Accredited Certificate + UK OFQUAL Qualification + UCAS Tariff Points (Grades 6-8 count for UK University admissions). Application deadline: Rolling (Exam sessions 3 times a year).",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Trinity College London (Established 1877)"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "4500",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=trinity-college-london-exams"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "ABRSM Music Assessments (Associated Board of the Royal Schools of Music)",
+    "description": "Eligible for Grades 1 to 8 + ARSM Diploma. Royal Charter Music Certificate + UCAS tariff points for international university admissions. Application deadline: Session-wise booking throughout the year.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Royal Academy of Music, Royal College of Music & Royal Conservatoires UK"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "5000",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=abrsm-music-assessments"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "International Youth Music Competitions (IYMC)",
+    "description": "Eligible for Ages 5 - 18. 1st, 2nd, 3rd Prize Laureate Diplomas + Carnegie Hall / DiMenna Center New York Winner Recital Invitations. Application deadline: Monthly Competition Cycles.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "International Youth Music Competitions (Atlanta, USA)"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "2800",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=iymc-youth-music-competitions"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "National Children’s Theatre Festival & Sangeet Natak Akademi Showcase",
+    "description": "Eligible for Class 4 - 12. National Sangeet Natak Akademi Plaque + Best Actor / Best Director awards + Fellowship grants. Application deadline: September 15, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Sangeet Natak Akademi & Ministry of Culture, Govt of India"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=national-childrens-theatre-festival"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "Doodle for Google India - National Children’s Art Competition",
+    "description": "Eligible for Class 1 - 10 (Ages 5 - 16). Winning Doodle featured on Google.co.in homepage on Children's Day + ₹5,00,000 College Scholarship + ₹2,00,000 Technology Package for Student's School + Google Hardware. Application deadline: October 5, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Google India"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=doodle-for-google-india"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "Toyota Dream Car Art Contest (India & World Contest)",
+    "description": "Eligible for Under 15 years (Categories: <7 yrs, 8-11 yrs, 12-15 yrs). National: ₹50,000 cash prize + Tech Gadgets | World Contest in Japan: $5,000 USD for Winner + $10,000 USD grant for Student's School. Application deadline: December 25, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Toyota Motor Corporation (Japan) & Toyota Kirloskar Motor India"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=toyota-dream-car-art-contest"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "The Queen’s Commonwealth Essay Competition (QCEC)",
+    "description": "Eligible for Junior (<14 yrs) & Senior (14-18 yrs). Gold, Silver, and Bronze Awards + Overall Winners fly to London for a week of cultural events and reception at Buckingham Palace. Application deadline: May 15, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Royal Commonwealth Society (London, UK - Under Patronage of HM The Queen)"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=queens-commonwealth-essay-competition"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "John Locke Institute Global Essay Prize",
+    "description": "Eligible for Junior Prize (<14 yrs) & Senior Subjects (14-18 yrs). Grand Prize: $10,000 scholarship towards John Locke programs + Academic Recognition from Oxford/Princeton faculties + Gala Dinner in London. Application deadline: June 30, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "John Locke Institute (Oxford & Princeton)"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=john-locke-essay-prize"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "Shankar’s International Children’s Competition",
+    "description": "Eligible for Under 16 years (Class 1 - 10). The President of India’s Gold Medal + Shankar’s Gold Medals + Silver Medals + Publication in Shankar's Children's Art Annual. Application deadline: December 31, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Children’s Book Trust (Founded by renowned cartoonist K. Shankar Pillai in 1949)"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=shankars-international-children-competition"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "MyGov Creative Challenges & Competitions",
+    "description": "Eligible for Class 1 - 12 & Open. Cash Prizes ranging from ₹10,000 to ₹1,00,000 + Official Ministry Certificate + Winner Meet & Greets. Application deadline: Rolling (5-10 competitions live every month).",
+    "organizer": {
+      "@type": "Organization",
+      "name": "MyGov & Citizen Engagement Platform, Govt of India"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=mygov-creative-challenges"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "Pariksha Pe Charcha (PPC) Creative Competition",
+    "description": "Eligible for Class 6 - 12. Direct Live Interaction with Hon'ble Prime Minister + Specially Designed PPC Kit + Certificate of Merit signed by Union Education Minister. Application deadline: January 10, 2027.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Ministry of Education & MyGov, Govt of India"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=pariksha-pe-charcha-mygov"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "Tata Building India School Essay Competition",
+    "description": "Eligible for Junior (Classes 6-8) & Senior (Classes 9-12). National Winners felicitated at Rashtrapati Bhavan by the President of India + Laptops + Cash Grants + Trophy. Application deadline: November 30, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Tata Sons & Tata Group of Companies"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=tata-building-india-essay"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "The New York Times Student Contests & Writing Challenges",
+    "description": "Eligible for Ages 13 - 19 (Middle & High School). Published on The New York Times website + NYT Byline + Certificates of Excellence. Application deadline: Multiple deadlines (e.g., STEM Writing: Feb, Podcast: April, 100-Word: Nov).",
+    "organizer": {
+      "@type": "Organization",
+      "name": "The New York Times Learning Network"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=new-york-times-student-contests"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "Sakura Science High School Program (Japan Immersion)",
+    "description": "Eligible for Class 10 - 12. Full International Sponsorship: Round-trip flights to Japan, 4-star hotel stay, meals, and visits to Japanese universities, JAXA, and Nobel laureates. Application deadline: October 30, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Japan Science and Technology Agency (JST) & Ministry of Education / DST Govt of India"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=sakura-science-high-school-japan"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "Kennedy-Lugar Youth Exchange and Study (YES) Program (USA Full Academic Year)",
+    "description": "Eligible for Class 9 - 11 (Ages 15 - 17). Full Scholarship Valued at $35,000+: US High School Tuition, Round-trip International Flights, American Host Family Accommodation, Health Insurance, and Monthly Living Allowance. Application deadline: August 31, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Bureau of Educational and Cultural Affairs, US Department of State & AFS India"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=yes-program-usa-exchange"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "JENESYS Youth Exchange Programme (Japan)",
+    "description": "Eligible for Class 10 - 12 (Ages 15 - 18). Full International Hospitality: Tokyo bullet train travel, traditional homestay, visits to robotics centers and historic shrines. Application deadline: October 15, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Ministry of Foreign Affairs (MOFA) Japan & Ministry of Youth Affairs and Sports, Govt of India"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=jenesys-japan-exchange"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "Ek Bharat Shreshtha Bharat (EBSB) Student Cultural Exchange",
+    "description": "Eligible for Class 6 - 12. Full sponsorship: Free travel, lodging, historical monument tours, and culinary exchanges. Application deadline: Rolling (Nominated by School Principal).",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Ministry of Education & All State Governments"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=ek-bharat-shreshtha-bharat"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    "name": "National Bal Shree Honour - Highest National Honour for Creative Children",
+    "description": "Eligible for Ages 9 - 16. Plaque, Citation, Cash Award of ₹15,000 + Kisan Vikas Patra + Conferred by the Hon’ble President of India at Rashtrapati Bhavan. Application deadline: August 31, 2026.",
+    "organizer": {
+      "@type": "Organization",
+      "name": "National Bal Bhavan, Ministry of Education, Govt of India"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "url": "https://myark.in/?id=national-bal-shree-honour"
+  }
+]

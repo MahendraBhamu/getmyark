@@ -1,0 +1,40 @@
+{
+  "name": "myark",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "seo": "node scripts/generate-seo.mjs",
+    "build": "node scripts/generate-seo.mjs && vite build && node scripts/generate-seo.mjs --dist",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "scan": "python scripts/scraper_pipeline.py --catalog-only && node scripts/generate-seo.mjs",
+    "scan:discover": "python scripts/scraper_pipeline.py --deep && node scripts/generate-seo.mjs",
+    "scan:discover:central": "python scripts/scraper_pipeline.py --central-only --deep && node scripts/generate-seo.mjs",
+    "scan:schedule": "python scripts/schedule_discovery.py --every-hours 6 --deep",
+    "scan:once": "python scripts/schedule_discovery.py --once --deep",
+    "scan:hubs": "python scripts/scraper_pipeline.py --list-hubs",
+    "scan:balance": "python scripts/scraper_pipeline.py --rebalance-queue",
+    "scan:arts": "python scripts/scraper_pipeline.py --arts-only --deep && python scripts/scraper_pipeline.py --rebalance-queue",
+    "scan:import": "python scripts/import_pending_scans.py --clear-pending && node scripts/generate-seo.mjs",
+    "scan:publish": "python scripts/schedule_discovery.py --once --deep && python scripts/import_pending_scans.py --clear-pending && node scripts/generate-seo.mjs",
+    "scan:setup": "pip install -r requirements-scraper.txt && playwright install chromium"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.79.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "oxlint": "^1.90.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.3.6"
+  }
+}

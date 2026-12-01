@@ -1,0 +1,62 @@
+{
+  "scholarships": {
+    "name": "Scholarships & Financial Grants",
+    "icon": "GraduationCap",
+    "color": "emerald",
+    "description": "Govt and corporate merit-cum-means grants for school education, tuition, and higher studies."
+  },
+  "olympiads": {
+    "name": "Olympiads & Competitive Exams",
+    "icon": "Trophy",
+    "color": "amber",
+    "description": "National & International Olympiad pipelines in Math, Science, English, Cyber & Reasoning."
+  },
+  "tech_science": {
+    "name": "Tech, Robotics & Science Fairs",
+    "icon": "Cpu",
+    "color": "cyan",
+    "description": "Science fairs, research challenges, robotics hackathons, and national innovation awards."
+  },
+  "debate_mun": {
+    "name": "Debate, MUN & Public Speaking",
+    "icon": "Mic",
+    "color": "purple",
+    "description": "Parliamentary debates, Model UNs, speech competitions, and international oratory circuits."
+  },
+  "film_auditions": {
+    "name": "Film, Media & Reality Auditions",
+    "icon": "Video",
+    "color": "rose",
+    "description": "Youth film festivals, NCERT digital media contests, theatre workshops, and national TV auditions."
+  },
+  "dance_arts": {
+    "name": "Dance & Performing Arts",
+    "icon": "Sparkles",
+    "color": "pink",
+    "description": "Govt cultural youth festivals, Ministry of Culture talent schemes, and international dance qualifiers."
+  },
+  "music_theatre": {
+    "name": "Music & Theatre",
+    "icon": "Music",
+    "color": "indigo",
+    "description": "Graded international music assessments (Trinity, ABRSM) and national children's theatre festivals."
+  },
+  "creative_writing": {
+    "name": "Art, Design & Creative Writing",
+    "icon": "Palette",
+    "color": "orange",
+    "description": "Doodle for Google, international essay prizes, MyGov design challenges, and Shankar's art contest."
+  },
+  "foreign_exchanges": {
+    "name": "Govt Exchanges & International Study",
+    "icon": "Globe",
+    "color": "blue",
+    "description": "Fully funded foreign immersion in Japan & USA, national cultural exchanges, and Bal Shree honour."
+  },
+  "sports_wellness": {
+    "name": "Sports, Fitness & Wellness",
+    "icon": "HeartPulse",
+    "color": "teal",
+    "description": "National school games, Khelo India, Fit India challenges, Yoga Olympiad, and student wellness programs."
+  }
+}
