@@ -27,7 +27,7 @@
     "feeAmount": 0,
     "prize": "₹4,000 per annum academic allowance + full tuition fee coverage",
     "prizeSummary": "Direct Bank Transfer (DBT) directly into student's Aadhaar-linked bank account",
-    "deadline": "August 31, 2026",
+    "deadline": "State-wise (Check NSP portal)",
     "eventDate": "Disbursement starts October 2026",
     "pipeline": [
       "Step 1: Registration on National Scholarship Portal (scholarships.gov.in)",
@@ -70,7 +70,8 @@
       "officialCircularUrl": "https://scholarships.gov.in",
       "recommendedBooks": "NCERT Exemplar Class 8 & 10",
       "prepDuration": "1 - 2 months NCERT revision"
-    }
+    },
+    "lastVerified": "2026-12-02"
   },
   {
     "id": "pm-yasasvi-top-class",
@@ -102,7 +103,7 @@
     "feeAmount": 0,
     "prize": "Up to ₹75,000/yr (Class 9-10) and ₹1,25,000/yr (Class 11-12) to cover full tuition, hostel & books",
     "prizeSummary": "100% full sponsorship covering school tuition fee, hostel fee, and educational stationery allowance",
-    "deadline": "September 15, 2026",
+    "deadline": "November 30, 2026",
     "eventDate": "Annual Grant Disbursement",
     "pipeline": [
       "Step 1: Verification of student admission in listed Top-Class School",
@@ -143,7 +144,8 @@
       "officialCircularUrl": "https://scholarships.gov.in",
       "recommendedBooks": "NCERT Exemplar Class 8 & 10",
       "prepDuration": "1 - 2 months NCERT revision"
-    }
+    },
+    "lastVerified": "2026-12-02"
   },
   {
     "id": "vidyasaarathi-scholarships",
@@ -243,16 +245,16 @@
     "minAge": 10,
     "maxAge": 19,
     "eligibilitySummary": [
-      "MANAK Track: Students of Class 6 to 10 with innovative science ideas nominated by schools",
-      "SHE Track: Top 1% of Class 12 board exam scorers pursuing Natural & Basic Sciences (B.Sc/Int. M.Sc)",
-      "Students with JEE/NEET ranks within top 10,000 opting for basic sciences"
+      "Students studying in Class 6 to Class 10 across recognized Indian schools",
+      "Each school can nominate up to 5 original science or technology ideas on E-MIAS",
+      "2026–27 nominations closed on 10 October 2026"
     ],
     "registrationMode": "Both Individual & School",
     "format": "Online Application & National Fair",
     "location": "Pan-India",
     "fee": "Free",
     "feeAmount": 0,
-    "prize": "₹10,000 prototype award (MANAK) | ₹80,000/year (₹60k cash + ₹20k summer research mentorship)",
+    "prize": "₹10,000 innovation award transferred directly to selected students",
     "prizeSummary": "₹10,000 innovation award directly to selected Class 6–10 student bank accounts.",
     "deadline": "October 10, 2026",
     "eventDate": "Annual Review Cycle",
@@ -676,8 +678,8 @@
     "feeAmount": 200,
     "prize": "National Top 1% Certificate + Selection for INJSO (Stage 2)",
     "prizeSummary": "Gateway to International Junior Science Olympiad (IJSO)",
-    "deadline": "September 14, 2026",
-    "eventDate": "November 24, 2026",
+    "deadline": "November 2026 (2026–27 cycle)",
+    "eventDate": "November 2026 (Check HBCSE for 2027–28)",
     "pipeline": [
       "Stage 1: NSEJS (IAPT)",
       "Stage 2: INJSO (HBCSE)",
@@ -685,7 +687,7 @@
       "Stage 4: IJSO (Represent India Internationally)"
     ],
     "howToApply": "Register on iapt.org.in or through school exam coordinator.",
-    "officialUrl": "https://www.iapt.org.in",
+    "officialUrl": "https://olympiads.hbcse.tifr.res.in/",
     "syllabusUrl": "https://olympiads.hbcse.tifr.res.in/olympiads/junior-science-olympiad/",
     "featured": true,
     "tags": [
@@ -714,7 +716,8 @@
       "officialCircularUrl": "https://www.iapt.org.in",
       "recommendedBooks": "Official guidelines and syllabus published by the organizing body",
       "prepDuration": "2 - 4 weeks preparation"
-    }
+    },
+    "lastVerified": "2026-12-02"
   },
   {
     "id": "nsep-physics-olympiad",
@@ -1337,8 +1340,8 @@
     "feeAmount": 150,
     "prize": "1st Rank: ₹20,000 + Gold Medal | 2nd: ₹10,000 | 3rd: ₹5,000 | Class Topper Medals",
     "prizeSummary": "Comprehensive educational excursion trips to NASA / educational hubs for top national winners",
-    "deadline": "August 31, 2026",
-    "eventDate": "November - December 2026",
+    "deadline": "December 20, 2026",
+    "eventDate": "Dec 2026 – Jan 2027",
     "pipeline": [
       "Level 1: School/Online level test",
       "Level 2: Zonal level for top 1,000 rankers",
@@ -1374,7 +1377,8 @@
       "officialCircularUrl": "https://www.silverzone.org",
       "recommendedBooks": "Official guidelines and syllabus published by the organizing body",
       "prepDuration": "2 - 4 weeks preparation"
-    }
+    },
+    "lastVerified": "2026-12-02"
   },
   {
     "id": "iris-national-science-fair",
@@ -1619,7 +1623,7 @@
       "Step 3: Submit project report and video on AIM portal",
       "Step 4: Top 400 teams enter Student Innovator Program with corporate mentors"
     ],
-    "howToApply": "Submit via aim.gov.in ATL Marathon portal.",
+    "howToApply": "Check schoolinnovationmarathon.org for 2026–27 School Innovation Marathon submission guidelines.",
     "officialUrl": "https://schoolinnovationmarathon.org/",
     "syllabusUrl": "https://aim.gov.in",
     "featured": true,
@@ -3167,141 +3171,6 @@
     }
   },
   {
-    "id": "national-youth-festival-myas",
-    "title": "National Youth Festival - Ministry of Youth Affairs & Sports",
-    "shortTitle": "National Youth Festival",
-    "category": "dance_arts",
-    "subCategory": "Government Cultural Festival",
-    "organizer": "Ministry of Youth Affairs and Sports, Govt of India",
-    "organizerType": "Government",
-    "eligibleGrades": [
-      10,
-      11,
-      12
-    ],
-    "gradeRange": "Ages 15 - 29 (Class 10 - 12)",
-    "minAge": 15,
-    "maxAge": 19,
-    "eligibilitySummary": [
-      "Youth representing states and UTs in Folk Dance, Folk Song, One-Act Play, Elocution, and Classical Music"
-    ],
-    "registrationMode": "State Department of Youth Welfare",
-    "format": "5-Day National Residential Festival",
-    "location": "Host City (Nashik / Hubballi / Puducherry rotation)",
-    "fee": "Free",
-    "feeAmount": 0,
-    "prize": "National Youth Championship Trophies + Certificates + Inaugurated by Hon'ble Prime Minister of India",
-    "prizeSummary": "Full hospitality, 3-tier AC train travel, and local transport borne by Govt of India",
-    "deadline": "November 30, 2026",
-    "eventDate": "January 12 - 16, 2027 (National Youth Day)",
-    "pipeline": [
-      "District Youth Festival -> State Youth Festival -> Selected State Contingent flies to National Festival"
-    ],
-    "howToApply": "Register via your district youth welfare officer or MYBharat portal.",
-    "officialUrl": "https://yas.nic.in",
-    "syllabusUrl": "https://mybharat.gov.in",
-    "featured": true,
-    "tags": [
-      "Govt of India",
-      "Prime Minister Inauguration",
-      "National Youth Day",
-      "Free Hospitality"
-    ],
-    "registeredCount": 7280,
-    "isVerified": true,
-    "daysLeft": 21,
-    "isClosingSoon": true,
-    "intelligencePack": {
-      "cutoff": "Merit-based qualification / Open registration",
-      "syllabus": [
-        "Standard Ages 15 - 29 (Class 10 - 12) curriculum and creative application"
-      ],
-      "pastPapers": [
-        {
-          "year": "Official",
-          "title": "National Youth Festival Official Information Bulletin & Guidelines",
-          "url": "https://yas.nic.in"
-        }
-      ],
-      "officialCircularUrl": "https://yas.nic.in",
-      "recommendedBooks": "Official guidelines and syllabus published by the organizing body",
-      "prepDuration": "2 - 4 weeks preparation"
-    }
-  },
-  {
-    "id": "abss-global-cultural-olympiad",
-    "title": "Akhil Bharatiya Sanskrutik Sangh (ABSS) Global Cultural Olympiad",
-    "shortTitle": "ABSS Cultural Olympiad",
-    "category": "dance_arts",
-    "subCategory": "Cultural Olympiad",
-    "organizer": "Akhil Bharatiya Sanskrutik Sangh (Affiliated to UNESCO International Dance Council)",
-    "organizerType": "Autonomous/Academic",
-    "eligibleGrades": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
-    "gradeRange": "All Ages (Class 1 - 12 & Youth)",
-    "minAge": 5,
-    "maxAge": 19,
-    "eligibilitySummary": [
-      "Classical dance (Bharatnatyam, Kathak, Odissi, Kuchipudi, Mohiniyattam), Drama, Folk dance, Instrumental and Vocal"
-    ],
-    "registrationMode": "Individual or Dance Academy",
-    "format": "National Fest in Pune -> Global Olympiad in Dubai / Singapore / Thailand",
-    "location": "Pune, Maharashtra & International Host City",
-    "fee": "Nominal",
-    "feeAmount": 1500,
-    "prize": "Rashtriya Nritya Shiromani & Sangeet Ratna Titles + UNESCO International Dance Council Certification",
-    "prizeSummary": "Official UNESCO CID membership credential recognized across 170+ countries",
-    "deadline": "April 30, 2026",
-    "eventDate": "May 2026 (Pune) & December 2026 (Dubai)",
-    "pipeline": [
-      "National screening in Pune -> Top artists perform at International Cultural Olympiad"
-    ],
-    "howToApply": "Register on abss.org.in.",
-    "officialUrl": "https://www.abss.org.in",
-    "syllabusUrl": "https://www.abss.org.in/events",
-    "featured": false,
-    "tags": [
-      "UNESCO CID",
-      "Classical Dance",
-      "Kathak",
-      "Bharatnatyam",
-      "Pune",
-      "Dubai"
-    ],
-    "registeredCount": 2650,
-    "isVerified": true,
-    "daysLeft": 28,
-    "isClosingSoon": false,
-    "intelligencePack": {
-      "cutoff": "Merit-based qualification / Open registration",
-      "syllabus": [
-        "Standard All Ages (Class 1 - 12 & Youth) curriculum and creative application"
-      ],
-      "pastPapers": [
-        {
-          "year": "Official",
-          "title": "ABSS Cultural Olympiad Official Information Bulletin & Guidelines",
-          "url": "https://www.abss.org.in"
-        }
-      ],
-      "officialCircularUrl": "https://www.abss.org.in",
-      "recommendedBooks": "Official guidelines and syllabus published by the organizing body",
-      "prepDuration": "2 - 4 weeks preparation"
-    }
-  },
-  {
     "id": "trinity-college-london-exams",
     "title": "Trinity College London Graded Music & Drama Assessments",
     "shortTitle": "Trinity College London Exams",
@@ -3441,78 +3310,6 @@
         }
       ],
       "officialCircularUrl": "https://www.abrsm.org",
-      "recommendedBooks": "Official guidelines and syllabus published by the organizing body",
-      "prepDuration": "2 - 4 weeks preparation"
-    }
-  },
-  {
-    "id": "iymc-youth-music-competitions",
-    "title": "International Youth Music Competitions (IYMC)",
-    "shortTitle": "IYMC (Music Competitions)",
-    "category": "music_theatre",
-    "subCategory": "Classical & Contemporary Music",
-    "organizer": "International Youth Music Competitions (Atlanta, USA)",
-    "organizerType": "International",
-    "eligibleGrades": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
-    "gradeRange": "Ages 5 - 18",
-    "minAge": 5,
-    "maxAge": 18,
-    "eligibilitySummary": [
-      "Categories in Piano, Strings, Woodwinds, Brass, Percussion, Voice, and Chamber Music for youth"
-    ],
-    "registrationMode": "Individual (Direct)",
-    "format": "Online Video Performance Evaluation",
-    "location": "Global Online",
-    "fee": "Nominal",
-    "feeAmount": 2800,
-    "prize": "1st, 2nd, 3rd Prize Laureate Diplomas + Carnegie Hall / DiMenna Center New York Winner Recital Invitations",
-    "prizeSummary": "Winning young musicians invited to perform live in New York City concert halls",
-    "deadline": "Monthly Competition Cycles",
-    "eventDate": "Monthly throughout the year",
-    "pipeline": [
-      "Submit YouTube performance link -> International adjudicators grade performance -> Laureate certificates awarded"
-    ],
-    "howToApply": "Submit via iymcusa.com.",
-    "officialUrl": "https://www.iymcusa.com",
-    "syllabusUrl": "https://www.iymcusa.com/guidelines",
-    "featured": false,
-    "tags": [
-      "Carnegie Hall NYC",
-      "Piano",
-      "Violin",
-      "Classical Recital",
-      "Laureate"
-    ],
-    "registeredCount": 3100,
-    "isVerified": true,
-    "daysLeft": 49,
-    "isClosingSoon": false,
-    "intelligencePack": {
-      "cutoff": "Merit-based qualification / Open registration",
-      "syllabus": [
-        "Standard Ages 5 - 18 curriculum and creative application"
-      ],
-      "pastPapers": [
-        {
-          "year": "Official",
-          "title": "IYMC (Music Competitions) Official Information Bulletin & Guidelines",
-          "url": "https://www.iymcusa.com"
-        }
-      ],
-      "officialCircularUrl": "https://www.iymcusa.com",
       "recommendedBooks": "Official guidelines and syllabus published by the organizing body",
       "prepDuration": "2 - 4 weeks preparation"
     }
@@ -4737,123 +4534,6 @@
     "importedAt": "2026-11-26T10:50:23.984532+00:00"
   },
   {
-    "id": "scraped-dst-inspire-fed9f715",
-    "title": "INSPIRE-MANAK Scheme - SAKURA Science High School Program of Japan 2026 - reg.",
-    "shortTitle": "INSPIRE-MANAK SAKURA Science Japan",
-    "category": "tech_science",
-    "subCategory": "Scraped Circular",
-    "organizer": "Dept of Science & Technology",
-    "organizerType": "Government",
-    "eligibleGrades": [
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
-    "gradeRange": "Class 6 - 12 (Verify Circular)",
-    "minAge": 10,
-    "maxAge": 18,
-    "eligibilitySummary": [
-      "Discovered from DST INSPIRE-MANAK",
-      "Verify exact eligibility & dates in the official circular"
-    ],
-    "registrationMode": "Verify on Portal",
-    "format": "Online / School",
-    "location": "Pan-India / State",
-    "fee": "See official page",
-    "feeAmount": null,
-    "prize": "Official Certificate / Award (Verify Circular)",
-    "prizeSummary": "Source: DST INSPIRE-MANAK",
-    "deadline": "Check Official Circular",
-    "eventDate": "See circular",
-    "pipeline": [
-      "Step 1: Open official circular",
-      "Step 2: Register before cutoff"
-    ],
-    "howToApply": "Visit official link: https://www.inspireawards-dst.gov.in/download/updates/SAKURA-Ltr-2026.pdf",
-    "officialUrl": "https://www.inspireawards-dst.gov.in/download/updates/SAKURA-Ltr-2026.pdf",
-    "syllabusUrl": "https://www.inspireawards-dst.gov.in/download/updates/SAKURA-Ltr-2026.pdf",
-    "featured": false,
-    "tags": [
-      "DST INSPIRE-MANAK",
-      "Imported from scan",
-      "Scraped"
-    ],
-    "isVerified": false,
-    "sourceHub": "dst-inspire",
-    "confidenceScore": 66,
-    "confidenceTier": "medium",
-    "scanReasons": [
-      "Opportunity wording",
-      "School or student context",
-      "Specific title",
-      "Official page opened"
-    ],
-    "fromScan": false,
-    "submittedAt": "2026-11-26T10:47:00.147873+00:00",
-    "linkStatus": "ok",
-    "importedAt": "2026-11-26T10:50:23.984532+00:00"
-  },
-  {
-    "id": "scraped-punjab-edu-a9a2a934",
-    "title": "Regarding Organisation of Quiz Competitions under NSQF for Class 12 Students (2025–26)",
-    "shortTitle": "Punjab NSQF Class 12 Quiz",
-    "category": "creative_writing",
-    "subCategory": "Scraped Circular",
-    "organizer": "SSA Punjab",
-    "organizerType": "Government",
-    "eligibleGrades": [
-      12
-    ],
-    "gradeRange": "Class 12",
-    "minAge": 10,
-    "maxAge": 18,
-    "eligibilitySummary": [
-      "Discovered from Punjab School Education",
-      "Verify exact eligibility & dates in the official circular"
-    ],
-    "registrationMode": "Verify on Portal",
-    "format": "Online / School",
-    "location": "Pan-India / State",
-    "fee": "See official page",
-    "feeAmount": null,
-    "prize": "Official Certificate / Award (Verify Circular)",
-    "prizeSummary": "Source: Punjab School Education",
-    "deadline": "Check Official Circular",
-    "eventDate": "See circular",
-    "pipeline": [
-      "Step 1: Open official circular",
-      "Step 2: Register before cutoff"
-    ],
-    "howToApply": "Visit official link: http://download.ssapunjab.org/sub/instructions/2026/January/Regarding%20the%20organisation%20of%20Quiz%20Competitions%20under%20NSQF%20for%2012th%20Class%20Students%20in%20the%20year%202025-26..pdf",
-    "officialUrl": "http://download.ssapunjab.org/sub/instructions/2026/January/Regarding%20the%20organisation%20of%20Quiz%20Competitions%20under%20NSQF%20for%2012th%20Class%20Students%20in%20the%20year%202025-26..pdf",
-    "syllabusUrl": "http://download.ssapunjab.org/sub/instructions/2026/January/Regarding%20the%20organisation%20of%20Quiz%20Competitions%20under%20NSQF%20for%2012th%20Class%20Students%20in%20the%20year%202025-26..pdf",
-    "featured": false,
-    "tags": [
-      "Punjab School Education",
-      "Imported from scan",
-      "Scraped"
-    ],
-    "isVerified": true,
-    "sourceHub": "punjab-edu",
-    "confidenceScore": 86,
-    "confidenceTier": "high",
-    "scanReasons": [
-      "Opportunity wording",
-      "School or student context",
-      "Specific title",
-      "Class 12",
-      "Official page opened"
-    ],
-    "fromScan": false,
-    "submittedAt": "2026-11-26T10:46:45.396294+00:00",
-    "linkStatus": "ok",
-    "importedAt": "2026-11-26T10:50:23.986082+00:00"
-  },
-  {
     "id": "scraped-cbse-academic-c5cd8049",
     "title": "Participation in Rashtriya Kavya Utsav – National Recitation Competition on Rashtriya e-Pustakalaya (ReP) for students of Classes IX–XII",
     "shortTitle": "CBSE Rashtriya Kavya Utsav",
@@ -5095,130 +4775,6 @@
     "linkStatus": "ok",
     "importedAt": "2026-11-26T10:50:23.986082+00:00",
     "lastVerified": "2026-12-02"
-  },
-  {
-    "id": "scraped-meghalaya-edu-90711c09",
-    "title": "Pragati and Saksham Schemes of Scholarships from AICTE (Apply Online)",
-    "shortTitle": "AICTE Pragati & Saksham Scholarships",
-    "category": "scholarships",
-    "subCategory": "Scraped Circular",
-    "organizer": "Govt of Meghalaya",
-    "organizerType": "Government",
-    "eligibleGrades": [
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
-    "gradeRange": "Class 6 - 12 (Verify Circular)",
-    "minAge": 10,
-    "maxAge": 18,
-    "eligibilitySummary": [
-      "Discovered from Meghalaya Education",
-      "Verify exact eligibility & dates in the official circular"
-    ],
-    "registrationMode": "Verify on Portal",
-    "format": "Online / School",
-    "location": "Pan-India / State",
-    "fee": "See official page",
-    "feeAmount": null,
-    "prize": "Official Certificate / Award (Verify Circular)",
-    "prizeSummary": "Source: Meghalaya Education",
-    "deadline": "30 November 2026",
-    "eventDate": "See circular",
-    "pipeline": [
-      "Step 1: Open official circular",
-      "Step 2: Register before cutoff"
-    ],
-    "howToApply": "Visit official link: http://scholarships.gov.in",
-    "officialUrl": "http://scholarships.gov.in",
-    "syllabusUrl": "http://scholarships.gov.in",
-    "featured": false,
-    "tags": [
-      "Meghalaya Education",
-      "Imported from scan",
-      "Scraped"
-    ],
-    "isVerified": true,
-    "sourceHub": "meghalaya-edu",
-    "confidenceScore": 88,
-    "confidenceTier": "high",
-    "scanReasons": [
-      "Opportunity wording",
-      "School or student context",
-      "Specific title",
-      "Deadline 30 November 2026",
-      "Official page opened"
-    ],
-    "fromScan": false,
-    "submittedAt": "2026-11-26T10:46:50.483052+00:00",
-    "linkStatus": "ok",
-    "importedAt": "2026-11-26T10:50:23.986082+00:00"
-  },
-  {
-    "id": "scraped-arunachal-edu-a95efd90",
-    "title": "National Scholarship Portal",
-    "shortTitle": "National Scholarship Portal (NSP)",
-    "category": "scholarships",
-    "subCategory": "Scraped Circular",
-    "organizer": "Govt of Arunachal Pradesh",
-    "organizerType": "Government",
-    "eligibleGrades": [
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
-    "gradeRange": "Class 6 - 12 (Verify Circular)",
-    "minAge": 10,
-    "maxAge": 18,
-    "eligibilitySummary": [
-      "Discovered from Arunachal Education",
-      "Verify exact eligibility & dates in the official circular"
-    ],
-    "registrationMode": "Verify on Portal",
-    "format": "Online / School",
-    "location": "Pan-India / State",
-    "fee": "See official page",
-    "feeAmount": null,
-    "prize": "Official Certificate / Award (Verify Circular)",
-    "prizeSummary": "Source: Arunachal Education",
-    "deadline": "31 October 2026",
-    "eventDate": "See circular",
-    "pipeline": [
-      "Step 1: Open official circular",
-      "Step 2: Register before cutoff"
-    ],
-    "howToApply": "Visit official link: https://scholarships.gov.in/Students",
-    "officialUrl": "https://scholarships.gov.in/Students",
-    "syllabusUrl": "https://scholarships.gov.in/Students",
-    "featured": false,
-    "tags": [
-      "Imported from scan",
-      "Arunachal Education",
-      "Scraped"
-    ],
-    "isVerified": true,
-    "sourceHub": "arunachal-edu",
-    "confidenceScore": 88,
-    "confidenceTier": "high",
-    "scanReasons": [
-      "Opportunity wording",
-      "School or student context",
-      "Specific title",
-      "Deadline 31 October 2026",
-      "Official page opened"
-    ],
-    "fromScan": false,
-    "submittedAt": "2026-11-26T10:46:52.150335+00:00",
-    "linkStatus": "ok",
-    "importedAt": "2026-11-26T10:50:23.986082+00:00"
   },
   {
     "id": "khelo-india-youth-games",
@@ -5620,6 +5176,144 @@
       "hdfc",
       "ecss",
       "merit-cum-means"
+    ],
+    "isVerified": true,
+    "lastVerified": "2026-12-02"
+  },
+  {
+    "id": "tata-capital-pankh-scholarship-2026-27",
+    "title": "The Tata Capital Pankh Scholarship Programme 2026–27",
+    "shortTitle": "Tata Capital Pankh 2026–27",
+    "category": "scholarships",
+    "subCategory": "Corporate Merit-cum-Means",
+    "organizer": "Tata Capital Limited (via Buddy4Study)",
+    "organizerType": "Private/Foundation",
+    "eligibleGrades": [
+      11,
+      12
+    ],
+    "gradeRange": "Class 11 - 12",
+    "minAge": null,
+    "maxAge": null,
+    "eligibilitySummary": [
+      "Indian students studying in Class 11 or Class 12 at a recognized school",
+      "At least 60% marks in the preceding academic year",
+      "Annual family income up to ₹2,50,000 from all sources"
+    ],
+    "registrationMode": "Online Individual",
+    "format": "Online Application",
+    "location": "Pan-India",
+    "fee": "Free",
+    "feeAmount": 0,
+    "prize": "Up to 80% of tuition fees or ₹10,000 (whichever is less)",
+    "prizeSummary": "Tata Capital Pankh scholarship for Class 11–12 closing 15 Dec 2026.",
+    "deadline": "December 15, 2026",
+    "eventDate": "Academic Year 2026–27",
+    "howToApply": "Apply online through Buddy4Study before 15 Dec 2026 with mark sheet and income proof.",
+    "officialUrl": "https://www.buddy4study.com/page/the-tata-capital-pankh-scholarship-programme",
+    "featured": true,
+    "tags": [
+      "scholarship",
+      "tata capital",
+      "pankh",
+      "class 11",
+      "class 12"
+    ],
+    "isVerified": true,
+    "lastVerified": "2026-12-02"
+  },
+  {
+    "id": "indian-talent-olympiad-2026-27",
+    "title": "Indian Talent Olympiad (ITO) 2026–27",
+    "shortTitle": "Indian Talent Olympiad 2026–27",
+    "category": "olympiads",
+    "subCategory": "Multi-Subject Olympiad",
+    "organizer": "Indian Talent Olympiad",
+    "organizerType": "Private/Foundation",
+    "eligibleGrades": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "gradeRange": "Class 1 - 10",
+    "minAge": null,
+    "maxAge": null,
+    "eligibilitySummary": [
+      "Open to students in Classes 1 to 10 across India",
+      "Subjects include Science, Maths, English, GK, Computer, Drawing, and Essay"
+    ],
+    "registrationMode": "Online Individual / School",
+    "format": "Online / Offline Exam",
+    "location": "Pan-India",
+    "fee": "₹150–₹200",
+    "feeAmount": 150,
+    "prize": "Cash scholarships, laptops, tablets, medals, and certificates",
+    "prizeSummary": "National Olympiad exams for Classes 1–10 with individual & school slots.",
+    "deadline": "December 15, 2026",
+    "eventDate": "December 2026 – January 2027 slots",
+    "howToApply": "Register individually online or through your school on indiantalent.org.",
+    "officialUrl": "https://www.indiantalent.org/",
+    "featured": false,
+    "tags": [
+      "olympiad",
+      "ito",
+      "indian talent"
+    ],
+    "isVerified": true,
+    "lastVerified": "2026-12-02"
+  },
+  {
+    "id": "buddy4study-india-foundation-scholarship-2026-27",
+    "title": "Buddy4Study India Foundation Scholarship 2026–27",
+    "shortTitle": "Buddy4Study Foundation 2026–27",
+    "category": "scholarships",
+    "subCategory": "Merit-cum-Means Scholarship",
+    "organizer": "Buddy4Study India Foundation",
+    "organizerType": "Private/Foundation",
+    "eligibleGrades": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 1 - 12",
+    "minAge": null,
+    "maxAge": null,
+    "eligibilitySummary": [
+      "Open to meritorious and financially needy Indian students",
+      "Check Buddy4Study portal for active school-level cohorts and document rules"
+    ],
+    "registrationMode": "Online Individual",
+    "format": "Online Application",
+    "location": "Pan-India",
+    "fee": "Free",
+    "feeAmount": 0,
+    "prize": "Financial assistance for school tuition and academic expenses",
+    "prizeSummary": "Buddy4Study India Foundation scholarship support closing 31 Dec 2026.",
+    "deadline": "December 31, 2026",
+    "eventDate": "Academic Year 2026–27",
+    "howToApply": "Apply online on buddy4study.com before 31 Dec 2026.",
+    "officialUrl": "https://www.buddy4study.com/",
+    "featured": false,
+    "tags": [
+      "scholarship",
+      "buddy4study",
+      "financial aid"
     ],
     "isVerified": true,
     "lastVerified": "2026-12-02"

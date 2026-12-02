@@ -61,6 +61,18 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://getmyark.com/scholarships/class-9-10/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://getmyark.com/scholarships/girls/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://getmyark.com/c/scholarships/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>daily</changefreq>
@@ -194,13 +206,13 @@
   </url>
   <url>
     <loc>https://getmyark.com/o/pm-yasasvi-pre-matric/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://getmyark.com/o/pm-yasasvi-top-class/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -248,7 +260,7 @@
   </url>
   <url>
     <loc>https://getmyark.com/o/nsejs-science-olympiad/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -308,7 +320,7 @@
   </url>
   <url>
     <loc>https://getmyark.com/o/silverzone-olympiads-suite/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -469,18 +481,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://getmyark.com/o/national-youth-festival-myas/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://getmyark.com/o/abss-global-cultural-olympiad/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://getmyark.com/o/trinity-college-london-exams/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -488,12 +488,6 @@
   </url>
   <url>
     <loc>https://getmyark.com/o/abrsm-music-assessments/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://getmyark.com/o/iymc-youth-music-competitions/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -601,18 +595,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://getmyark.com/o/scraped-dst-inspire-fed9f715/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://getmyark.com/o/scraped-punjab-edu-a9a2a934/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://getmyark.com/o/scraped-cbse-academic-c5cd8049/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -633,18 +615,6 @@
   <url>
     <loc>https://getmyark.com/o/scraped-mygov-home-c9532260/</loc>
     <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://getmyark.com/o/scraped-meghalaya-edu-90711c09/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://getmyark.com/o/scraped-arunachal-edu-a95efd90/</loc>
-    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -695,5 +665,23 @@
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://getmyark.com/o/tata-capital-pankh-scholarship-2026-27/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://getmyark.com/o/indian-talent-olympiad-2026-27/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://getmyark.com/o/buddy4study-india-foundation-scholarship-2026-27/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

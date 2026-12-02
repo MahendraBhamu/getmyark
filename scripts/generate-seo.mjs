@@ -345,7 +345,8 @@ function prerenderDist() {
       boot: { about: true },
       articleHtml: `<p><a href="/">Myark</a> / About</p>
         <h1>Democratizing opportunity discovery for 250M+ Indian school students</h1>
-        <p>${escapeHtml(aboutDesc)}</p>`,
+        <p>${escapeHtml(aboutDesc)}</p>
+        <p>Follow the <a href="https://whatsapp.com/channel/0029VbBdZ5O545uvzvZf5V1A?utm_source=getmyark&amp;utm_medium=about_seo">Myark WhatsApp Channel</a> for daily Class 1–12 deadline alerts.</p>`,
     });
     const aboutDir = path.join(ROOT, 'dist/about');
     ensureDir(aboutDir);
@@ -358,7 +359,8 @@ function prerenderDist() {
     const count = catItems.length;
     const openCount = catItems.filter((o) => !isDeadlinePast(o.deadline)).length;
     const freeCount = catItems.filter((o) => o.feeAmount === 0 || o.fee === 'Free').length;
-    const title = `${meta.name} for Classes 1–12 in India | Myark`;
+    const fullCatTitle = `${meta.name} for Classes 1–12 in India | Myark`;
+    const title = fullCatTitle.length <= 60 ? fullCatTitle : `${meta.name} (Class 1–12) | Myark`;
     const description =
       meta.description ||
       `Browse ${count} verified ${meta.name} opportunities for Indian school students (${openCount} open or rolling). Official apply links only.`;
@@ -412,7 +414,8 @@ function prerenderDist() {
         <p>${count} opportunities listed (${openCount} open or rolling, ${freeCount} free entry). Filter by your class and registration mode, then apply only via the official link.</p>
         <ul>${list}</ul>
         <h2>Frequently Asked Questions</h2>
-        ${catFaqs.map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}`,
+        ${catFaqs.map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}
+        <p><a href="https://whatsapp.com/channel/0029VbBdZ5O545uvzvZf5V1A?utm_source=getmyark&amp;utm_medium=category_seo">Follow Myark WhatsApp Channel for daily deadline alerts</a></p>`,
     });
     const dir = path.join(ROOT, 'dist/c', key);
     ensureDir(dir);
@@ -477,7 +480,8 @@ function prerenderDist() {
         <p><strong>Quick answer:</strong> Class ${grade} students in India have ${openItems.length} open or rolling opportunities out of ${classItems.length} verified listings on Myark (${freeCount} free entry), all linking directly to official portals.</p>
         <ul>${listHtml}</ul>
         <h2>Frequently Asked Questions</h2>
-        ${classFaqs.map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}`,
+        ${classFaqs.map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}
+        <p><a href="https://whatsapp.com/channel/0029VbBdZ5O545uvzvZf5V1A?utm_source=getmyark&amp;utm_medium=class_seo">Follow Myark WhatsApp Channel for daily deadline alerts</a></p>`,
     });
     const dir = path.join(ROOT, 'dist/class', String(grade));
     ensureDir(dir);
@@ -555,7 +559,8 @@ function prerenderDist() {
         <h2>Official Sources</h2>
         <ul>${officialHtml}</ul>
         <h2>Frequently Asked Questions</h2>
-        ${faqHtml}`,
+        ${faqHtml}
+        <p><a href="https://whatsapp.com/channel/0029VbBdZ5O545uvzvZf5V1A?utm_source=getmyark&amp;utm_medium=guide_seo">Follow Myark WhatsApp Channel for daily Class 1–12 deadline alerts</a></p>`,
     });
 
     const relDir = guide.slug.replace(/^\/|\/$/g, '');

@@ -14,6 +14,11 @@
   RewriteCond %{QUERY_STRING} (?:^|&)category=([^&]+)
   RewriteRule ^$ /c/%1/? [L,R=301,QSD]
 
+  # 301 merged listings to canonical destinations
+  RewriteRule ^o/national-youth-festival-myas/?$ /c/dance_arts/ [L,R=301]
+  RewriteRule ^o/scraped-dst-inspire-fed9f715/?$ /o/inspire-she-dst/ [L,R=301]
+  RewriteRule ^o/scraped-arunachal-edu-a95efd90/?$ /c/scholarships/ [L,R=301]
+
   # Serve real files and prerendered directories as-is
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d

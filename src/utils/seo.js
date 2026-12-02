@@ -61,6 +61,8 @@ export function parseAppLocation(pathname = window.location.pathname, search = w
     [
       '/scholarships/nmms/',
       '/scholarships/class-8/',
+      '/scholarships/class-9-10/',
+      '/scholarships/girls/',
       '/scholarships/karnataka/',
       '/olympiads/sof/',
       '/olympiads/class-5/',
