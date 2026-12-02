@@ -97,7 +97,7 @@ export default function Footer({ onSelectCategory, onOpenAdmin, onOpenWellness, 
             </p>
             <div className="pt-2 flex flex-col gap-2">
               <a
-                href="https://whatsapp.com/channel/0029VbBdZ5O545uvzvZf5V1A"
+                href="https://whatsapp.com/channel/0029VbBdZ5O545uvzvZf5V1A?utm_source=getmyark&utm_medium=footer"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition-all shadow-sm w-fit"

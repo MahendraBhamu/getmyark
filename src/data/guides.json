@@ -1,0 +1,252 @@
+[
+  {
+    "slug": "/scholarships/nmms/",
+    "title": "NMMS 2026–27: State-wise Dates, Eligibility & ₹12,000 Scholarship",
+    "h1": "NMMS 2026–27: State-wise Dates, Eligibility & the ₹12,000 Scholarship",
+    "description": "NMMS 2026–27 provides ₹12,000 per year in Classes 9–12 for Class 8 government and aided school students. Check state-wise last dates, income limit (₹3.5 lakh), and SCERT links.",
+    "quickAnswer": "The National Means-cum-Merit Scholarship (NMMS) 2026–27 awards ₹12,000 per year (₹1,000/month) from Class 9 to 12 to meritorious Class 8 students in government and aided schools whose family income is up to ₹3,50,000. Tamil Nadu closes 4 Dec 2026; most other states closed in Oct–Nov 2026.",
+    "lastVerified": "2026-12-02",
+    "categoryLink": { "name": "Scholarships", "url": "/c/scholarships/" },
+    "tableCaption": "NMMS 2026–27 Key Details & State Windows",
+    "tableHeaders": ["State / Detail", "Window / Value", "Mode", "Status (2 Dec 2026)"],
+    "tableRows": [
+      ["Tamil Nadu (DGE)", "Closes 4 Dec 2026", "Offline via school", "Open"],
+      ["Rajasthan (SCERT)", "Closed 30 Nov 2026", "Online via school", "Closed"],
+      ["30+ Other States", "Closed Oct–Nov 2026", "State SCERT / NSP", "Check state SCERT for exam date"],
+      ["Scholarship Amount", "₹12,000 / year", "DBT via NSP (Class 9–12)", "Active"],
+      ["Income & Marks Rule", "≤ ₹3,50,000 / yr · 55% in Class 7 (50% SC/ST)", "MAT + SAT exam", "Central DSEL rule"]
+    ],
+    "officialLinks": [
+      { "label": "DSEL Official NMMS Scheme Page", "url": "https://www.dsel-education.gov.in/offerings/schemes-and-services/details/national-means-cum-merit-scholarship-scheme-IzNyYTMtQWa" },
+      { "label": "National Scholarship Portal (NSP)", "url": "https://scholarships.gov.in/" }
+    ],
+    "faqs": [
+      {
+        "q": "Who is eligible for NMMS 2026–27?",
+        "a": "Students studying in Class 8 in government, government-aided, or local body schools with at least 55% marks in Class 7 (50% for SC/ST) and annual parental income up to ₹3,50,000."
+      },
+      {
+        "q": "How much is the NMMS scholarship amount?",
+        "a": "Selected students receive ₹12,000 per year (₹1,000 per month) from Class 9 to Class 12, disbursed via the National Scholarship Portal (NSP)."
+      },
+      {
+        "q": "Which states still have NMMS 2026–27 applications open?",
+        "a": "As of 2 December 2026, Tamil Nadu accepts offline applications through schools until 4 December 2026. Most other states closed applications in October–November 2026."
+      }
+    ]
+  },
+  {
+    "slug": "/scholarships/class-8/",
+    "title": "Scholarships for Class 8 Students in India 2026–27",
+    "h1": "Scholarships for Class 8 Students in India 2026–27",
+    "description": "Verified scholarships for Class 8 students in India for 2026–27: NMMS (₹12,000/yr), Deen Dayal SPARSH Yojana, and state pre-matric portals with official links.",
+    "quickAnswer": "Class 8 students in India can apply for central schemes like NMMS (₹12,000/year for government and aided schools, income limit ₹3.5 lakh) and Deen Dayal SPARSH Yojana (₹6,000/year philately scholarship), plus state pre-matric portals such as Karnataka SSP (open until 31 Dec 2026).",
+    "lastVerified": "2026-12-02",
+    "categoryLink": { "name": "Scholarships", "url": "/c/scholarships/" },
+    "tableCaption": "Key Scholarships for Class 8 Students (2026–27)",
+    "tableHeaders": ["Scheme", "Amount", "Eligibility", "Status / Deadline"],
+    "tableRows": [
+      ["NMMS (DSEL / State SCERT)", "₹12,000 / year (Class 9–12)", "Class 8 govt/aided school, income ≤ ₹3.5L", "TN closes 4 Dec 2026; others closed"],
+      ["Karnataka SSP Pre-Matric", "State DBT grant", "Karnataka Class 1–10 (Social/Tribal/Edu)", "Open until 31 Dec 2026"],
+      ["Deen Dayal SPARSH Yojana", "₹6,000 / year", "Class 6–9 philately club/account + 60% marks", "Check India Post circle notice"],
+      ["National Scholarship Portal (NSP)", "Varies by central scheme", "Minority / SC / ST / Disability pre-matric", "Check NSP portal"]
+    ],
+    "officialLinks": [
+      { "label": "DSEL NMMS Scheme", "url": "https://www.dsel-education.gov.in/offerings/schemes-and-services/details/national-means-cum-merit-scholarship-scheme-IzNyYTMtQWa" },
+      { "label": "Karnataka SSP Portal", "url": "https://ssp.karnataka.gov.in/homepage/Schemes" }
+    ],
+    "faqs": [
+      {
+        "q": "What is the best government scholarship for Class 8 students in India?",
+        "a": "NMMS (National Means-cum-Merit Scholarship) is the flagship central scholarship for Class 8 students in government and aided schools, offering ₹12,000 per year through Class 12."
+      },
+      {
+        "q": "Can private school students in Class 8 apply for NMMS?",
+        "a": "No. NMMS is restricted to students enrolled in government, government-aided, or local body schools. Private school students can check state schemes or SPARSH Yojana."
+      }
+    ]
+  },
+  {
+    "slug": "/scholarships/karnataka/",
+    "title": "Karnataka Pre-Matric Scholarships 2026–27 (Class 1–10 Last Dates)",
+    "h1": "Karnataka Pre-Matric Scholarships for Class 1–10, 2026–27: Last Dates",
+    "description": "Karnataka State Scholarship Portal (SSP) pre-matric scholarship last dates for 2026–27. Social Welfare, Tribal Welfare, and Education schemes close 31 Dec 2026.",
+    "quickAnswer": "Karnataka's State Scholarship Portal (SSP) pre-matric scholarships for Classes 1–10 under Social Welfare, Tribal Welfare, and Primary & Secondary Education close on 31 December 2026. Students need a valid SATS ID and Aadhaar-seeded bank account to apply online.",
+    "lastVerified": "2026-12-02",
+    "categoryLink": { "name": "Scholarships", "url": "/c/scholarships/" },
+    "tableCaption": "Karnataka SSP Pre-Matric Deadlines (2026–27)",
+    "tableHeaders": ["Department", "Classes", "Last Date", "Portal"],
+    "tableRows": [
+      ["Social Welfare Department", "Class 1–10", "31 Dec 2026", "ssp.karnataka.gov.in"],
+      ["Tribal Welfare Department", "Class 1–10", "31 Dec 2026", "ssp.karnataka.gov.in"],
+      ["Primary & Secondary Education", "Class 1–10", "31 Dec 2026", "ssp.karnataka.gov.in"]
+    ],
+    "officialLinks": [
+      { "label": "Karnataka SSP Official Schemes", "url": "https://ssp.karnataka.gov.in/homepage/Schemes" }
+    ],
+    "faqs": [
+      {
+        "q": "What is the last date for Karnataka SSP pre-matric scholarship 2026–27?",
+        "a": "Social Welfare, Tribal Welfare, and Primary & Secondary Education pre-matric scholarships on ssp.karnataka.gov.in close on 31 December 2026."
+      },
+      {
+        "q": "What documents are required for Karnataka SSP?",
+        "a": "Students need their SATS ID, student Aadhaar number, caste/income certificate RD number (where applicable), and an Aadhaar-seeded bank account."
+      }
+    ]
+  },
+  {
+    "slug": "/olympiads/sof/",
+    "title": "SOF Olympiad 2026–27 Exam Dates: IMO, ISO, IEO, IGKO, ICSO, ISSO, IHO",
+    "h1": "SOF Olympiad 2026–27 Exam Dates: IMO, ISO, IEO, IGKO, ICSO, ISSO & IHO",
+    "description": "Official SOF Olympiad 2026–27 schedule with exam dates running to 22 January 2027, Level 2 tentative February 2027 dates, and 30-day school registration rule.",
+    "quickAnswer": "Science Olympiad Foundation (SOF) 2026–27 Level 1 exams run through 22 January 2027, with upcoming dates for ISO (3 Dec), IMO (10 Dec), ICSO (17 Dec), ISSO (19 Jan), and IHO (22 Jan). Schools must register students at least 30 days before each chosen exam date.",
+    "lastVerified": "2026-12-02",
+    "categoryLink": { "name": "Olympiads", "url": "/c/olympiads/" },
+    "tableCaption": "SOF 2026–27 Level 1 Exam Schedule",
+    "tableHeaders": ["Exam", "Level 1 Dates", "Classes", "Registration"],
+    "tableRows": [
+      ["ISO (Science)", "30 Oct, 19 Nov, 3 Dec 2026", "Class 1–10", "Via school (30 days prior)"],
+      ["IMO (Mathematics)", "23 Oct, 26 Nov, 10 Dec 2026", "Class 1–12", "Via school (30 days prior)"],
+      ["ICSO (Computer Science)", "24 Sep, 17 Dec 2026", "Class 1–10", "Via school (30 days prior)"],
+      ["ISSO (Social Studies)", "30 Nov 2026, 19 Jan 2027", "Class 3–10", "Via school (30 days prior)"],
+      ["IHO (Hindi)", "23 Nov 2026, 22 Jan 2027", "Class 3–10", "Via school (30 days prior)"],
+      ["Level 2 (IMO, ISO, IEO)", "Tentatively 2nd or 3rd Sunday of Feb 2027", "Class 3–12 qualifiers", "Automatic for Level 1 qualifiers"]
+    ],
+    "officialLinks": [
+      { "label": "SOF Official Exam Schedule", "url": "https://sofworld.org/exam-schedule" }
+    ],
+    "faqs": [
+      {
+        "q": "Can students register individually for SOF Olympiads 2026–27?",
+        "a": "No, SOF registrations are processed through participating schools at least 30 days before the selected exam date."
+      },
+      {
+        "q": "When is SOF Level 2 held in 2027?",
+        "a": "SOF Level 2 exams for IMO, ISO, and IEO are tentatively scheduled for the 2nd or 3rd Sunday of February 2027."
+      }
+    ]
+  },
+  {
+    "slug": "/olympiads/class-5/",
+    "title": "Olympiad Exams for Class 5 in India 2026–27: Dates & Fees",
+    "h1": "Olympiad Exams for Class 5, 2026–27: Dates, Fees & How to Register",
+    "description": "Compare Class 5 Olympiad exams in India for 2026–27: SOF (₹170, school only), CREST CMO (₹275, 10 & 19 Dec), Unified UIMO (₹150, 11 Dec), and Indian Talent.",
+    "quickAnswer": "Class 5 students in India can take SOF Olympiads (₹170 via school, exams through 22 Jan 2027), CREST Maths Olympiad CMO (₹275 online at home on 10 & 19 Dec 2026), and Unified Council UIMO (₹150 online on 11 Dec 2026).",
+    "lastVerified": "2026-12-02",
+    "categoryLink": { "name": "Olympiads", "url": "/c/olympiads/" },
+    "tableCaption": "Class 5 Olympiad Comparison (2026–27)",
+    "tableHeaders": ["Olympiad", "Exam / Deadline", "Fee", "Registration Mode"],
+    "tableRows": [
+      ["CREST Maths Olympiad (CMO)", "Level 1: 10 & 19 Dec 2026", "₹275", "Individual online (at home)"],
+      ["Unified Council UIMO", "11 Dec 2026", "₹150", "Individual online / school"],
+      ["SOF (IMO, ISO, ICSO, ISSO, IHO)", "Dec 2026 – 22 Jan 2027", "₹170", "School registration only (30 days prior)"],
+      ["Indian Talent Olympiad", "Multiple offline/online slots", "Varies", "Individual or school"]
+    ],
+    "officialLinks": [
+      { "label": "SOF Exam Schedule", "url": "https://sofworld.org/exam-schedule" },
+      { "label": "CREST Class 5 CMO", "url": "https://www.crestolympiads.com/maths-olympiad-cmo/class-5" },
+      { "label": "Unified Council UIMO", "url": "https://www.unifiedcouncil.com/about-uimo.html" }
+    ],
+    "faqs": [
+      {
+        "q": "Which Class 5 Olympiads allow direct individual registration from home?",
+        "a": "CREST Olympiads (₹275) and Unified Council UIMO (₹150) both allow direct individual online registration and home-based testing."
+      },
+      {
+        "q": "Are December 2026 Class 5 Olympiads still open?",
+        "a": "Yes. CREST CMO Level 1 runs on 10 and 19 December 2026, and Unified Council UIMO is scheduled for 11 December 2026."
+      }
+    ]
+  },
+  {
+    "slug": "/olympiads/crest/",
+    "title": "CREST Olympiads 2026–27: Dates, ₹275 Fee & Online Registration",
+    "h1": "CREST Olympiads 2026–27: Dates, Fee & Registration",
+    "description": "CREST Maths Olympiad (CMO) 2026–27 Level 1 dates (10 & 19 Dec 2026), Level 2 dates (9 & 10 Feb 2027), ₹275 fee, and webcam-proctored online exam rules.",
+    "quickAnswer": "CREST Maths Olympiad (CMO) 2026–27 Level 1 takes place online on 10 and 19 December 2026, with Level 2 on 9 and 10 February 2027. Individual students can register online for ₹275 and take the webcam-proctored exam from home.",
+    "lastVerified": "2026-12-02",
+    "categoryLink": { "name": "Olympiads", "url": "/c/olympiads/" },
+    "tableCaption": "CREST CMO 2026–27 Schedule",
+    "tableHeaders": ["Stage", "Dates", "Fee", "Format"],
+    "tableRows": [
+      ["CMO Level 1", "10 & 19 Dec 2026", "₹275", "Online webcam-proctored (laptop/desktop)"],
+      ["CMO Level 2", "9 & 10 Feb 2027", "Included for qualifiers", "Online webcam-proctored"]
+    ],
+    "officialLinks": [
+      { "label": "CREST Class 5 CMO Page", "url": "https://www.crestolympiads.com/maths-olympiad-cmo/class-5" }
+    ],
+    "faqs": [
+      {
+        "q": "Can students register individually for CREST Olympiads?",
+        "a": "Yes, CREST Olympiads supports direct individual online registration for ₹275 per subject without needing school mediation."
+      },
+      {
+        "q": "What device is required for CREST online exams?",
+        "a": "Students need a laptop or desktop with a working webcam and stable internet connection for proctoring."
+      }
+    ]
+  },
+  {
+    "slug": "/deadlines/december-2026/",
+    "title": "School Opportunities Closing in December 2026 | Myark",
+    "h1": "School Opportunities Closing in December 2026",
+    "description": "Week-by-week calendar of Indian K–12 scholarships, Olympiads, film festivals, and MyGov contests closing in December 2026.",
+    "quickAnswer": "Key school opportunities closing in December 2026 include Tamil Nadu NMMS (4 Dec), NFFTY film submissions & Unified UIMO (11 Dec), Hip Hop International India (15 Dec), CREST CMO Level 1 (10 & 19 Dec), Karnataka SSP scholarships (31 Dec), and MyGov contests (31 Dec).",
+    "lastVerified": "2026-12-02",
+    "categoryLink": { "name": "All Opportunities", "url": "/" },
+    "tableCaption": "December 2026 Closing Deadlines",
+    "tableHeaders": ["Date", "Opportunity", "Category", "Eligibility"],
+    "tableRows": [
+      ["4 Dec 2026", "NMMS Tamil Nadu", "Scholarships", "Class 8 (Govt/aided schools)"],
+      ["10 & 19 Dec 2026", "CREST Maths Olympiad (CMO)", "Olympiads", "Class 1–10 (Online)"],
+      ["11 Dec 2026", "Unified Council UIMO", "Olympiads", "Class 1–12 (Online)"],
+      ["11 Dec 2026", "NFFTY Film Submissions", "Film & Auditions", "Youth filmmakers (up to age 24)"],
+      ["15 Dec 2026", "Hip Hop International India", "Dance & Arts", "Youth dance crews"],
+      ["31 Dec 2026", "Karnataka SSP Pre-Matric Scholarships", "Scholarships", "Karnataka Class 1–10"],
+      ["31 Dec 2026", "Shankar's International Children's Competition", "Creative Writing", "School students"],
+      ["31 Dec 2026", "MyGov Viksit Bharat Essay & Samarth Bharat Painting", "Creative Writing", "Class 6–12"]
+    ],
+    "officialLinks": [
+      { "label": "Karnataka SSP Portal", "url": "https://ssp.karnataka.gov.in/homepage/Schemes" },
+      { "label": "Innovate India (MyGov)", "url": "https://innovateindia.mygov.in/" }
+    ],
+    "faqs": [
+      {
+        "q": "Which scholarships are open in December 2026 for school students?",
+        "a": "Tamil Nadu NMMS closes on 4 December 2026, and Karnataka SSP pre-matric scholarships for Classes 1–10 remain open until 31 December 2026."
+      }
+    ]
+  },
+  {
+    "slug": "/guides/ntse-status/",
+    "title": "Is NTSE Happening in 2026–27? Status & Alternatives for Class 10",
+    "h1": "Is NTSE Happening in 2026–27? Status and Alternatives for Class 10",
+    "description": "Current status of NCERT's National Talent Search Examination (NTSE) for 2026–27 and the best alternative exams and scholarships for Class 8–10 students.",
+    "quickAnswer": "NCERT has not announced a 2026–27 cycle for the National Talent Search Examination (NTSE), which has remained paused since 2021–22. Class 8–10 students can instead target NMMS (Class 8), HBCSE NSE Olympiads (IOQM, NSEP, NSEC, NSEB, NSEA), and state talent exams.",
+    "lastVerified": "2026-12-02",
+    "categoryLink": { "name": "Olympiads", "url": "/c/olympiads/" },
+    "tableCaption": "NTSE Status & Recommended Alternatives",
+    "tableHeaders": ["Exam / Scheme", "Target Class", "2026–27 Status", "Organizer"],
+    "tableRows": [
+      ["NTSE (National Talent Search Exam)", "Class 10", "Paused / No 2026–27 notice", "NCERT"],
+      ["HBCSE NSE (IOQM, NSEP, NSEC, NSEB, NSEA)", "Class 8–12", "Active (centre registration open)", "HBCSE / IAPT / MTA"],
+      ["NMMS Scholarship", "Class 8", "Active (₹12,000/yr Class 9–12)", "DSEL / State SCERTs"],
+      ["INSPIRE-MANAK", "Class 6–10", "2026–27 nominations closed 10 Oct", "DST / NIF"]
+    ],
+    "officialLinks": [
+      { "label": "HBCSE Olympiads Home", "url": "https://olympiads.hbcse.tifr.res.in/" },
+      { "label": "DSEL NMMS Scheme", "url": "https://www.dsel-education.gov.in/offerings/schemes-and-services/details/national-means-cum-merit-scholarship-scheme-IzNyYTMtQWa" }
+    ],
+    "faqs": [
+      {
+        "q": "Is NTSE 2026–27 cancelled or postponed?",
+        "a": "NCERT has not published any official 2026–27 NTSE notification. The exam has been on hold since the 2021–22 cycle pending review."
+      },
+      {
+        "q": "What are the best alternatives to NTSE for Class 10 students?",
+        "a": "HBCSE National Standard Examinations (IOQM, NSEP, NSEC, NSEB, NSEA), SOF Olympiads, and state-level science/maths talent searches are the strongest academic alternatives."
+      }
+    ]
+  }
+]

@@ -5,7 +5,7 @@ import {
   CategoryMark,
   statusForOpportunity,
 } from '../utils/categoryMarks';
-import { opportunityUrl } from '../utils/seo';
+import { opportunityUrl, whatsappChannelUrl } from '../utils/seo';
 import { trackOpportunityClick } from '../services/opportunityStore';
 import { Bookmark, Share2, ExternalLink } from 'lucide-react';
 
@@ -26,7 +26,7 @@ export default function OpportunityCard({
   const handleShareWhatsApp = (e) => {
     e.stopPropagation();
     trackOpportunityClick(item.id, 'share');
-    const shareText = `For school students: *${item.title}*\nClass: ${item.gradeRange}\nFee: ${priceLabel}\nDeadline: ${deadline}\nMyark page: ${opportunityUrl(item.id)}\nOfficial link: ${item.officialUrl}`;
+    const shareText = `For school students: *${item.title}*\nClass: ${item.gradeRange}\nFee: ${priceLabel}\nDeadline: ${deadline}\nMyark page: ${opportunityUrl(item.id)}\nOfficial link: ${item.officialUrl}\n\nDaily Class 1–12 deadline alerts on WhatsApp: ${whatsappChannelUrl('share_text')}`;
     window.open(
       `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`,
       '_blank'

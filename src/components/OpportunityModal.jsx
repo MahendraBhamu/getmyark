@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { feeLabel, getDaysRemaining, getSafeHostname, parseDeadlineTimestamp } from '../utils/opportunityUtils';
 import { statusForOpportunity } from '../utils/categoryMarks';
-import { opportunityUrl } from '../utils/seo';
+import { opportunityUrl, whatsappChannelUrl } from '../utils/seo';
 import { trackOpportunityClick } from '../services/opportunityStore';
 import { 
   X, 
@@ -62,7 +62,7 @@ END:VCALENDAR`;
 
   const handleShareWhatsApp = () => {
     trackOpportunityClick(item.id, 'share');
-    const text = `*Opportunity for Indian School Students:*\n\n📌 *${item.title}*\n🏢 Organizer: ${item.organizer}\n🎓 Class Range: ${item.gradeRange}\n🏆 Prize/Benefit: ${item.prize}\n⏰ Deadline: ${item.deadline}\n\n👉 Myark page: ${opportunityUrl(item.id)}\n👉 Official site: ${item.officialUrl}`;
+    const text = `*Opportunity for Indian School Students:*\n\n📌 *${item.title}*\n🏢 Organizer: ${item.organizer}\n🎓 Class Range: ${item.gradeRange}\n🏆 Prize/Benefit: ${item.prize}\n⏰ Deadline: ${item.deadline}\n\n👉 Myark page: ${opportunityUrl(item.id)}\n👉 Official site: ${item.officialUrl}\n\n📲 Daily Class 1–12 deadline alerts on WhatsApp: ${whatsappChannelUrl('share_text')}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
   };
 
@@ -458,6 +458,17 @@ END:VCALENDAR`;
               This cycle looks closed. You can still open the official site to confirm next dates.
             </p>
           )}
+          <div className="mb-2.5 flex items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-xs text-emerald-900">
+            <span>Get daily Class 1–12 deadline alerts on our free WhatsApp Channel.</span>
+            <a
+              href={whatsappChannelUrl('listing_modal')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 font-bold text-emerald-700 underline hover:text-emerald-900"
+            >
+              Follow Channel →
+            </a>
+          </div>
           <div className="flex items-center justify-between gap-3">
             <div className="hidden sm:block text-xs text-slate-500">
               Official site:{' '}

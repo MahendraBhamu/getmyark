@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: daily-scrape
+  cancel-in-progress: false
+
 jobs:
   scrape-and-publish:
     runs-on: ubuntu-latest
@@ -58,4 +62,15 @@ jobs:
           git config --global user.name "MyArk Bot"
           git config --global user.email "bot@getmyark.com"
           git add src/data/opportunities.json src/data/pending-scans.json src/data/scan-report.json public/sitemap.xml public/robots.txt scripts/output/
-          git diff --staged --quiet || (git commit -m "chore: daily opportunity scan & SEO update" && git push)
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: daily opportunity scan & SEO update"
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              git pull --no-rebase -X ours origin main
+              node scripts/generate-seo.mjs
+              git add public/sitemap.xml public/robots.txt
+              git diff --staged --quiet || git commit --amend --no-edit
+            fi
+            git push origin main
+          fi

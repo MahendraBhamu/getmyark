@@ -20,8 +20,11 @@ const opportunities = JSON.parse(
 const categories = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'src/data/categories.json'), 'utf8')
 );
+const guides = JSON.parse(
+  fs.readFileSync(path.join(ROOT, 'src/data/guides.json'), 'utf8')
+);
 
-const today = new Date().toISOString().slice(0, 10);
+const DEFAULT_LASTMOD = '2026-12-01';
 
 function escapeHtml(value) {
   return String(value ?? '')
@@ -41,19 +44,35 @@ function opportunityDescription(item) {
 }
 
 function opportunityTitle(item) {
-  const year = new Date().getFullYear();
-  return `${item.shortTitle || item.title} ${year} — Eligibility, Deadline & Official Link | Myark`;
+  const base = item.shortTitle || item.title;
+  const suffix = ' — Dates & Apply | Myark';
+  if ((base + suffix).length <= 60) return `${base}${suffix}`;
+  return `${base} | Myark`;
+}
+
+function toIsoDate(str) {
+  if (!str || typeof str !== 'string') return null;
+  const parsed = Date.parse(str);
+  if (Number.isNaN(parsed)) return null;
+  return new Date(parsed).toISOString().slice(0, 10);
 }
 
 function opportunityJsonLd(item) {
   const url = `${SITE}/o/${item.id}/`;
-  const isScholarship = item.category === 'scholarships';
+  const isOnline = String(item.format || '').toLowerCase().includes('online');
+  const endIso = toIsoDate(item.deadline);
+  const startIso = item.lastVerified || endIso || DEFAULT_LASTMOD;
   return {
     '@context': 'https://schema.org',
-    '@type': isScholarship ? 'Scholarship' : 'EducationEvent',
+    '@type': 'EducationEvent',
     name: item.title,
     description: opportunityDescription(item),
     url,
+    startDate: startIso,
+    ...(endIso ? { endDate: endIso } : {}),
+    location: isOnline
+      ? { '@type': 'VirtualLocation', url: item.officialUrl || url }
+      : { '@type': 'Place', name: item.location || 'India' },
     organizer: { '@type': 'Organization', name: item.organizer },
     offers: {
       '@type': 'Offer',
@@ -61,6 +80,9 @@ function opportunityJsonLd(item) {
       priceCurrency: 'INR',
       url: item.officialUrl || url,
     },
+    eventAttendanceMode: isOnline
+      ? 'https://schema.org/OnlineEventAttendanceMode'
+      : 'https://schema.org/MixedEventAttendanceMode',
     audience: {
       '@type': 'EducationalAudience',
       educationalRole: 'student',
@@ -105,16 +127,25 @@ function breadcrumbJsonLd(items) {
 }
 
 function buildSitemap() {
+  const indexableOpps = opportunities.filter((item) => !item.noindex);
   const urls = [
-    { loc: `${SITE}/`, priority: '1.0', changefreq: 'daily' },
-    { loc: `${SITE}/about/`, priority: '0.8', changefreq: 'monthly' },
+    { loc: `${SITE}/`, lastmod: '2026-12-02', priority: '1.0', changefreq: 'daily' },
+    { loc: `${SITE}/about/`, lastmod: DEFAULT_LASTMOD, priority: '0.8', changefreq: 'monthly' },
+    ...guides.map((g) => ({
+      loc: `${SITE}${g.slug}`,
+      lastmod: g.lastVerified || '2026-12-02',
+      priority: '0.9',
+      changefreq: 'weekly',
+    })),
     ...Object.keys(categories).map((key) => ({
       loc: `${SITE}/c/${key}/`,
+      lastmod: '2026-12-02',
       priority: '0.85',
       changefreq: 'daily',
     })),
-    ...opportunities.map((item) => ({
+    ...indexableOpps.map((item) => ({
       loc: `${SITE}/o/${item.id}/`,
+      lastmod: item.lastVerified || DEFAULT_LASTMOD,
       priority: item.featured ? '0.9' : '0.7',
       changefreq: 'weekly',
     })),
@@ -126,7 +157,7 @@ ${urls
   .map(
     (u) => `  <url>
     <loc>${u.loc}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${u.lastmod}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`
@@ -181,8 +212,8 @@ function upsertJsonLd(html, payloads) {
 }
 
 function injectBootAndSeo(html, { boot, articleHtml }) {
-  const bootScript = `<script>window.__Myark_BOOT__=${JSON.stringify(boot)};</script>`;
-  const article = `<article id="Myark-seo-content" style="max-width:42rem;margin:1.5rem auto;padding:1rem 1.25rem;font-family:system-ui,sans-serif;line-height:1.5;color:#15241F">${articleHtml}</article>`;
+  const bootScript = `<script>window.__MYARK_BOOT__=${JSON.stringify(boot)};</script>`;
+  const article = `<article id="Myark-seo-content" style="max-width:48rem;margin:1.5rem auto;padding:1rem 1.25rem;font-family:system-ui,sans-serif;line-height:1.6;color:#15241F">${articleHtml}</article>`;
   let next = html;
   if (next.includes('<div id="root"></div>')) {
     next = next.replace('<div id="root"></div>', `${article}\n    <div id="root"></div>\n    ${bootScript}`);
@@ -214,8 +245,9 @@ function writePublicFiles() {
   const publicDir = path.join(ROOT, 'public');
   fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), buildSitemap());
   fs.writeFileSync(path.join(publicDir, 'robots.txt'), buildRobots());
+  const indexableCount = opportunities.filter((o) => !o.noindex).length;
   console.log(
-    `[seo] Wrote public/sitemap.xml (${1 + Object.keys(categories).length + opportunities.length} URLs) and robots.txt`
+    `[seo] Wrote public/sitemap.xml (${2 + guides.length + Object.keys(categories).length + indexableCount} URLs) and robots.txt`
   );
 }
 
@@ -230,13 +262,29 @@ function prerenderDist() {
   }
   const template = fs.readFileSync(distIndex, 'utf8');
 
-  // Enrich home page
-  const homeHtml = applyPageSeo(template, {
+  // Enrich home page with static crawlable H1, summary, categories, and key guides
+  let homeHtml = applyPageSeo(template, {
     title: "Myark - India's K-12 Opportunity & Olympiad Discovery Platform",
     description:
       'Find open Olympiads, government scholarships, debates, and school fests for Classes 1–12 in India. Official links only.',
     url: `${SITE}/`,
     jsonLd: [websiteJsonLd()],
+  });
+  const catLinks = Object.entries(categories)
+    .map(([key, meta]) => `<li><a href="/c/${escapeHtml(key)}/">${escapeHtml(meta.name)}</a></li>`)
+    .join('');
+  const guideLinks = guides
+    .map((g) => `<li><a href="${escapeHtml(g.slug)}">${escapeHtml(g.h1)}</a></li>`)
+    .join('');
+  homeHtml = injectBootAndSeo(homeHtml, {
+    boot: { home: true },
+    articleHtml: `<h1>India's K–12 Opportunity &amp; Olympiad Discovery Platform</h1>
+      <p>Discover verified Olympiads, government scholarships, science challenges, debates, arts, and sports opportunities for Classes 1–12 in India. Official registration links only, no login required.</p>
+      <h2>2026–27 Guides &amp; Schedules</h2>
+      <ul>${guideLinks}</ul>
+      <h2>Browse by Category</h2>
+      <ul>${catLinks}</ul>
+      <p>Follow the <a href="https://whatsapp.com/channel/0029VbBdZ5O545uvzvZf5V1A?utm_source=getmyark&amp;utm_medium=homepage_seo">Myark WhatsApp Channel</a> for daily Class 1–12 deadline alerts.</p>`,
   });
   fs.writeFileSync(distIndex, homeHtml);
 
@@ -322,6 +370,86 @@ function prerenderDist() {
     pages += 1;
   }
 
+  // Prerender Section 4 hub & guide pages with FAQPage markup
+  for (const guide of guides) {
+    const guideUrl = `${SITE}${guide.slug}`;
+    const faqJsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: (guide.faqs || []).map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.a,
+        },
+      })),
+    };
+    const webPageJsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: guide.h1,
+      description: guide.description,
+      url: guideUrl,
+      dateModified: guide.lastVerified,
+      isPartOf: { '@type': 'WebSite', name: 'Myark', url: SITE },
+    };
+
+    let guideHtml = applyPageSeo(template, {
+      title: guide.title,
+      description: guide.description,
+      url: guideUrl,
+      type: 'article',
+      jsonLd: [
+        webPageJsonLd,
+        breadcrumbJsonLd([
+          { name: 'Myark', url: `${SITE}/` },
+          { name: guide.categoryLink.name, url: `${SITE}${guide.categoryLink.url}` },
+          { name: guide.h1, url: guideUrl },
+        ]),
+        faqJsonLd,
+      ],
+    });
+
+    const ths = (guide.tableHeaders || [])
+      .map((h) => `<th style="text-align:left;padding:0.5rem;border-bottom:2px solid #cbd5e1">${escapeHtml(h)}</th>`)
+      .join('');
+    const trs = (guide.tableRows || [])
+      .map(
+        (row) =>
+          `<tr>${row
+            .map((cell) => `<td style="padding:0.5rem;border-bottom:1px solid #e2e8f0">${escapeHtml(cell)}</td>`)
+            .join('')}</tr>`
+      )
+      .join('');
+    const officialHtml = (guide.officialLinks || [])
+      .map((l) => `<li><a href="${escapeHtml(l.url)}" rel="noopener noreferrer">${escapeHtml(l.label)}</a></li>`)
+      .join('');
+    const faqHtml = (guide.faqs || [])
+      .map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`)
+      .join('');
+
+    guideHtml = injectBootAndSeo(guideHtml, {
+      boot: { guideSlug: guide.slug },
+      articleHtml: `<p><a href="/">Myark</a> / <a href="${escapeHtml(guide.categoryLink.url)}">${escapeHtml(guide.categoryLink.name)}</a></p>
+        <h1>${escapeHtml(guide.h1)}</h1>
+        <p><strong>Quick answer:</strong> ${escapeHtml(guide.quickAnswer)}</p>
+        <p><small>Last verified: ${escapeHtml(guide.lastVerified)}</small></p>
+        <h2>${escapeHtml(guide.tableCaption || 'Schedule & Details')}</h2>
+        <table style="width:100%;border-collapse:collapse;margin:1rem 0"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>
+        <h2>Official Sources</h2>
+        <ul>${officialHtml}</ul>
+        <h2>Frequently Asked Questions</h2>
+        ${faqHtml}`,
+    });
+
+    const relDir = guide.slug.replace(/^\/|\/$/g, '');
+    const dir = path.join(ROOT, 'dist', relDir);
+    ensureDir(dir);
+    fs.writeFileSync(path.join(dir, 'index.html'), guideHtml);
+    pages += 1;
+  }
+
   for (const item of opportunities) {
     const title = opportunityTitle(item);
     const description = opportunityDescription(item);
@@ -342,6 +470,11 @@ function prerenderDist() {
       ],
     });
 
+    if (item.noindex) {
+      html = upsertMeta(html, 'name', 'robots', 'noindex,follow');
+      html = upsertMeta(html, 'name', 'googlebot', 'noindex,follow');
+    }
+
     const eligibility = Array.isArray(item.eligibilitySummary)
       ? item.eligibilitySummary.map((line) => `<li>${escapeHtml(line)}</li>`).join('')
       : '';
@@ -355,7 +488,7 @@ function prerenderDist() {
         <p>${escapeHtml(item.prizeSummary || item.prize)}</p>
         ${eligibility ? `<h2>Eligibility</h2><ul>${eligibility}</ul>` : ''}
         <p>${escapeHtml(item.howToApply || '')}</p>
-        <p><a href="${escapeHtml(item.officialUrl)}">Open official site</a> · <a href="/o/${escapeHtml(item.id)}/">View on Myark</a></p>`,
+        <p><a href="${escapeHtml(item.officialUrl)}">Open official site</a> · <a href="/o/${escapeHtml(item.id)}/">View on Myark</a> · <a href="https://whatsapp.com/channel/0029VbBdZ5O545uvzvZf5V1A?utm_source=getmyark&amp;utm_medium=listing_seo">Follow WhatsApp Channel for deadline alerts</a></p>`,
     });
 
     const dir = path.join(ROOT, 'dist/o', item.id);

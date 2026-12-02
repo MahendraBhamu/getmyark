@@ -2,9 +2,10 @@
   RewriteEngine On
   RewriteBase /
 
-  # Force HTTPS
-  RewriteCond %{HTTPS} !=on
-  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Force HTTPS and canonical root domain (301 www.getmyark.com -> getmyark.com)
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\.getmyark\.com$ [NC]
+  RewriteRule ^ https://getmyark.com%{REQUEST_URI} [L,R=301]
 
   # Legacy query URLs → clean SEO paths
   RewriteCond %{QUERY_STRING} (?:^|&)id=([^&]+)
@@ -18,9 +19,14 @@
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # SPA fallback for client routes without a prerendered folder
-  RewriteRule ^ index.html [L]
+  # SPA route for admin panel only
+  RewriteRule ^admin/?$ index.html [L]
+
+  # Return real HTTP 404 for unknown URLs instead of soft-404 homepage
+  RewriteRule ^ - [R=404,L]
 </IfModule>
+
+ErrorDocument 404 /404.html
 
 # Browser Caching & Compression for LiteSpeed / Apache
 <IfModule mod_expires.c>

@@ -334,6 +334,13 @@ def load_existing_catalog():
         return json.load(f)
 
 
+def _smart_short_title(title, limit=48):
+    if len(title) <= limit:
+        return title
+    cut = title[:limit].rsplit(" ", 1)[0].rstrip(" ,:-–—")
+    return cut if len(cut) >= 16 else title[:limit]
+
+
 def build_candidate(hub, title, link):
     slug_hash = hashlib.md5(f"{hub['id']}:{link}".encode("utf-8")).hexdigest()[:8]
     clean_title = re.sub(r"\s+", " ", title).strip()[:160]
@@ -343,7 +350,7 @@ def build_candidate(hub, title, link):
     return {
         "id": f"scraped-{hub['id']}-{slug_hash}",
         "title": clean_title,
-        "shortTitle": clean_title[:28],
+        "shortTitle": _smart_short_title(clean_title),
         "category": category,
         "subCategory": "Scraped Circular",
         "organizer": hub["organizer"],

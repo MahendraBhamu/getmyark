@@ -10,7 +10,7 @@ import {
   CheckCircle2
 } from 'lucide-react';
 
-const CHANNEL_URL = "https://whatsapp.com/channel/0029VbBdZ5O545uvzvZf5V1A";
+const CHANNEL_URL = "https://whatsapp.com/channel/0029VbBdZ5O545uvzvZf5V1A?utm_source=getmyark&utm_medium=header_modal";
 
 export default function WhatsAppAlertModal({ onClose }) {
   const [copied, setCopied] = useState(false);

@@ -2,6 +2,11 @@
 
 export const SITE_URL = 'https://getmyark.com';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-preview.jpg`;
+export const WHATSAPP_CHANNEL_URL = 'https://whatsapp.com/channel/0029VbBdZ5O545uvzvZf5V1A';
+
+export function whatsappChannelUrl(placement = 'site') {
+  return `${WHATSAPP_CHANNEL_URL}?utm_source=getmyark&utm_medium=${encodeURIComponent(placement)}`;
+}
 
 export const HOME_SEO = {
   title: "Myark - India's K-12 Opportunity & Olympiad Discovery Platform",
@@ -51,6 +56,22 @@ export function parseAppLocation(pathname = window.location.pathname, search = w
     return { kind: 'about' };
   }
 
+  const normalizedGuide = `${path}/`;
+  if (
+    [
+      '/scholarships/nmms/',
+      '/scholarships/class-8/',
+      '/scholarships/karnataka/',
+      '/olympiads/sof/',
+      '/olympiads/class-5/',
+      '/olympiads/crest/',
+      '/deadlines/december-2026/',
+      '/guides/ntse-status/',
+    ].includes(normalizedGuide)
+  ) {
+    return { kind: 'guide', slug: normalizedGuide };
+  }
+
   const oppMatch = path.match(/^\/o\/([^/]+)$/);
   if (oppMatch) return { kind: 'opportunity', id: decodeURIComponent(oppMatch[1]) };
 
@@ -80,8 +101,32 @@ export function opportunityDescription(item) {
 }
 
 export function opportunityTitle(item) {
-  const year = new Date().getFullYear();
-  return `${item.shortTitle || item.title} ${year} — Eligibility, Deadline & Official Link | Myark`;
+  const base = item.shortTitle || item.title;
+  const suffix = ' — Dates & Apply | Myark';
+  if ((base + suffix).length <= 60) return `${base}${suffix}`;
+  return `${base} | Myark`;
+}
+
+function toIsoDate(str) {
+  if (!str || typeof str !== 'string') return null;
+  const parsed = Date.parse(str);
+  if (Number.isNaN(parsed)) return null;
+  return new Date(parsed).toISOString().slice(0, 10);
+}
+
+export function guideFaqJsonLd(guide) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: (guide.faqs || []).map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.a,
+      },
+    })),
+  };
 }
 
 export function categorySeo(key, meta, count) {
@@ -99,13 +144,20 @@ export function categorySeo(key, meta, count) {
 
 export function opportunityJsonLd(item) {
   const url = opportunityUrl(item.id);
-  const isScholarship = item.category === 'scholarships';
+  const isOnline = String(item.format || '').toLowerCase().includes('online');
+  const endIso = toIsoDate(item.deadline);
+  const startIso = item.lastVerified || endIso || '2026-12-01';
   return {
     '@context': 'https://schema.org',
-    '@type': isScholarship ? 'Scholarship' : 'EducationEvent',
+    '@type': 'EducationEvent',
     name: item.title,
     description: opportunityDescription(item),
     url,
+    startDate: startIso,
+    ...(endIso ? { endDate: endIso } : {}),
+    location: isOnline
+      ? { '@type': 'VirtualLocation', url: item.officialUrl || url }
+      : { '@type': 'Place', name: item.location || 'India' },
     organizer: {
       '@type': 'Organization',
       name: item.organizer,
@@ -116,9 +168,7 @@ export function opportunityJsonLd(item) {
       priceCurrency: 'INR',
       url: item.officialUrl || url,
     },
-    eventAttendanceMode: String(item.format || '')
-      .toLowerCase()
-      .includes('online')
+    eventAttendanceMode: isOnline
       ? 'https://schema.org/OnlineEventAttendanceMode'
       : 'https://schema.org/MixedEventAttendanceMode',
     audience: {
@@ -126,11 +176,6 @@ export function opportunityJsonLd(item) {
       educationalRole: 'student',
       audienceType: item.gradeRange,
     },
-    ...(item.deadline
-      ? {
-          endDate: item.deadline,
-        }
-      : {}),
   };
 }
 

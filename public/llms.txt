@@ -1,0 +1,33 @@
+# Myark (getmyark.com)
+
+> India's K-12 Opportunity & Olympiad Discovery Platform for Classes 1–12.
+> Free directory with official registration links, verified deadlines, eligibility, and fees.
+
+## Data & Editorial Policy
+- Official links only: every listing links directly to the organizer's official portal or government circular.
+- No login wall: all listings, guides, and schedules are publicly accessible.
+- Verification: dates and fees are checked against official circulars; unannounced cycles are labeled as pending rather than guessed.
+
+## Key Hubs & Guides (2026–27)
+- [Home](https://getmyark.com/): Browse all K-12 opportunities by class and category
+- [About Myark](https://getmyark.com/about/): Mission and verification approach
+- [NMMS 2026–27 Guide](https://getmyark.com/scholarships/nmms/): State-wise application dates, ₹12,000/year scholarship eligibility, and FAQ
+- [Class 8 Scholarships 2026–27](https://getmyark.com/scholarships/class-8/): NMMS, SPARSH, and state pre-matric schemes
+- [Karnataka Pre-Matric Scholarships 2026–27](https://getmyark.com/scholarships/karnataka/): SSP Class 1–10 department deadlines (closing 31 Dec 2026)
+- [SOF Olympiad 2026–27 Schedule](https://getmyark.com/olympiads/sof/): Exam dates for IMO, NSO/ISO, IEO, IGKO, ICSO, ISSO, IHO
+- [Class 5 Olympiads 2026–27](https://getmyark.com/olympiads/class-5/): Dates, fees, and registration mode (SOF, CREST, UIMO, Indian Talent)
+- [CREST Olympiads 2026–27](https://getmyark.com/olympiads/crest/): Online Olympiad dates, ₹275 fee, and Level 1/Level 2 schedule
+- [December 2026 Deadlines](https://getmyark.com/deadlines/december-2026/): School opportunities closing in December 2026
+- [NTSE 2026–27 Status & Alternatives](https://getmyark.com/guides/ntse-status/): Current status and alternative exams for Class 10
+
+## Categories
+- [Scholarships](https://getmyark.com/c/scholarships/)
+- [Olympiads](https://getmyark.com/c/olympiads/)
+- [Tech & Science](https://getmyark.com/c/tech_science/)
+- [Debate & MUN](https://getmyark.com/c/debate_mun/)
+- [Film & Auditions](https://getmyark.com/c/film_auditions/)
+- [Dance & Arts](https://getmyark.com/c/dance_arts/)
+- [Music & Theatre](https://getmyark.com/c/music_theatre/)
+- [Creative Writing](https://getmyark.com/c/creative_writing/)
+- [Govt Exchanges](https://getmyark.com/c/govt_exchanges/)
+- [Sports & Wellness](https://getmyark.com/c/sports_wellness/)

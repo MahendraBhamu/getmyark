@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, Suspense, lazy } from 'react';
 import categoriesMeta from './data/categories.json';
+import guidesData from './data/guides.json';
 import {
   loadPublishedOpportunities,
   loadScanDiscoveries,
@@ -23,6 +24,7 @@ import {
   categoryPath,
   categorySeo,
   categoryUrl,
+  guideFaqJsonLd,
   opportunityJsonLd,
   opportunityPath,
   opportunityTitle,
@@ -45,6 +47,7 @@ import SubmitOpportunityModal from './components/SubmitOpportunityModal';
 import BookmarksDrawer from './components/BookmarksDrawer';
 import WellnessModal from './components/WellnessModal';
 import AboutPage from './components/AboutPage';
+import GuidePage from './components/GuidePage';
 import Footer from './components/Footer';
 
 import { Filter, X } from 'lucide-react';
@@ -77,18 +80,38 @@ function readBootCategory() {
   }
 }
 
+function readBootGuideSlug() {
+  try {
+    return window.__MYARK_BOOT__?.guideSlug || null;
+  } catch {
+    return null;
+  }
+}
+
 function resolveInitialRoute() {
   const loc = parseAppLocation();
   const list = loadPublishedOpportunities();
   const bootId = readBootOpportunityId();
   const bootCat = readBootCategory();
+  const bootGuide = readBootGuideSlug();
 
   if (loc.kind === 'admin') {
-    return { isAdmin: true, isAbout: false, category: 'all', opportunity: null, grade: null };
+    return { isAdmin: true, isAbout: false, guideSlug: null, category: 'all', opportunity: null, grade: null };
   }
 
   if (loc.kind === 'about') {
-    return { isAdmin: false, isAbout: true, category: 'all', opportunity: null, grade: null };
+    return { isAdmin: false, isAbout: true, guideSlug: null, category: 'all', opportunity: null, grade: null };
+  }
+
+  if (loc.kind === 'guide' || bootGuide) {
+    return {
+      isAdmin: false,
+      isAbout: false,
+      guideSlug: loc.kind === 'guide' ? loc.slug : bootGuide,
+      category: 'all',
+      opportunity: null,
+      grade: null,
+    };
   }
 
   if (loc.kind === 'opportunity' || bootId) {
@@ -126,6 +149,11 @@ export default function App() {
 
   const [isAdminRoute, setIsAdminRoute] = useState(() => initial.isAdmin);
   const [isAboutRoute, setIsAboutRoute] = useState(() => Boolean(initial.isAbout));
+  const [guideSlug, setGuideSlug] = useState(() => initial.guideSlug || null);
+  const activeGuide = useMemo(
+    () => (guideSlug ? guidesData.find((g) => g.slug === guideSlug) || null : null),
+    [guideSlug]
+  );
 
   // Opportunities State (Seed + Admin-managed LocalStorage)
   const [opportunities, setOpportunities] = useState(() => loadPublishedOpportunities());
@@ -250,16 +278,24 @@ export default function App() {
       if (loc.kind === 'admin') {
         setIsAdminRoute(true);
         setIsAboutRoute(false);
+        setGuideSlug(null);
         setActiveOpportunity(null);
         return;
       }
       setIsAdminRoute(false);
       if (loc.kind === 'about') {
         setIsAboutRoute(true);
+        setGuideSlug(null);
         setActiveOpportunity(null);
         return;
       }
       setIsAboutRoute(false);
+      if (loc.kind === 'guide') {
+        setGuideSlug(loc.slug);
+        setActiveOpportunity(null);
+        return;
+      }
+      setGuideSlug(null);
       if (loc.kind === 'opportunity') {
         const item = opportunities.find((o) => o.id === loc.id) || null;
         setActiveOpportunity(item);
@@ -290,6 +326,17 @@ export default function App() {
         description: ABOUT_SEO.description,
         url: aboutUrl(),
         jsonLd: websiteJsonLd(),
+      });
+      return;
+    }
+
+    if (activeGuide) {
+      applyDocumentSeo({
+        title: activeGuide.title,
+        description: activeGuide.description,
+        url: `${SITE_URL}${activeGuide.slug}`,
+        type: 'article',
+        jsonLd: guideFaqJsonLd(activeGuide),
       });
       return;
     }
@@ -344,7 +391,7 @@ export default function App() {
         window.history.replaceState(null, '', '/');
       }
     }
-  }, [activeOpportunity, selectedCategory, isAdminRoute, isAboutRoute, opportunities]);
+  }, [activeOpportunity, selectedCategory, isAdminRoute, isAboutRoute, activeGuide, opportunities]);
 
   // Hydrate from Laravel API if VITE_API_BASE_URL is configured
   useEffect(() => {
@@ -721,6 +768,19 @@ export default function App() {
           onBackHome={exitAbout}
           onOpenWellness={() => setIsWellnessOpen(true)}
           onOpenChecker={() => setIsCheckerOpen(true)}
+        />
+      ) : activeGuide ? (
+        <GuidePage
+          guide={activeGuide}
+          onBackHome={() => {
+            setGuideSlug(null);
+            window.history.pushState({}, '', '/');
+          }}
+          onSelectGuide={(slug) => {
+            setGuideSlug(slug);
+            window.history.pushState({}, '', slug);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
         />
       ) : (
         <>

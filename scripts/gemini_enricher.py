@@ -297,7 +297,11 @@ def apply_gemini_result(cand: dict, ai: dict) -> dict:
     clean_title = (ai.get("cleanTitle") or "").strip()
     if len(clean_title) >= 12:
         updated["title"] = clean_title[:160]
-        updated["shortTitle"] = clean_title[:28]
+        if len(clean_title) <= 48:
+            updated["shortTitle"] = clean_title
+        else:
+            cut = clean_title[:48].rsplit(" ", 1)[0].rstrip(" ,:-–—")
+            updated["shortTitle"] = cut if len(cut) >= 16 else clean_title[:48]
 
     cat = ai.get("category")
     if cat in VALID_CATEGORIES:
