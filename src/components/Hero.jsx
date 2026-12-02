@@ -48,7 +48,8 @@ export default function Hero({
             </div>
 
             <h1 className="animate-rise-delay font-display text-[1.75rem] sm:text-5xl font-semibold tracking-tight text-ink leading-[1.12]">
-              Every verified Olympiad, scholarship &amp; stage in one calm place.
+              Helping school students discover Olympiads, scholarships, and{' '}
+              <span className="text-myark">national stages.</span>
             </h1>
 
             <p className="animate-rise-late text-sm sm:text-lg text-ink/60 leading-relaxed max-w-xl">
