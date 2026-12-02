@@ -78,6 +78,9 @@ export function parseAppLocation(pathname = window.location.pathname, search = w
   const catMatch = path.match(/^\/c\/([^/]+)$/);
   if (catMatch) return { kind: 'category', category: decodeURIComponent(catMatch[1]) };
 
+  const classMatch = path.match(/^\/class\/([1-9]|1[0-2])$/);
+  if (classMatch) return { kind: 'class', grade: Number(classMatch[1]) };
+
   // Legacy query support
   const legacyId = params.get('id');
   if (legacyId) return { kind: 'opportunity', id: legacyId, legacy: true };
@@ -100,9 +103,16 @@ export function opportunityDescription(item) {
   return `${item.gradeRange}. ${item.prizeSummary || item.prize}. ${fee}. Deadline: ${item.scannedDeadline || item.deadline}. Official link on Myark.`;
 }
 
+function isDeadlinePast(deadlineStr) {
+  const iso = toIsoDate(deadlineStr);
+  if (!iso) return false;
+  return iso < new Date().toISOString().slice(0, 10);
+}
+
 export function opportunityTitle(item) {
   const base = item.shortTitle || item.title;
-  const suffix = ' — Dates & Apply | Myark';
+  const closed = isDeadlinePast(item.deadline);
+  const suffix = closed ? ' (Closed) | Myark' : ' — Dates & Apply | Myark';
   if ((base + suffix).length <= 60) return `${base}${suffix}`;
   return `${base} | Myark`;
 }
@@ -112,6 +122,41 @@ function toIsoDate(str) {
   const parsed = Date.parse(str);
   if (Number.isNaN(parsed)) return null;
   return new Date(parsed).toISOString().slice(0, 10);
+}
+
+export function classPath(grade) {
+  return `/class/${grade}/`;
+}
+
+export function classUrl(grade) {
+  return `${SITE_URL}${classPath(grade)}`;
+}
+
+export function classFaqJsonLd(grade, items) {
+  const openCount = items.filter((o) => !isDeadlinePast(o.deadline)).length;
+  const freeCount = items.filter((o) => o.feeAmount === 0 || o.fee === 'Free').length;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: `How many opportunities are listed for Class ${grade} on Myark?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `Myark lists ${items.length} verified opportunities for Class ${grade} students in India (${openCount} currently open or rolling), including ${freeCount} free-entry programs.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: `How do Class ${grade} students apply for these Olympiads and scholarships?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `Every listing on Myark links directly to the official organizer or government portal. Check whether the exam requires school registration (like SOF) or allows individual online registration (like CREST or MyGov).`,
+        },
+      },
+    ],
+  };
 }
 
 export function guideFaqJsonLd(guide) {

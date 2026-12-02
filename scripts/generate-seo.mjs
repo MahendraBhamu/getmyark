@@ -43,18 +43,40 @@ function opportunityDescription(item) {
   return `${item.gradeRange}. ${item.prizeSummary || item.prize}. ${fee}. Deadline: ${item.scannedDeadline || item.deadline}. Official link on Myark.`;
 }
 
-function opportunityTitle(item) {
-  const base = item.shortTitle || item.title;
-  const suffix = ' — Dates & Apply | Myark';
-  if ((base + suffix).length <= 60) return `${base}${suffix}`;
-  return `${base} | Myark`;
-}
-
 function toIsoDate(str) {
   if (!str || typeof str !== 'string') return null;
   const parsed = Date.parse(str);
   if (Number.isNaN(parsed)) return null;
   return new Date(parsed).toISOString().slice(0, 10);
+}
+
+function isDeadlinePast(deadlineStr) {
+  const iso = toIsoDate(deadlineStr);
+  if (!iso) return false;
+  return iso < new Date().toISOString().slice(0, 10);
+}
+
+function opportunityTitle(item) {
+  const base = item.shortTitle || item.title;
+  const closed = isDeadlinePast(item.deadline);
+  const suffix = closed ? ' (Closed) | Myark' : ' — Dates & Apply | Myark';
+  if ((base + suffix).length <= 60) return `${base}${suffix}`;
+  return `${base} | Myark`;
+}
+
+function faqJsonLd(faqs) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.a,
+      },
+    })),
+  };
 }
 
 function opportunityJsonLd(item) {
@@ -139,6 +161,12 @@ function buildSitemap() {
     })),
     ...Object.keys(categories).map((key) => ({
       loc: `${SITE}/c/${key}/`,
+      lastmod: '2026-12-02',
+      priority: '0.85',
+      changefreq: 'daily',
+    })),
+    ...Array.from({ length: 12 }, (_, i) => i + 1).map((grade) => ({
+      loc: `${SITE}/class/${grade}/`,
       lastmod: '2026-12-02',
       priority: '0.85',
       changefreq: 'daily',
@@ -247,7 +275,7 @@ function writePublicFiles() {
   fs.writeFileSync(path.join(publicDir, 'robots.txt'), buildRobots());
   const indexableCount = opportunities.filter((o) => !o.noindex).length;
   console.log(
-    `[seo] Wrote public/sitemap.xml (${2 + guides.length + Object.keys(categories).length + indexableCount} URLs) and robots.txt`
+    `[seo] Wrote public/sitemap.xml (${2 + guides.length + Object.keys(categories).length + 12 + indexableCount} URLs) and robots.txt`
   );
 }
 
@@ -273,6 +301,9 @@ function prerenderDist() {
   const catLinks = Object.entries(categories)
     .map(([key, meta]) => `<li><a href="/c/${escapeHtml(key)}/">${escapeHtml(meta.name)}</a></li>`)
     .join('');
+  const classLinks = Array.from({ length: 12 }, (_, i) => i + 1)
+    .map((g) => `<a href="/class/${g}/">Class ${g}</a>`)
+    .join(' · ');
   const guideLinks = guides
     .map((g) => `<li><a href="${escapeHtml(g.slug)}">${escapeHtml(g.h1)}</a></li>`)
     .join('');
@@ -282,6 +313,8 @@ function prerenderDist() {
       <p>Discover verified Olympiads, government scholarships, science challenges, debates, arts, and sports opportunities for Classes 1–12 in India. Official registration links only, no login required.</p>
       <h2>2026–27 Guides &amp; Schedules</h2>
       <ul>${guideLinks}</ul>
+      <h2>Browse by Class</h2>
+      <p>${classLinks}</p>
       <h2>Browse by Category</h2>
       <ul>${catLinks}</ul>
       <p>Follow the <a href="https://whatsapp.com/channel/0029VbBdZ5O545uvzvZf5V1A?utm_source=getmyark&amp;utm_medium=homepage_seo">Myark WhatsApp Channel</a> for daily Class 1–12 deadline alerts.</p>`,
@@ -321,20 +354,33 @@ function prerenderDist() {
   }
 
   for (const [key, meta] of Object.entries(categories)) {
-    const count = opportunities.filter((o) => o.category === key).length;
+    const catItems = opportunities.filter((o) => o.category === key && !o.noindex);
+    const count = catItems.length;
+    const openCount = catItems.filter((o) => !isDeadlinePast(o.deadline)).length;
+    const freeCount = catItems.filter((o) => o.feeAmount === 0 || o.fee === 'Free').length;
     const title = `${meta.name} for Classes 1–12 in India | Myark`;
     const description =
       meta.description ||
-      `Browse ${count} open ${meta.name} opportunities for Indian school students. Official apply links only.`;
+      `Browse ${count} verified ${meta.name} opportunities for Indian school students (${openCount} open or rolling). Official apply links only.`;
     const url = `${SITE}/c/${key}/`;
-    const list = opportunities
-      .filter((o) => o.category === key)
+    const list = catItems
       .slice(0, 40)
       .map(
         (o) =>
-          `<li><a href="/o/${escapeHtml(o.id)}/">${escapeHtml(o.shortTitle || o.title)}</a> — ${escapeHtml(o.gradeRange)}</li>`
+          `<li><a href="/o/${escapeHtml(o.id)}/">${escapeHtml(o.shortTitle || o.title)}</a> — ${escapeHtml(o.gradeRange)} · ${isDeadlinePast(o.deadline) ? 'Closed' : escapeHtml(o.deadline)}</li>`
       )
       .join('');
+
+    const catFaqs = [
+      {
+        q: `How many ${meta.name} opportunities are currently open on Myark?`,
+        a: `Myark lists ${count} verified ${meta.name} programs for Indian school students, of which ${openCount} are open or rolling and ${freeCount} have free entry.`,
+      },
+      {
+        q: `How do I choose and apply for ${meta.name}?`,
+        a: `Check your child's class eligibility, whether registration is individual online or through school, and the official deadline. Every Myark listing links directly to the official organizer portal.`,
+      },
+    ];
 
     let html = applyPageSeo(template, {
       title,
@@ -354,6 +400,7 @@ function prerenderDist() {
           url,
           isPartOf: { '@type': 'WebSite', name: 'Myark', url: SITE },
         },
+        faqJsonLd(catFaqs),
       ],
     });
     html = injectBootAndSeo(html, {
@@ -361,10 +408,78 @@ function prerenderDist() {
       articleHtml: `<p><a href="/">Myark</a> / ${escapeHtml(meta.name)}</p>
         <h1>${escapeHtml(meta.name)}</h1>
         <p>${escapeHtml(description)}</p>
-        <p>${count} opportunities listed.</p>
-        <ul>${list}</ul>`,
+        <h2>How to choose</h2>
+        <p>${count} opportunities listed (${openCount} open or rolling, ${freeCount} free entry). Filter by your class and registration mode, then apply only via the official link.</p>
+        <ul>${list}</ul>
+        <h2>Frequently Asked Questions</h2>
+        ${catFaqs.map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}`,
     });
     const dir = path.join(ROOT, 'dist/c', key);
+    ensureDir(dir);
+    fs.writeFileSync(path.join(dir, 'index.html'), html);
+    pages += 1;
+  }
+
+  // Prerender Class 1-12 hub pages (/class/{grade}/) with FAQPage
+  for (let grade = 1; grade <= 12; grade += 1) {
+    const classItems = opportunities.filter(
+      (o) => !o.noindex && Array.isArray(o.eligibleGrades) && o.eligibleGrades.includes(grade)
+    );
+    const openItems = classItems.filter((o) => !isDeadlinePast(o.deadline));
+    const freeCount = classItems.filter((o) => o.feeAmount === 0 || o.fee === 'Free').length;
+    const title = `Class ${grade} Olympiads, Scholarships & Contests | Myark`;
+    const description = `Discover ${openItems.length} open and ${classItems.length} total verified Olympiads, scholarships, and competitions for Class ${grade} students in India. Official links only.`;
+    const url = `${SITE}/class/${grade}/`;
+    const classFaqs = [
+      {
+        q: `How many opportunities are listed for Class ${grade} on Myark?`,
+        a: `Myark lists ${classItems.length} verified opportunities for Class ${grade} students in India (${openItems.length} currently open or rolling), including ${freeCount} free-entry programs.`,
+      },
+      {
+        q: `How do Class ${grade} students apply for these Olympiads and scholarships?`,
+        a: `Every listing on Myark links directly to the official organizer or government portal. Check whether the exam requires school registration (like SOF) or allows individual online registration (like CREST or MyGov).`,
+      },
+    ];
+    const sorted = [...openItems, ...classItems.filter((o) => isDeadlinePast(o.deadline))];
+    const listHtml = sorted
+      .slice(0, 50)
+      .map(
+        (o) =>
+          `<li><a href="/o/${escapeHtml(o.id)}/">${escapeHtml(o.shortTitle || o.title)}</a> — ${escapeHtml(categories[o.category]?.name || o.category)} · ${isDeadlinePast(o.deadline) ? 'Closed' : escapeHtml(o.deadline)}</li>`
+      )
+      .join('');
+
+    let html = applyPageSeo(template, {
+      title,
+      description,
+      url,
+      jsonLd: [
+        websiteJsonLd(),
+        breadcrumbJsonLd([
+          { name: 'Myark', url: `${SITE}/` },
+          { name: `Class ${grade}`, url },
+        ]),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: `Class ${grade} Opportunities`,
+          description,
+          url,
+          isPartOf: { '@type': 'WebSite', name: 'Myark', url: SITE },
+        },
+        faqJsonLd(classFaqs),
+      ],
+    });
+    html = injectBootAndSeo(html, {
+      boot: { grade },
+      articleHtml: `<p><a href="/">Myark</a> / Class ${grade}</p>
+        <h1>Olympiads, Scholarships &amp; Competitions for Class ${grade}</h1>
+        <p><strong>Quick answer:</strong> Class ${grade} students in India have ${openItems.length} open or rolling opportunities out of ${classItems.length} verified listings on Myark (${freeCount} free entry), all linking directly to official portals.</p>
+        <ul>${listHtml}</ul>
+        <h2>Frequently Asked Questions</h2>
+        ${classFaqs.map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}`,
+    });
+    const dir = path.join(ROOT, 'dist/class', String(grade));
     ensureDir(dir);
     fs.writeFileSync(path.join(dir, 'index.html'), html);
     pages += 1;
@@ -455,6 +570,18 @@ function prerenderDist() {
     const description = opportunityDescription(item);
     const url = `${SITE}/o/${item.id}/`;
     const catName = categories[item.category]?.name || item.category;
+    const closed = isDeadlinePast(item.deadline);
+    const feeText = item.fee || (item.feeAmount === 0 ? 'Free' : `₹${item.feeAmount}`);
+    const oppFaqs = [
+      {
+        q: `Who is eligible for ${item.shortTitle || item.title}?`,
+        a: `Students in ${item.gradeRange} can participate. ${Array.isArray(item.eligibilitySummary) && item.eligibilitySummary.length ? item.eligibilitySummary[0] : 'Check the official portal for full criteria.'}`,
+      },
+      {
+        q: `What is the deadline and fee for ${item.shortTitle || item.title}?`,
+        a: `${closed ? `The ${item.deadline} cycle has closed; check the official site for the next cycle.` : `Deadline: ${item.scannedDeadline || item.deadline}.`} Entry fee: ${feeText}.`,
+      },
+    ];
     let html = applyPageSeo(template, {
       title,
       description,
@@ -467,6 +594,7 @@ function prerenderDist() {
           { name: catName, url: `${SITE}/c/${item.category}/` },
           { name: item.shortTitle || item.title, url },
         ]),
+        ...(item.noindex ? [] : [faqJsonLd(oppFaqs)]),
       ],
     });
 
@@ -482,12 +610,15 @@ function prerenderDist() {
     html = injectBootAndSeo(html, {
       boot: { opportunityId: item.id },
       articleHtml: `<p><a href="/">Myark</a> / <a href="/c/${escapeHtml(item.category)}/">${escapeHtml(catName)}</a></p>
-        <h1>${escapeHtml(item.title)}</h1>
-        <p><strong>Organizer:</strong> ${escapeHtml(item.organizer)}</p>
-        <p><strong>Class:</strong> ${escapeHtml(item.gradeRange)} · <strong>Deadline:</strong> ${escapeHtml(item.scannedDeadline || item.deadline)} · <strong>Fee:</strong> ${escapeHtml(item.fee || (item.feeAmount === 0 ? 'Free' : `₹${item.feeAmount}`))}</p>
+        <h1>${escapeHtml(item.title)}${closed ? ' (Closed for current cycle)' : ''}</h1>
+        <p><strong>Quick answer:</strong> ${escapeHtml(item.title)} is organized by ${escapeHtml(item.organizer)} for ${escapeHtml(item.gradeRange)}. Entry fee: ${escapeHtml(feeText)}. ${closed ? `The ${escapeHtml(item.deadline)} deadline has passed; check the official link for the next cycle.` : `Deadline: ${escapeHtml(item.scannedDeadline || item.deadline)}.`}</p>
+        <p><small>Last verified: ${escapeHtml(item.lastVerified || DEFAULT_LASTMOD)}</small></p>
+        <p><strong>Class:</strong> ${escapeHtml(item.gradeRange)} · <strong>Deadline:</strong> ${escapeHtml(item.scannedDeadline || item.deadline)} · <strong>Fee:</strong> ${escapeHtml(feeText)}</p>
         <p>${escapeHtml(item.prizeSummary || item.prize)}</p>
         ${eligibility ? `<h2>Eligibility</h2><ul>${eligibility}</ul>` : ''}
         <p>${escapeHtml(item.howToApply || '')}</p>
+        <h2>Frequently Asked Questions</h2>
+        ${oppFaqs.map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}
         <p><a href="${escapeHtml(item.officialUrl)}">Open official site</a> · <a href="/o/${escapeHtml(item.id)}/">View on Myark</a> · <a href="https://whatsapp.com/channel/0029VbBdZ5O545uvzvZf5V1A?utm_source=getmyark&amp;utm_medium=listing_seo">Follow WhatsApp Channel for deadline alerts</a></p>`,
     });
 

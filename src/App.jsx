@@ -24,6 +24,8 @@ import {
   categoryPath,
   categorySeo,
   categoryUrl,
+  classFaqJsonLd,
+  classUrl,
   guideFaqJsonLd,
   opportunityJsonLd,
   opportunityPath,
@@ -136,11 +138,24 @@ function resolveInitialRoute() {
     };
   }
 
+  if (loc.kind === 'class') {
+    return {
+      isAdmin: false,
+      isAbout: false,
+      guideSlug: null,
+      category: 'all',
+      opportunity: null,
+      grade: loc.grade,
+      isClassHub: true,
+    };
+  }
+
   return {
     isAdmin: false,
     category: 'all',
     opportunity: null,
-    grade: loc.grade,
+    grade: loc.grade || (window.__MYARK_BOOT__?.grade ?? null),
+    isClassHub: Boolean(window.__MYARK_BOOT__?.grade),
   };
 }
 
@@ -360,6 +375,19 @@ export default function App() {
       return;
     }
 
+    if (selectedCategory === 'all' && selectedGrade && window.location.pathname.startsWith('/class/')) {
+      const classItems = opportunities.filter(
+        (o) => !o.noindex && Array.isArray(o.eligibleGrades) && o.eligibleGrades.includes(selectedGrade)
+      );
+      applyDocumentSeo({
+        title: `Class ${selectedGrade} Olympiads, Scholarships & Contests | Myark`,
+        description: `Discover ${classItems.length} verified Olympiads, scholarships, and competitions for Class ${selectedGrade} students in India. Official links only.`,
+        url: classUrl(selectedGrade),
+        jsonLd: classFaqJsonLd(selectedGrade, classItems),
+      });
+      return;
+    }
+
     if (selectedCategory !== 'all' && categoriesMeta[selectedCategory]) {
       const seo = categorySeo(
         selectedCategory,
@@ -391,7 +419,7 @@ export default function App() {
         window.history.replaceState(null, '', '/');
       }
     }
-  }, [activeOpportunity, selectedCategory, isAdminRoute, isAboutRoute, activeGuide, opportunities]);
+  }, [activeOpportunity, selectedCategory, selectedGrade, isAdminRoute, isAboutRoute, activeGuide, opportunities]);
 
   // Hydrate from Laravel API if VITE_API_BASE_URL is configured
   useEffect(() => {
