@@ -265,15 +265,11 @@ function upsertJsonLd(html, payloads) {
 
 function injectBootAndSeo(html, { boot, articleHtml }) {
   const bootScript = `<script>window.__MYARK_BOOT__=${JSON.stringify(boot)};</script>`;
-  const article = `<article id="Myark-seo-content" style="max-width:48rem;margin:1.5rem auto;padding:1rem 1.25rem;font-family:system-ui,sans-serif;line-height:1.6;color:#15241F">${articleHtml}</article>`;
-  const rootRe = /<div id="root">[\s\S]*?<\/div>/;
-  let next = html;
-  if (rootRe.test(next)) {
-    next = next.replace(rootRe, `${article}\n    <div id="root"></div>\n    ${bootScript}`);
-  } else {
-    next = next.replace('</body>', `${article}\n${bootScript}\n</body>`);
+  const article = `<article id="Myark-seo-content" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">${articleHtml}</article>`;
+  if (html.includes('</body>')) {
+    return html.replace('</body>', `  ${bootScript}\n    ${article}\n  </body>`);
   }
-  return next;
+  return `${html}\n${bootScript}\n${article}`;
 }
 
 function upsertAlternates(html, alternates = []) {
