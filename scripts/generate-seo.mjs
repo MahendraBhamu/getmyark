@@ -35,12 +35,27 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
+function trimMeta(text, max = 155) {
+  const clean = String(text ?? '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 80 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:\-–—]+$/, '')}…`;
+}
+
 function opportunityDescription(item) {
   const fee =
     item.feeAmount === 0 || item.fee === 'Free'
       ? 'Free entry'
       : item.fee || (item.feeAmount != null ? `Fee ₹${item.feeAmount}` : 'See official fee');
-  return `${item.gradeRange}. ${item.prizeSummary || item.prize}. ${fee}. Deadline: ${item.scannedDeadline || item.deadline}. Official link on Myark.`;
+  const closed = isDeadlinePast(item.deadline);
+  const datePart = closed
+    ? `Closed (${item.deadline}).`
+    : `Last date: ${item.scannedDeadline || item.deadline}.`;
+  const full = `${item.gradeRange}. ${item.prizeSummary || item.prize}. ${fee}. ${datePart} Official link.`;
+  if (full.length <= 155) return full;
+  const compact = `${item.gradeRange}. ${fee}. ${datePart} Official apply link on Myark.`;
+  return trimMeta(compact, 155);
 }
 
 function toIsoDate(str) {
@@ -59,9 +74,18 @@ function isDeadlinePast(deadlineStr) {
 function opportunityTitle(item) {
   const base = item.shortTitle || item.title;
   const closed = isDeadlinePast(item.deadline);
-  const suffix = closed ? ' (Closed) | Myark' : ' — Dates & Apply | Myark';
+  const hasYear = /202\d/.test(base);
+  const suffix = closed
+    ? ' (Closed) | Myark'
+    : hasYear
+      ? ' | Myark'
+      : ' 2026–27 | Myark';
   if ((base + suffix).length <= 60) return `${base}${suffix}`;
-  return `${base} | Myark`;
+  if ((base + ' | Myark').length <= 60) return `${base} | Myark`;
+  const maxBase = 52;
+  const cut = base.slice(0, maxBase);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 24 ? cut.slice(0, lastSpace) : cut).trim()} | Myark`;
 }
 
 function faqJsonLd(faqs) {
@@ -149,7 +173,7 @@ function breadcrumbJsonLd(items) {
 }
 
 function buildSitemap() {
-  const indexableOpps = opportunities.filter((item) => !item.noindex);
+  const indexableOpps = opportunities.filter((item) => !item.noindex && !item.canonicalUrl);
   const urls = [
     { loc: `${SITE}/`, lastmod: '2026-12-02', priority: '1.0', changefreq: 'daily' },
     { loc: `${SITE}/about/`, lastmod: DEFAULT_LASTMOD, priority: '0.8', changefreq: 'monthly' },
@@ -242,28 +266,48 @@ function upsertJsonLd(html, payloads) {
 function injectBootAndSeo(html, { boot, articleHtml }) {
   const bootScript = `<script>window.__MYARK_BOOT__=${JSON.stringify(boot)};</script>`;
   const article = `<article id="Myark-seo-content" style="max-width:48rem;margin:1.5rem auto;padding:1rem 1.25rem;font-family:system-ui,sans-serif;line-height:1.6;color:#15241F">${articleHtml}</article>`;
+  const rootRe = /<div id="root">[\s\S]*?<\/div>/;
   let next = html;
-  if (next.includes('<div id="root"></div>')) {
-    next = next.replace('<div id="root"></div>', `${article}\n    <div id="root"></div>\n    ${bootScript}`);
+  if (rootRe.test(next)) {
+    next = next.replace(rootRe, `${article}\n    <div id="root"></div>\n    ${bootScript}`);
   } else {
     next = next.replace('</body>', `${article}\n${bootScript}\n</body>`);
   }
   return next;
 }
 
-function applyPageSeo(html, { title, description, url, type = 'website', jsonLd = [] }) {
+function upsertAlternates(html, alternates = []) {
+  const cleaned = html.replace(/<link[^>]*rel=["']alternate["'][^>]*hreflang=[^>]*>\s*/gi, '');
+  if (!alternates || !alternates.length) return cleaned;
+  const tags = alternates
+    .filter((a) => a?.hreflang && a?.href)
+    .map((a) => {
+      const href = a.href.startsWith('http') ? a.href : `${SITE}${a.href}`;
+      return `<link rel="alternate" hreflang="${escapeHtml(a.hreflang)}" href="${escapeHtml(href)}" />`;
+    })
+    .join('\n    ');
+  if (!tags) return cleaned;
+  return cleaned.replace('</head>', `    ${tags}\n  </head>`);
+}
+
+function applyPageSeo(html, { title, description, url, canonicalUrl, type = 'website', jsonLd = [], alternates = [] }) {
+  const safeDesc = trimMeta(description, 155);
+  const canonical = canonicalUrl
+    ? (canonicalUrl.startsWith('http') ? canonicalUrl : `${SITE}${canonicalUrl}`)
+    : url;
   let out = html;
   out = upsertTitle(out, title);
-  out = upsertMeta(out, 'name', 'description', description);
-  out = upsertCanonical(out, url);
+  out = upsertMeta(out, 'name', 'description', safeDesc);
+  out = upsertCanonical(out, canonical);
+  out = upsertAlternates(out, alternates);
   out = upsertMeta(out, 'property', 'og:type', type);
   out = upsertMeta(out, 'property', 'og:url', url);
   out = upsertMeta(out, 'property', 'og:title', title);
-  out = upsertMeta(out, 'property', 'og:description', description);
+  out = upsertMeta(out, 'property', 'og:description', safeDesc);
   out = upsertMeta(out, 'property', 'og:image', OG);
   out = upsertMeta(out, 'name', 'twitter:card', 'summary_large_image');
   out = upsertMeta(out, 'name', 'twitter:title', title);
-  out = upsertMeta(out, 'name', 'twitter:description', description);
+  out = upsertMeta(out, 'name', 'twitter:description', safeDesc);
   out = upsertMeta(out, 'name', 'twitter:image', OG);
   out = upsertJsonLd(out, jsonLd);
   return out;
@@ -273,7 +317,7 @@ function writePublicFiles() {
   const publicDir = path.join(ROOT, 'public');
   fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), buildSitemap());
   fs.writeFileSync(path.join(publicDir, 'robots.txt'), buildRobots());
-  const indexableCount = opportunities.filter((o) => !o.noindex).length;
+  const indexableCount = opportunities.filter((o) => !o.noindex && !o.canonicalUrl).length;
   console.log(
     `[seo] Wrote public/sitemap.xml (${2 + guides.length + Object.keys(categories).length + 12 + indexableCount} URLs) and robots.txt`
   );
@@ -292,7 +336,7 @@ function prerenderDist() {
 
   // Enrich home page with static crawlable H1, summary, categories, and key guides
   let homeHtml = applyPageSeo(template, {
-    title: "Myark - India's K-12 Opportunity & Olympiad Discovery Platform",
+    title: 'Myark 2026–27: K–12 Scholarships & Olympiads',
     description:
       'Find open Olympiads, government scholarships, debates, and school fests for Classes 1–12 in India. Official links only.',
     url: `${SITE}/`,
@@ -354,16 +398,54 @@ function prerenderDist() {
     pages += 1;
   }
 
+  {
+    const eligUrl = `${SITE}/eligibility/`;
+    const eligTitle = 'What Am I Eligible For? — Class 1–12 Quiz | Myark';
+    const eligDesc =
+      'Answer 4 quick questions (class, state, category, family income) to find open Indian scholarships and school competitions you qualify for.';
+    let eligHtml = applyPageSeo(template, {
+      title: eligTitle,
+      description: eligDesc,
+      url: eligUrl,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          name: eligTitle,
+          description: eligDesc,
+          url: eligUrl,
+          isPartOf: { '@type': 'WebSite', name: 'Myark', url: SITE },
+        },
+        breadcrumbJsonLd([
+          { name: 'Myark', url: `${SITE}/` },
+          { name: 'Eligibility Quiz', url: eligUrl },
+        ]),
+      ],
+    });
+    eligHtml = injectBootAndSeo(eligHtml, {
+      boot: { eligibility: true },
+      articleHtml: `<p><a href="/">Myark</a> / Eligibility Quiz</p>
+        <h1>What scholarships and Olympiads am I eligible for?</h1>
+        <p>${escapeHtml(eligDesc)}</p>`,
+    });
+    const eligDir = path.join(ROOT, 'dist/eligibility');
+    ensureDir(eligDir);
+    fs.writeFileSync(path.join(eligDir, 'index.html'), eligHtml);
+    pages += 1;
+  }
+
   for (const [key, meta] of Object.entries(categories)) {
-    const catItems = opportunities.filter((o) => o.category === key && !o.noindex);
+    const catItems = opportunities.filter((o) => o.category === key && !o.noindex && !o.canonicalUrl);
     const count = catItems.length;
     const openCount = catItems.filter((o) => !isDeadlinePast(o.deadline)).length;
     const freeCount = catItems.filter((o) => o.feeAmount === 0 || o.fee === 'Free').length;
-    const fullCatTitle = `${meta.name} for Classes 1–12 in India | Myark`;
-    const title = fullCatTitle.length <= 60 ? fullCatTitle : `${meta.name} (Class 1–12) | Myark`;
-    const description =
+    const withYear = `${meta.name} 2026–27 | Myark`;
+    const title = withYear.length <= 60 ? withYear : `${meta.name} | Myark`;
+    const description = trimMeta(
       meta.description ||
-      `Browse ${count} verified ${meta.name} opportunities for Indian school students (${openCount} open or rolling). Official apply links only.`;
+        `Browse ${count} verified ${meta.name} opportunities for Class 1–12 students in India (2026–27). ${openCount} open or rolling. Official links only.`,
+      155
+    );
     const url = `${SITE}/c/${key}/`;
     const list = catItems
       .slice(0, 40)
@@ -423,15 +505,33 @@ function prerenderDist() {
     pages += 1;
   }
 
+  const CLASS_INTROS = {
+    1: 'Class 1 students (ages 6–7) can start with school-level and individual online Olympiads like SOF IGKO, IEO, ISO, IMO, and ICSO, plus national art and storytelling contests.',
+    2: 'Class 2 students (ages 7–8) can participate in foundational Math, English, Science, and GK Olympiads from SOF, CREST, and SilverZone alongside creative writing and drawing competitions.',
+    3: 'Class 3 students — including 8-year-olds looking for verified competitions in India — can enter SOF, CREST, SilverZone, and Indian Talent Olympiads, plus national art, quiz, and science challenges.',
+    4: 'Class 4 students (ages 9–10) have access to primary-level Olympiads, MyGov national contests, and early STEM/robotics challenges with official certificates.',
+    5: 'Class 5 is a peak entry year for national Olympiads (SOF, CREST, SilverZone, ITO) and Navodaya/Sainik school preparation alongside national essay and innovation contests.',
+    6: 'Class 6 students (ages 11–12) unlock middle-school scholarships like Deen Dayal SPARSH Yojana, INSPIRE Manak nominations, and national science and math Olympiads.',
+    7: 'Class 7 students can prepare for NMMS (which uses Class 7 marks for Class 8 eligibility), apply for philately and state pre-matric scholarships, and enter junior science Olympiads.',
+    8: 'Class 8 is the flagship year for India’s NMMS scholarship (₹12,000/year for Classes 9–12), state pre-matric portals, and national-level Olympiads and STEM fairs.',
+    9: 'Class 9 students qualify for state pre-matric scholarships (UP, Karnataka SSP), corporate grants like HDFC Parivartan, and NSEJS/IOQM junior science and math Olympiad pipelines.',
+    10: 'Class 10 students can apply for pre-matric and corporate scholarships (HDFC Parivartan, Tata Pankh), board-prep Olympiads, and national innovation challenges.',
+    11: 'Class 11 students move into post-matric and senior secondary scholarships (Tata Capital Pankh, Buddy4Study Foundation, state portals) as well as HBCSE NSEs, IOQM, and Model UN circuits.',
+    12: 'Class 12 students can apply for senior secondary merit-cum-means grants, Tata Pankh, national science and math Olympiads, and pre-college leadership and debate programs.',
+  };
+
   // Prerender Class 1-12 hub pages (/class/{grade}/) with FAQPage
   for (let grade = 1; grade <= 12; grade += 1) {
     const classItems = opportunities.filter(
-      (o) => !o.noindex && Array.isArray(o.eligibleGrades) && o.eligibleGrades.includes(grade)
+      (o) => !o.noindex && !o.canonicalUrl && Array.isArray(o.eligibleGrades) && o.eligibleGrades.includes(grade)
     );
     const openItems = classItems.filter((o) => !isDeadlinePast(o.deadline));
     const freeCount = classItems.filter((o) => o.feeAmount === 0 || o.fee === 'Free').length;
-    const title = `Class ${grade} Olympiads, Scholarships & Contests | Myark`;
-    const description = `Discover ${openItems.length} open and ${classItems.length} total verified Olympiads, scholarships, and competitions for Class ${grade} students in India. Official links only.`;
+    const title = `Class ${grade} Olympiads & Scholarships 2026–27 | Myark`;
+    const description = trimMeta(
+      `Discover ${openItems.length} open and ${classItems.length} total verified Olympiads, scholarships, and competitions for Class ${grade} students in India (2026–27).`,
+      155
+    );
     const url = `${SITE}/class/${grade}/`;
     const classFaqs = [
       {
@@ -476,7 +576,8 @@ function prerenderDist() {
     html = injectBootAndSeo(html, {
       boot: { grade },
       articleHtml: `<p><a href="/">Myark</a> / Class ${grade}</p>
-        <h1>Olympiads, Scholarships &amp; Competitions for Class ${grade}</h1>
+        <h1>Olympiads, Scholarships &amp; Competitions for Class ${grade} (2026–27)</h1>
+        <p>${escapeHtml(CLASS_INTROS[grade] || '')}</p>
         <p><strong>Quick answer:</strong> Class ${grade} students in India have ${openItems.length} open or rolling opportunities out of ${classItems.length} verified listings on Myark (${freeCount} free entry), all linking directly to official portals.</p>
         <ul>${listHtml}</ul>
         <h2>Frequently Asked Questions</h2>
@@ -519,6 +620,7 @@ function prerenderDist() {
       description: guide.description,
       url: guideUrl,
       type: 'article',
+      alternates: guide.alternates || [],
       jsonLd: [
         webPageJsonLd,
         breadcrumbJsonLd([
@@ -537,7 +639,7 @@ function prerenderDist() {
       .map(
         (row) =>
           `<tr>${row
-            .map((cell) => `<td style="padding:0.5rem;border-bottom:1px solid #e2e8f0">${escapeHtml(cell)}</td>`)
+            .map((cell, cIdx) => `<td data-label="${escapeHtml(guide.tableHeaders?.[cIdx] || '')}" style="padding:0.5rem;border-bottom:1px solid #e2e8f0">${escapeHtml(cell)}</td>`)
             .join('')}</tr>`
       )
       .join('');
@@ -555,7 +657,7 @@ function prerenderDist() {
         <p><strong>Quick answer:</strong> ${escapeHtml(guide.quickAnswer)}</p>
         <p><small>Last verified: ${escapeHtml(guide.lastVerified)}</small></p>
         <h2>${escapeHtml(guide.tableCaption || 'Schedule & Details')}</h2>
-        <table style="width:100%;border-collapse:collapse;margin:1rem 0"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>
+        <table class="stack" style="width:100%;border-collapse:collapse;margin:1rem 0"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>
         <h2>Official Sources</h2>
         <ul>${officialHtml}</ul>
         <h2>Frequently Asked Questions</h2>
@@ -587,10 +689,12 @@ function prerenderDist() {
         a: `${closed ? `The ${item.deadline} cycle has closed; check the official site for the next cycle.` : `Deadline: ${item.scannedDeadline || item.deadline}.`} Entry fee: ${feeText}.`,
       },
     ];
+    const isDuplicate = Boolean(item.noindex || item.canonicalUrl);
     let html = applyPageSeo(template, {
       title,
       description,
       url,
+      canonicalUrl: item.canonicalUrl,
       type: 'article',
       jsonLd: [
         opportunityJsonLd(item),
@@ -599,14 +703,22 @@ function prerenderDist() {
           { name: catName, url: `${SITE}/c/${item.category}/` },
           { name: item.shortTitle || item.title, url },
         ]),
-        ...(item.noindex ? [] : [faqJsonLd(oppFaqs)]),
+        ...(isDuplicate ? [] : [faqJsonLd(oppFaqs)]),
       ],
     });
 
-    if (item.noindex) {
+    if (isDuplicate) {
       html = upsertMeta(html, 'name', 'robots', 'noindex,follow');
       html = upsertMeta(html, 'name', 'googlebot', 'noindex,follow');
     }
+
+    const openAlternatives = closed
+      ? opportunities
+          .filter((o) => o.id !== item.id && o.category === item.category && !o.noindex && !o.canonicalUrl && !isDeadlinePast(o.deadline))
+          .slice(0, 3)
+          .map((o) => `<li><a href="/o/${escapeHtml(o.id)}/">${escapeHtml(o.shortTitle || o.title)}</a> — ${escapeHtml(o.deadline)}</li>`)
+          .join('')
+      : '';
 
     const eligibility = Array.isArray(item.eligibilitySummary)
       ? item.eligibilitySummary.map((line) => `<li>${escapeHtml(line)}</li>`).join('')
@@ -622,6 +734,7 @@ function prerenderDist() {
         <p>${escapeHtml(item.prizeSummary || item.prize)}</p>
         ${eligibility ? `<h2>Eligibility</h2><ul>${eligibility}</ul>` : ''}
         <p>${escapeHtml(item.howToApply || '')}</p>
+        ${openAlternatives ? `<h2>Open Alternatives</h2><ul>${openAlternatives}</ul>` : ''}
         <h2>Frequently Asked Questions</h2>
         ${oppFaqs.map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}
         <p><a href="${escapeHtml(item.officialUrl)}">Open official site</a> · <a href="/o/${escapeHtml(item.id)}/">View on Myark</a> · <a href="https://whatsapp.com/channel/0029VbBdZ5O545uvzvZf5V1A?utm_source=getmyark&amp;utm_medium=listing_seo">Follow WhatsApp Channel for deadline alerts</a></p>`,

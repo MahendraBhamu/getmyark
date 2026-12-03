@@ -134,7 +134,7 @@ class ScraperController extends Controller
                 'tags' => $item['tags'] ?? [],
                 'featured' => (bool) ($item['featured'] ?? false),
                 'is_verified' => array_key_exists('isVerified', $item) ? (bool) $item['isVerified'] : true,
-                'status' => 'published',
+                'status' => ($deadlineDate && Carbon::parse($deadlineDate)->lt(Carbon::today())) ? 'expired' : 'published',
             ];
 
             $existing = Opportunity::where('slug', $slug)->first();
@@ -154,10 +154,16 @@ class ScraperController extends Controller
             }
         }
 
+        $expired = Opportunity::where('status', 'published')
+            ->whereNotNull('deadline_date')
+            ->where('deadline_date', '<', Carbon::today())
+            ->update(['status' => 'expired']);
+
         return response()->json([
             'status' => 'ok',
             'created' => $created,
             'updated' => $updated,
+            'expired' => $expired,
         ]);
     }
 

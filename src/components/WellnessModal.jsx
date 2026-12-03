@@ -71,7 +71,7 @@ export default function WellnessModal({ onClose, onExploreSports }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in"
+      className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 flex items-center justify-center p-4 animate-fade-in"
       onClick={onClose}
     >
       <div

@@ -85,7 +85,7 @@ export default function SubmitOpportunityModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-fade-in">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/55 flex items-center justify-center p-3 sm:p-4 animate-fade-in">
       <div 
         className="bg-white rounded-3xl max-w-xl w-full flex flex-col shadow-2xl border border-slate-200 overflow-hidden"
         onClick={(e) => e.stopPropagation()}

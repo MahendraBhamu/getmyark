@@ -4,7 +4,17 @@ on:
   schedule:
     # Runs daily at 00:00 UTC (05:30 AM IST)
     - cron: '0 0 * * *'
-  workflow_dispatch: # Allows manual trigger from GitHub Actions tab
+  workflow_dispatch: # Allows manual trigger from GitHub Actions tab or Myark Admin Panel
+    inputs:
+      mode:
+        description: 'Scan mode (discover, catalog, import)'
+        required: false
+        default: 'discover'
+        type: choice
+        options:
+          - discover
+          - catalog
+          - import
 
 permissions:
   contents: write
@@ -41,18 +51,28 @@ jobs:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           NVIDIA_MODEL: minimaxai/minimax-m3.1-flash
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SCAN_MODE: ${{ github.event.inputs.mode || 'discover' }}
         run: |
-          python scripts/schedule_discovery.py --once --deep
-          python scripts/import_pending_scans.py --min-tier high --clear-pending
-          node scripts/generate-seo.mjs
+          if [ "$SCAN_MODE" = "catalog" ]; then
+            python scripts/scraper_pipeline.py --catalog-only
+            node scripts/generate-seo.mjs
+          elif [ "$SCAN_MODE" = "import" ]; then
+            python scripts/import_pending_scans.py --min-tier high --clear-pending
+            node scripts/generate-seo.mjs
+          else
+            python scripts/schedule_discovery.py --once --deep
+            python scripts/import_pending_scans.py --min-tier high --clear-pending
+            node scripts/generate-seo.mjs
+          fi
 
-      - name: Sync updated catalog to MySQL API (if configured)
+      - name: Sync updated catalog & run logs to Hostinger MySQL API (if configured)
         env:
           MYARK_API_URL: ${{ secrets.MYARK_API_URL }}
           MYARK_SCRAPER_TOKEN: ${{ secrets.MYARK_SCRAPER_TOKEN }}
         run: |
           if [ -n "$MYARK_API_URL" ] && [ -n "$MYARK_SCRAPER_TOKEN" ]; then
             python -c "import json, os, urllib.request; items = json.load(open('src/data/opportunities.json', encoding='utf-8')); req = urllib.request.Request(os.environ['MYARK_API_URL'].rstrip('/') + '/scraper/sync-catalog', data=json.dumps({'opportunities': items}).encode('utf-8'), headers={'Content-Type': 'application/json', 'X-Scraper-Token': os.environ['MYARK_SCRAPER_TOKEN']}, method='POST'); print(urllib.request.urlopen(req, timeout=60).read().decode('utf-8'))"
+            python -c "import json, os, urllib.request; report = json.load(open('src/data/scan-report.json', encoding='utf-8')).get('latest', {}); pending = json.load(open('src/data/pending-scans.json', encoding='utf-8')); req = urllib.request.Request(os.environ['MYARK_API_URL'].rstrip('/') + '/scraper/ingest', data=json.dumps({'run': report, 'candidates': pending}).encode('utf-8'), headers={'Content-Type': 'application/json', 'X-Scraper-Token': os.environ['MYARK_SCRAPER_TOKEN']}, method='POST'); print(urllib.request.urlopen(req, timeout=60).read().decode('utf-8'))"
           else
             echo "Skipping MySQL API sync (MYARK_API_URL / MYARK_SCRAPER_TOKEN not set)."
           fi

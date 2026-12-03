@@ -1,5 +1,10 @@
-import React, { useState } from 'react';
-import { feeLabel, getDaysRemaining, getSafeHostname, parseDeadlineTimestamp } from '../utils/opportunityUtils';
+import React, { useEffect, useState } from 'react';
+import {
+  formatCountdown,
+  getDaysRemaining,
+  getSafeHostname,
+  parseDeadlineTimestamp,
+} from '../utils/opportunityUtils';
 import { statusForOpportunity } from '../utils/categoryMarks';
 import { opportunityUrl, whatsappChannelUrl } from '../utils/seo';
 import { trackOpportunityClick } from '../services/opportunityStore';
@@ -14,27 +19,109 @@ import {
   Bookmark
 } from 'lucide-react';
 
+const SCHOLARSHIP_DOCS = [
+  'Income certificate',
+  'Caste certificate',
+  'Aadhaar card',
+  'Previous marksheet',
+  'Bank passbook',
+  'School bonafide',
+];
+
 export default function OpportunityModal({
   item,
   onClose,
   isBookmarked,
-  onToggleBookmark
+  onToggleBookmark,
+  inlinePane = false,
 }) {
   const [activeTab, setActiveTab] = useState('stages'); // 'stages' | 'eligibility' | 'prizes' | 'apply'
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  const [calAdded, setCalAdded] = useState(false);
+  const [checkedDocs, setCheckedDocs] = useState(() => {
+    if (!item) return {};
+    try {
+      const raw = localStorage.getItem(`myark.checklist.${item.id}`);
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    if (!item) return;
+    try {
+      const raw = localStorage.getItem(`myark.checklist.${item.id}`);
+      setCheckedDocs(raw ? JSON.parse(raw) : {});
+    } catch {
+      setCheckedDocs({});
+    }
+  }, [item?.id]);
+
+  const toggleDoc = (doc) => {
+    const next = { ...checkedDocs, [doc]: !checkedDocs[doc] };
+    setCheckedDocs(next);
+    try {
+      localStorage.setItem(`myark.checklist.${item.id}`, JSON.stringify(next));
+    } catch {
+      /* ignore */
+    }
+  };
+
+  const shareChecklist = () => {
+    const lines = SCHOLARSHIP_DOCS.map((d) => `${checkedDocs[d] ? '[x]' : '[ ]'} ${d}`).join('\n');
+    const text = `*Documents for ${item.shortTitle || item.title}*\n${lines}\n\nDetails: ${opportunityUrl(item.id)}`;
+    if (window.clarity) window.clarity('event', 'share_wa');
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  };
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (!document.hidden) setNowMs(Date.now());
+    }, 60000);
+    return () => clearInterval(id);
+  }, []);
 
   if (!item) return null;
 
   const deadline = item.scannedDeadline || item.deadline;
-  const daysLeft = getDaysRemaining(deadline);
+  const daysLeft = getDaysRemaining(deadline, new Date(nowMs));
+  const countdown = formatCountdown(deadline, nowMs);
   const status = statusForOpportunity(item, daysLeft);
   const closed = !status.open;
+
+  const getGoogleCalUrl = () => {
+    const ts = parseDeadlineTimestamp(deadline);
+    if (ts === null) return null;
+    const d = new Date(ts + 5.5 * 3600 * 1000);
+    const yyyy = d.getUTCFullYear();
+    const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const dd = String(d.getUTCDate()).padStart(2, '0');
+    const start = `${yyyy}${mm}${dd}`;
+    const nextDate = new Date(Date.UTC(yyyy, d.getUTCMonth(), d.getUTCDate() + 1));
+    const next = nextDate.toISOString().slice(0, 10).replace(/-/g, '');
+    return (
+      'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+      `&text=${encodeURIComponent(`Last date: ${item.shortTitle || item.title}`)}` +
+      `&dates=${start}/${next}` +
+      `&details=${encodeURIComponent(`Official: ${item.officialUrl}\nvia getmyark.com`)}`
+    );
+  };
+
+  const handleGoogleCalendar = () => {
+    const url = getGoogleCalUrl();
+    if (!url) return;
+    if (window.clarity) window.clarity('event', 'cal_add');
+    setCalAdded(true);
+    window.open(url, '_blank', 'noopener');
+  };
 
   const handleDownloadCalendar = () => {
     const deadlineText = item.scannedDeadline || item.deadline;
     const ts = parseDeadlineTimestamp(deadlineText);
     let when = '';
     if (ts !== null) {
-      const start = new Date(ts);
+      const start = new Date(ts + 5.5 * 3600 * 1000);
       const stamp = start.toISOString().slice(0, 10).replace(/-/g, '');
       const end = new Date(start.getTime() + 24 * 60 * 60 * 1000);
       const endStamp = end.toISOString().slice(0, 10).replace(/-/g, '');
@@ -47,6 +134,11 @@ BEGIN:VEVENT
 SUMMARY:${item.shortTitle || item.title} Deadline
 DESCRIPTION:${item.title}\\nOrganizer: ${item.organizer}\\nApply: ${item.officialUrl}
 ${when}STATUS:CONFIRMED
+BEGIN:VALARM
+TRIGGER:-P3D
+ACTION:DISPLAY
+DESCRIPTION:Deadline in 3 days: ${item.shortTitle || item.title}
+END:VALARM
 END:VEVENT
 END:VCALENDAR`;
 
@@ -58,18 +150,31 @@ END:VCALENDAR`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    if (window.clarity) window.clarity('event', 'cal_add');
+    setCalAdded(true);
   };
 
   const handleShareWhatsApp = () => {
     trackOpportunityClick(item.id, 'share');
-    const text = `*Opportunity for Indian School Students:*\n\n📌 *${item.title}*\n🏢 Organizer: ${item.organizer}\n🎓 Class Range: ${item.gradeRange}\n🏆 Prize/Benefit: ${item.prize}\n⏰ Deadline: ${item.deadline}\n\n👉 Myark page: ${opportunityUrl(item.id)}\n👉 Official site: ${item.officialUrl}\n\n📲 Daily Class 1–12 deadline alerts on WhatsApp: ${whatsappChannelUrl('share_text')}`;
-    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
+    if (window.clarity) window.clarity('event', 'share_wa');
+    const url = `${opportunityUrl(item.id)}?utm_source=whatsapp&utm_medium=share`;
+    const fee = item.fee || (item.feeAmount === 0 ? 'Free' : `₹${item.feeAmount}`);
+    const text =
+      `*${item.title}*\n` +
+      `Class ${item.gradeRange} · ${fee}\n` +
+      `Last date: ${deadline}\n` +
+      `Official details: ${url}\n\n` +
+      `Daily deadline alerts (free): ${whatsappChannelUrl('share_text')}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   };
 
-  return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-ink/45 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+  const cardInner = (
       <div
-        className="bg-surface rounded-t-[1.75rem] sm:rounded-[1.75rem] max-w-4xl w-full h-[90vh] sm:h-auto sm:max-h-[90vh] flex flex-col border border-ink/10 overflow-hidden"
+        className={
+          inlinePane
+            ? 'bg-surface rounded-2xl w-full h-[calc(100dvh-104px)] sticky top-[88px] flex flex-col border border-slate-200 overflow-hidden'
+            : 'bg-surface rounded-t-[1.75rem] sm:rounded-[1.75rem] max-w-4xl w-full h-[90vh] sm:h-auto sm:max-h-[90vh] flex flex-col border border-ink/10 overflow-hidden'
+        }
         onClick={(e) => e.stopPropagation()}
       >
         <div className="shrink-0 p-5 sm:p-6 bg-ink text-white relative">
@@ -86,17 +191,32 @@ END:VCALENDAR`;
                   </>
                 )}
                 <span>·</span>
-                <span
-                  className={
-                    status.tone === 'urgent'
-                      ? 'text-rose-300 font-semibold'
-                      : status.tone === 'open'
-                        ? 'text-myark-subtle font-semibold'
-                        : 'text-white/45'
-                  }
-                >
-                  {status.text}
-                </span>
+                {status.text && (
+                  <>
+                    <span>·</span>
+                    <span
+                      className={
+                        status.tone === 'urgent'
+                          ? 'text-rose-300 font-semibold'
+                          : status.tone === 'soon'
+                            ? 'text-amber-300 font-semibold'
+                            : status.tone === 'closed'
+                              ? 'text-white/45'
+                              : 'text-myark-subtle font-semibold'
+                      }
+                    >
+                      {status.text}
+                    </span>
+                  </>
+                )}
+                {countdown && !closed && (
+                  <>
+                    <span>·</span>
+                    <span className="cd text-emerald-300 font-semibold">
+                      {countdown} left
+                    </span>
+                  </>
+                )}
               </div>
 
               <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-tight leading-snug flex items-start gap-2">
@@ -150,10 +270,13 @@ END:VCALENDAR`;
         </div>
 
         {/* Scrollable Modal Content Body */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-6 text-slate-700 text-sm">
-          
+        <div
+          className={`flex-1 overflow-y-auto p-4 sm:p-6 grid grid-cols-1 gap-6 text-slate-700 text-sm ${
+            inlinePane ? '' : 'md:grid-cols-3'
+          }`}
+        >
           {/* Main Tab Content */}
-          <div className="md:col-span-2 space-y-6">
+          <div className={`${inlinePane ? '' : 'md:col-span-2'} space-y-6`}>
             
             {/* TAB 1: STAGES */}
             {activeTab === 'stages' && (
@@ -187,6 +310,54 @@ END:VCALENDAR`;
                     </div>
                   )}
                 </div>
+
+                {item.category === 'scholarships' && (() => {
+                  const readyCount = SCHOLARSHIP_DOCS.filter((d) => checkedDocs[d]).length;
+                  return (
+                    <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                          Documents to keep ready
+                        </h4>
+                        <span className="text-xs font-semibold text-myark">
+                          {readyCount} of {SCHOLARSHIP_DOCS.length} ready
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+                        <div
+                          className="h-full bg-[#0B7A6C] transition-all duration-200"
+                          style={{ width: `${(readyCount / SCHOLARSHIP_DOCS.length) * 100}%` }}
+                        />
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {SCHOLARSHIP_DOCS.map((doc) => (
+                          <label
+                            key={doc}
+                            className="flex items-center gap-2.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-medium text-slate-800 cursor-pointer hover:bg-slate-50"
+                          >
+                            <input
+                              type="checkbox"
+                              checked={Boolean(checkedDocs[doc])}
+                              onChange={() => toggleDoc(doc)}
+                              className="h-4 w-4 accent-[#0B7A6C] rounded cursor-pointer"
+                            />
+                            <span className={checkedDocs[doc] ? 'line-through text-slate-400' : ''}>
+                              {doc}
+                            </span>
+                          </label>
+                        ))}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={shareChecklist}
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-[#0B7A6C] hover:bg-emerald-100/70 cursor-pointer"
+                      >
+                        <Share2 className="w-3.5 h-3.5" />
+                        <span>Share checklist on WhatsApp</span>
+                      </button>
+                    </div>
+                  );
+                })()}
               </div>
             )}
 
@@ -430,21 +601,38 @@ END:VCALENDAR`;
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-slate-200 flex items-center gap-2">
-                <button
-                  onClick={handleDownloadCalendar}
-                  className="flex-1 py-2 px-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  Calendar (.ics)
-                </button>
-                <button
-                  onClick={() => onToggleBookmark(item.id)}
-                  className="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center justify-center cursor-pointer"
-                  title="Bookmark"
-                >
-                  <Bookmark className={`w-4 h-4 ${isBookmarked ? 'fill-blue-600 text-blue-600' : ''}`} />
-                </button>
+              <div className="pt-2 border-t border-slate-200 space-y-2">
+                <div className="flex items-center gap-2">
+                  {getGoogleCalUrl() && (
+                    <button
+                      type="button"
+                      onClick={handleGoogleCalendar}
+                      className="flex-1 py-2 px-2.5 rounded-xl border border-myark/30 bg-myark-light/60 hover:bg-myark-light text-myark-dark text-xs font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                    >
+                      Remind me
+                    </button>
+                  )}
+                  <button
+                    onClick={handleDownloadCalendar}
+                    className="py-2 px-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                    title="Download .ics for iPhone or Outlook"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    .ics
+                  </button>
+                  <button
+                    onClick={() => onToggleBookmark(item.id)}
+                    className="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center justify-center cursor-pointer"
+                    title="Bookmark"
+                  >
+                    <Bookmark className={`w-4 h-4 ${isBookmarked ? 'fill-blue-600 text-blue-600' : ''}`} />
+                  </button>
+                </div>
+                {calAdded && (
+                  <p className="text-[11px] font-medium text-emerald-700">
+                    Added. New deadlines come to the WhatsApp channel too.
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -506,6 +694,16 @@ END:VCALENDAR`;
         </div>
 
       </div>
+  );
+
+  if (inlinePane) return cardInner;
+
+  return (
+    <div
+      data-sheet-open="1"
+      className="fixed inset-0 z-50 overflow-hidden bg-slate-900/45 flex items-end sm:items-center justify-center p-0 sm:p-4"
+    >
+      {cardInner}
     </div>
   );
 }

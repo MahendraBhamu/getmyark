@@ -71,7 +71,20 @@
       "recommendedBooks": "NCERT Exemplar Class 8 & 10",
       "prepDuration": "1 - 2 months NCERT revision"
     },
-    "lastVerified": "2026-12-02"
+    "lastVerified": "2026-12-02",
+    "eligibility": {
+      "classMin": 9,
+      "classMax": 10,
+      "states": [
+        "*"
+      ],
+      "categories": [
+        "OBC",
+        "EWS"
+      ],
+      "incomeMax": 250000,
+      "gender": "any"
+    }
   },
   {
     "id": "pm-yasasvi-top-class",
@@ -145,7 +158,20 @@
       "recommendedBooks": "NCERT Exemplar Class 8 & 10",
       "prepDuration": "1 - 2 months NCERT revision"
     },
-    "lastVerified": "2026-12-02"
+    "lastVerified": "2026-12-02",
+    "eligibility": {
+      "classMin": 9,
+      "classMax": 12,
+      "states": [
+        "*"
+      ],
+      "categories": [
+        "OBC",
+        "EWS"
+      ],
+      "incomeMax": 250000,
+      "gender": "any"
+    }
   },
   {
     "id": "vidyasaarathi-scholarships",
@@ -224,6 +250,18 @@
       "officialCircularUrl": "https://www.vidyasaarathi.co.in",
       "recommendedBooks": "Official guidelines and syllabus published by the organizing body",
       "prepDuration": "2 - 4 weeks preparation"
+    },
+    "eligibility": {
+      "classMin": 1,
+      "classMax": 12,
+      "states": [
+        "*"
+      ],
+      "categories": [
+        "*"
+      ],
+      "incomeMax": 600000,
+      "gender": "any"
     }
   },
   {
@@ -295,7 +333,19 @@
       "recommendedBooks": "DST Guidelines for Project Nomination",
       "prepDuration": "School-level science fair prototyping"
     },
-    "lastVerified": "2026-12-02"
+    "lastVerified": "2026-12-02",
+    "eligibility": {
+      "classMin": 6,
+      "classMax": 10,
+      "states": [
+        "*"
+      ],
+      "categories": [
+        "*"
+      ],
+      "incomeMax": null,
+      "gender": "any"
+    }
   },
   {
     "id": "reliance-foundation-scholarships",
@@ -361,6 +411,18 @@
       "officialCircularUrl": "https://www.scholarships.reliancefoundation.org",
       "recommendedBooks": "Official guidelines and syllabus published by the organizing body",
       "prepDuration": "2 - 4 weeks preparation"
+    },
+    "eligibility": {
+      "classMin": 11,
+      "classMax": 12,
+      "states": [
+        "*"
+      ],
+      "categories": [
+        "*"
+      ],
+      "incomeMax": 1500000,
+      "gender": "any"
     }
   },
   {
@@ -1341,7 +1403,7 @@
     "prize": "1st Rank: ₹20,000 + Gold Medal | 2nd: ₹10,000 | 3rd: ₹5,000 | Class Topper Medals",
     "prizeSummary": "Comprehensive educational excursion trips to NASA / educational hubs for top national winners",
     "deadline": "December 20, 2026",
-    "eventDate": "Dec 2026 – Jan 2027",
+    "eventDate": "Nov 2026 – Jan 2027 (verify subject slot on silverzone.org)",
     "pipeline": [
       "Level 1: School/Online level test",
       "Level 2: Zonal level for top 1,000 rankers",
@@ -1448,6 +1510,18 @@
       "officialCircularUrl": "https://www.irisnationalfair.org",
       "recommendedBooks": "Official guidelines and syllabus published by the organizing body",
       "prepDuration": "2 - 4 weeks preparation"
+    },
+    "eligibility": {
+      "classMin": 8,
+      "classMax": 12,
+      "states": [
+        "*"
+      ],
+      "categories": [
+        "*"
+      ],
+      "incomeMax": null,
+      "gender": "any"
     }
   },
   {
@@ -1654,7 +1728,19 @@
       "recommendedBooks": "Official guidelines and syllabus published by the organizing body",
       "prepDuration": "2 - 4 weeks preparation"
     },
-    "lastVerified": "2026-12-02"
+    "lastVerified": "2026-12-02",
+    "eligibility": {
+      "classMin": 6,
+      "classMax": 12,
+      "states": [
+        "*"
+      ],
+      "categories": [
+        "*"
+      ],
+      "incomeMax": null,
+      "gender": "any"
+    }
   },
   {
     "id": "conrad-challenge",
@@ -3879,7 +3965,19 @@
       "recommendedBooks": "Official guidelines and syllabus published by the organizing body",
       "prepDuration": "2 - 4 weeks preparation"
     },
-    "lastVerified": "2026-12-02"
+    "lastVerified": "2026-12-02",
+    "eligibility": {
+      "classMin": 6,
+      "classMax": 12,
+      "states": [
+        "*"
+      ],
+      "categories": [
+        "*"
+      ],
+      "incomeMax": null,
+      "gender": "any"
+    }
   },
   {
     "id": "tata-building-india-essay",
@@ -5028,7 +5126,20 @@
       "government"
     ],
     "isVerified": true,
-    "lastVerified": "2026-12-02"
+    "lastVerified": "2026-12-02",
+    "eligibility": {
+      "classMin": 8,
+      "classMax": 8,
+      "states": [
+        "*"
+      ],
+      "categories": [
+        "*"
+      ],
+      "incomeMax": 350000,
+      "gender": "any"
+    },
+    "canonicalUrl": "/scholarships/nmms/"
   },
   {
     "id": "karnataka-ssp-pre-matric-2026-27",
@@ -5077,7 +5188,19 @@
       "ssp"
     ],
     "isVerified": true,
-    "lastVerified": "2026-12-02"
+    "lastVerified": "2026-12-02",
+    "eligibility": {
+      "classMin": 1,
+      "classMax": 10,
+      "states": [
+        "Karnataka"
+      ],
+      "categories": [
+        "*"
+      ],
+      "incomeMax": null,
+      "gender": "any"
+    }
   },
   {
     "id": "unified-council-uimo-2026-27",
@@ -5178,7 +5301,19 @@
       "merit-cum-means"
     ],
     "isVerified": true,
-    "lastVerified": "2026-12-02"
+    "lastVerified": "2026-12-02",
+    "eligibility": {
+      "classMin": 1,
+      "classMax": 12,
+      "states": [
+        "*"
+      ],
+      "categories": [
+        "*"
+      ],
+      "incomeMax": 250000,
+      "gender": "any"
+    }
   },
   {
     "id": "tata-capital-pankh-scholarship-2026-27",
@@ -5198,7 +5333,7 @@
     "eligibilitySummary": [
       "Indian students studying in Class 11 or Class 12 at a recognized school",
       "At least 60% marks in the preceding academic year",
-      "Annual family income up to ₹2,50,000 from all sources"
+      "Annual family income up to ₹4,00,000 from all sources"
     ],
     "registrationMode": "Online Individual",
     "format": "Online Application",
@@ -5220,7 +5355,19 @@
       "class 12"
     ],
     "isVerified": true,
-    "lastVerified": "2026-12-02"
+    "lastVerified": "2026-12-02",
+    "eligibility": {
+      "classMin": 11,
+      "classMax": 12,
+      "states": [
+        "*"
+      ],
+      "categories": [
+        "*"
+      ],
+      "incomeMax": 400000,
+      "gender": "any"
+    }
   },
   {
     "id": "indian-talent-olympiad-2026-27",
@@ -5252,12 +5399,12 @@
     "registrationMode": "Online Individual / School",
     "format": "Online / Offline Exam",
     "location": "Pan-India",
-    "fee": "₹150–₹200",
-    "feeAmount": 150,
+    "fee": "₹500 per subject (individual online Round 1)",
+    "feeAmount": 500,
     "prize": "Cash scholarships, laptops, tablets, medals, and certificates",
     "prizeSummary": "National Olympiad exams for Classes 1–10 with individual & school slots.",
     "deadline": "December 15, 2026",
-    "eventDate": "December 2026 – January 2027 slots",
+    "eventDate": "Slot 1 closes 15 Dec 2026",
     "howToApply": "Register individually online or through your school on indiantalent.org.",
     "officialUrl": "https://www.indiantalent.org/",
     "featured": false,
@@ -5316,6 +5463,2002 @@
       "financial aid"
     ],
     "isVerified": true,
-    "lastVerified": "2026-12-02"
+    "lastVerified": "2026-12-02",
+    "eligibility": {
+      "classMin": 1,
+      "classMax": 12,
+      "states": [
+        "*"
+      ],
+      "categories": [
+        "*"
+      ],
+      "incomeMax": 600000,
+      "gender": "any"
+    }
+  },
+  {
+    "id": "scraped-nffty-99b961bb",
+    "title": "Pitch Competition | Post Production Finishing Fund",
+    "shortTitle": "Pitch Competition | Post Pro",
+    "category": "film_auditions",
+    "subCategory": "Scraped Circular",
+    "organizer": "NFFTY",
+    "organizerType": "International",
+    "eligibleGrades": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 6 - 12 (Verify Circular)",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from NFFTY Youth Film",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: NFFTY Youth Film",
+    "deadline": "22 January 2027",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://www.nffty.org/pitch",
+    "officialUrl": "https://www.nffty.org/pitch",
+    "syllabusUrl": "https://www.nffty.org/pitch",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "NFFTY Youth Film",
+      "Scraped"
+    ],
+    "isVerified": true,
+    "sourceHub": "nffty",
+    "confidenceScore": 88,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Deadline 22 January 2027",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:30:41.928461+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.824914+00:00"
+  },
+  {
+    "id": "scraped-nffty-dd50e044",
+    "title": "Film Competition",
+    "shortTitle": "Film Competition",
+    "category": "film_auditions",
+    "subCategory": "Scraped Circular",
+    "organizer": "NFFTY",
+    "organizerType": "International",
+    "eligibleGrades": [
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 10 - 12",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from NFFTY Youth Film",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: NFFTY Youth Film",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://youngarts.org/discipline/film/",
+    "officialUrl": "https://youngarts.org/discipline/film/",
+    "syllabusUrl": "https://youngarts.org/discipline/film/",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "NFFTY Youth Film",
+      "Scraped"
+    ],
+    "isVerified": false,
+    "sourceHub": "nffty",
+    "confidenceScore": 68,
+    "confidenceTier": "medium",
+    "scanReasons": [
+      "Opportunity wording",
+      "Class 10 - 12",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:30:57.381902+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.825912+00:00"
+  },
+  {
+    "id": "scraped-nffty-77b0c97d",
+    "title": "Submitting Films",
+    "shortTitle": "Submitting Films",
+    "category": "film_auditions",
+    "subCategory": "Scraped Circular",
+    "organizer": "NFFTY",
+    "organizerType": "International",
+    "eligibleGrades": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 6 - 12 (Verify Circular)",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from NFFTY Youth Film",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: NFFTY Youth Film",
+    "deadline": "11 December 2026",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://www.nffty.org/educators-films",
+    "officialUrl": "https://www.nffty.org/educators-films",
+    "syllabusUrl": "https://www.nffty.org/educators-films",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "NFFTY Youth Film",
+      "Scraped"
+    ],
+    "isVerified": false,
+    "sourceHub": "nffty",
+    "confidenceScore": 62,
+    "confidenceTier": "medium",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Deadline 11 December 2026"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:30:57.426646+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.825912+00:00"
+  },
+  {
+    "id": "scraped-oxford-union-schools-4909089a",
+    "title": "Tom Hanks Film",
+    "shortTitle": "Tom Hanks Film",
+    "category": "film_auditions",
+    "subCategory": "Scraped Circular",
+    "organizer": "Oxford Union",
+    "organizerType": "International",
+    "eligibleGrades": [
+      2
+    ],
+    "gradeRange": "Class 2",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from Oxford Schools Debating",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: Oxford Schools Debating",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://www.oxford-union.org/join",
+    "officialUrl": "https://www.oxford-union.org/join",
+    "syllabusUrl": "https://www.oxford-union.org/join",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Scraped",
+      "Oxford Schools Debating"
+    ],
+    "isVerified": false,
+    "sourceHub": "oxford-union-schools",
+    "confidenceScore": 60,
+    "confidenceTier": "medium",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Class 2"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:31:08.442241+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.825912+00:00"
+  },
+  {
+    "id": "scraped-ciet-ncert-e2bd842b",
+    "title": "eContent Competition",
+    "shortTitle": "eContent Competition",
+    "category": "film_auditions",
+    "subCategory": "Scraped Circular",
+    "organizer": "CIET-NCERT",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 6 - 12 (Verify Circular)",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from CIET-NCERT Digital Contests",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: CIET-NCERT Digital Contests",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://ciet.ncert.gov.in/AICEeCC",
+    "officialUrl": "https://ciet.ncert.gov.in/AICEeCC",
+    "syllabusUrl": "https://ciet.ncert.gov.in/AICEeCC",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Scraped",
+      "CIET-NCERT Digital Contests"
+    ],
+    "isVerified": false,
+    "sourceHub": "ciet-ncert",
+    "confidenceScore": 58,
+    "confidenceTier": "medium",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:31:12.964092+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.825912+00:00"
+  },
+  {
+    "id": "scraped-cbse-academic-f97b0a02",
+    "title": "CBSE Skill Expo and Guidance Festival â 2025-26",
+    "shortTitle": "CBSE Skill Expo and Guidance",
+    "category": "dance_arts",
+    "subCategory": "Scraped Circular",
+    "organizer": "CBSE",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "gradeRange": "Class 6 - 10",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from CBSE Academic Circulars",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "Free",
+    "feeAmount": 0,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: CBSE Academic Circulars",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://cbseacademic.nic.in/web_material/Circulars/2025/35_Circular_2025.pdf",
+    "officialUrl": "https://cbseacademic.nic.in/web_material/Circulars/2025/35_Circular_2025.pdf",
+    "syllabusUrl": "https://cbseacademic.nic.in/web_material/Circulars/2025/35_Circular_2025.pdf",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Scraped",
+      "CBSE Academic Circulars"
+    ],
+    "isVerified": true,
+    "sourceHub": "cbse-academic",
+    "confidenceScore": 76,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 6 - 10",
+      "Free entry"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:30:41.708258+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.825912+00:00"
+  },
+  {
+    "id": "scraped-trinity-india-fc812b7e",
+    "title": "Watch the Filming Guide video and check the Filming Guidance document for video requirements. Piano candidates should also read the Piano Requirements document ",
+    "shortTitle": "Watch the Filming Guide vide",
+    "category": "dance_arts",
+    "subCategory": "Scraped Circular",
+    "organizer": "Trinity College London",
+    "organizerType": "International",
+    "eligibleGrades": [
+      8
+    ],
+    "gradeRange": "Class 8",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from Trinity College London India",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: Trinity College London India",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://www.trinitycollege.com/qualifications/digital/digital-grades-diplomas/record",
+    "officialUrl": "https://www.trinitycollege.com/qualifications/digital/digital-grades-diplomas/record",
+    "syllabusUrl": "https://www.trinitycollege.com/qualifications/digital/digital-grades-diplomas/record",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Trinity College London India",
+      "Scraped"
+    ],
+    "isVerified": false,
+    "sourceHub": "trinity-india",
+    "confidenceScore": 68,
+    "confidenceTier": "medium",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 8"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:30:49.404679+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.825912+00:00"
+  },
+  {
+    "id": "scraped-puducherry-edu-8818db78",
+    "title": "Samagra Shiksha - Conduct of State Level Kala Utsav Competitions for the students selected at District Level - Reg.",
+    "shortTitle": "Samagra Shiksha - Conduct of",
+    "category": "dance_arts",
+    "subCategory": "Scraped Circular",
+    "organizer": "UT of Puducherry",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 6 - 12 (Verify Circular)",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from Puducherry Education",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: Puducherry Education",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://schooledn.py.gov.in/ssarmsa/pdf/KU 2025 - District level result.pdf",
+    "officialUrl": "https://schooledn.py.gov.in/ssarmsa/pdf/KU 2025 - District level result.pdf",
+    "syllabusUrl": "https://schooledn.py.gov.in/ssarmsa/pdf/KU 2025 - District level result.pdf",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Puducherry Education",
+      "Scraped"
+    ],
+    "isVerified": false,
+    "sourceHub": "puducherry-edu",
+    "confidenceScore": 66,
+    "confidenceTier": "medium",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:30:58.198736+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.825912+00:00"
+  },
+  {
+    "id": "scraped-trinity-india-e304da2a",
+    "title": "View syllabus Parameters Guidance",
+    "shortTitle": "View syllabus Parameters Gui",
+    "category": "dance_arts",
+    "subCategory": "Scraped Circular",
+    "organizer": "Trinity College London",
+    "organizerType": "International",
+    "eligibleGrades": [
+      8
+    ],
+    "gradeRange": "Class 8",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from Trinity College London India",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: Trinity College London India",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://www.trinitycollege.com/resource/?id=10710",
+    "officialUrl": "https://www.trinitycollege.com/resource/?id=10710",
+    "syllabusUrl": "https://www.trinitycollege.com/resource/?id=10710",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Trinity College London India",
+      "Scraped"
+    ],
+    "isVerified": false,
+    "sourceHub": "trinity-india",
+    "confidenceScore": 58,
+    "confidenceTier": "medium",
+    "scanReasons": [
+      "Opportunity wording",
+      "Specific title",
+      "Class 8"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:31:02.648957+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.825912+00:00"
+  },
+  {
+    "id": "scraped-trinity-india-fee0724f",
+    "title": "Trinity College London supports the music education of students with assessments across a wide spectrum including Classical, Jazz and Rock & Pop.",
+    "shortTitle": "Trinity College London suppo",
+    "category": "music_theatre",
+    "subCategory": "Scraped Circular",
+    "organizer": "Trinity College London",
+    "organizerType": "International",
+    "eligibleGrades": [
+      8
+    ],
+    "gradeRange": "Class 8",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from Trinity College London India",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: Trinity College London India",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://www.trinitycollege.com/qualifications/music",
+    "officialUrl": "https://www.trinitycollege.com/qualifications/music",
+    "syllabusUrl": "https://www.trinitycollege.com/qualifications/music",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Trinity College London India",
+      "Scraped"
+    ],
+    "isVerified": false,
+    "sourceHub": "trinity-india",
+    "confidenceScore": 68,
+    "confidenceTier": "medium",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 8"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:30:43.610890+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.825912+00:00"
+  },
+  {
+    "id": "scraped-trinity-india-78649b7c",
+    "title": "Learn more about Theory of Music exams",
+    "shortTitle": "Learn more about Theory of M",
+    "category": "music_theatre",
+    "subCategory": "Scraped Circular",
+    "organizer": "Trinity College London",
+    "organizerType": "International",
+    "eligibleGrades": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "gradeRange": "Class 1 - 8",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from Trinity College London India",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: Trinity College London India",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://www.trinitycollege.com/qualifications/music/grade-exams/theory",
+    "officialUrl": "https://www.trinitycollege.com/qualifications/music/grade-exams/theory",
+    "syllabusUrl": "https://www.trinitycollege.com/qualifications/music/grade-exams/theory",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Trinity College London India",
+      "Scraped"
+    ],
+    "isVerified": false,
+    "sourceHub": "trinity-india",
+    "confidenceScore": 68,
+    "confidenceTier": "medium",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 1 - 8"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:30:48.009531+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.825912+00:00"
+  },
+  {
+    "id": "scraped-trinity-india-8581e7d6",
+    "title": "Our Theory of Music syllabus responds to modern teaching and learning styles and can be taken as a paper-based exam or as on on-demand digital exam (digital onl",
+    "shortTitle": "Our Theory of Music syllabus",
+    "category": "music_theatre",
+    "subCategory": "Scraped Circular",
+    "organizer": "Trinity College London",
+    "organizerType": "International",
+    "eligibleGrades": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "gradeRange": "Class 1 - 8",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from Trinity College London India",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: Trinity College London India",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://www.trinitycollege.com/qualifications/music/grade-exams/theory/free-ebook",
+    "officialUrl": "https://www.trinitycollege.com/qualifications/music/grade-exams/theory/free-ebook",
+    "syllabusUrl": "https://www.trinitycollege.com/qualifications/music/grade-exams/theory/free-ebook",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Trinity College London India",
+      "Scraped"
+    ],
+    "isVerified": false,
+    "sourceHub": "trinity-india",
+    "confidenceScore": 68,
+    "confidenceTier": "medium",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 1 - 8"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:31:00.145306+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.825912+00:00"
+  },
+  {
+    "id": "scraped-trinity-india-14c362e8",
+    "title": "New Digital Music Theory grades out now Trinity’s Digital Music Theory grades are available for booking for candidates in: Antigua & Barbuda Australia Bahamas B",
+    "shortTitle": "New Digital Music Theory gra",
+    "category": "music_theatre",
+    "subCategory": "Scraped Circular",
+    "organizer": "Trinity College London",
+    "organizerType": "International",
+    "eligibleGrades": [
+      6,
+      7,
+      8
+    ],
+    "gradeRange": "Class 6 - 8",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from Trinity College London India",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: Trinity College London India",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://www.trinitycollege.com/qualifications/music/grade-exams/theory/digital-music-theory",
+    "officialUrl": "https://www.trinitycollege.com/qualifications/music/grade-exams/theory/digital-music-theory",
+    "syllabusUrl": "https://www.trinitycollege.com/qualifications/music/grade-exams/theory/digital-music-theory",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Trinity College London India",
+      "Scraped"
+    ],
+    "isVerified": false,
+    "sourceHub": "trinity-india",
+    "confidenceScore": 68,
+    "confidenceTier": "medium",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 6 - 8"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:31:04.013639+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.825912+00:00"
+  },
+  {
+    "id": "scraped-puducherry-edu-224796ee",
+    "title": "SSA - Implementation of Integrated System for School Education - 'SAMAGRA SHIKSHA' - Communicated - Reg",
+    "shortTitle": "SSA - Implementation of Inte",
+    "category": "debate_mun",
+    "subCategory": "Scraped Circular",
+    "organizer": "UT of Puducherry",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      12
+    ],
+    "gradeRange": "Class 12",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from Puducherry Education",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: Puducherry Education",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://schooledn.py.gov.in/ssarmsa/pdf/SamShiksha.pdf",
+    "officialUrl": "https://schooledn.py.gov.in/ssarmsa/pdf/SamShiksha.pdf",
+    "syllabusUrl": "https://schooledn.py.gov.in/ssarmsa/pdf/SamShiksha.pdf",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Puducherry Education",
+      "Scraped"
+    ],
+    "isVerified": false,
+    "sourceHub": "puducherry-edu",
+    "confidenceScore": 68,
+    "confidenceTier": "medium",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 12"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:30:43.180113+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.826908+00:00"
+  },
+  {
+    "id": "scraped-meghalaya-edu-f8dfffff",
+    "title": "Notification for introduction of Community Integrated Skill Learning (CISL) in schools of Meghalaya and constitution of the Empowerment Committee for its implem",
+    "shortTitle": "Notification for introductio",
+    "category": "debate_mun",
+    "subCategory": "Scraped Circular",
+    "organizer": "Govt of Meghalaya",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "gradeRange": "Class 6 - 10",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from Meghalaya Education",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: Meghalaya Education",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://megeducation.gov.in/edu_dept/notices_and_circulars/2025/Notification%20CISL.pdf",
+    "officialUrl": "https://megeducation.gov.in/edu_dept/notices_and_circulars/2025/Notification%20CISL.pdf",
+    "syllabusUrl": "https://megeducation.gov.in/edu_dept/notices_and_circulars/2025/Notification%20CISL.pdf",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Scraped",
+      "Meghalaya Education"
+    ],
+    "isVerified": false,
+    "sourceHub": "meghalaya-edu",
+    "confidenceScore": 68,
+    "confidenceTier": "medium",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 6 - 10"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:30:49.526778+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.826908+00:00"
+  },
+  {
+    "id": "scraped-oxford-union-schools-e631114e",
+    "title": "Week 1 Special Debate Dinner",
+    "shortTitle": "Week 1 Special Debate Dinner",
+    "category": "debate_mun",
+    "subCategory": "Scraped Circular",
+    "organizer": "Oxford Union",
+    "organizerType": "International",
+    "eligibleGrades": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 6 - 12 (Verify Circular)",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from Oxford Schools Debating",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: Oxford Schools Debating",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://www.oxford-union.org/event-6867123",
+    "officialUrl": "https://www.oxford-union.org/event-6867123",
+    "syllabusUrl": "https://www.oxford-union.org/event-6867123",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Scraped",
+      "Oxford Schools Debating"
+    ],
+    "isVerified": false,
+    "sourceHub": "oxford-union-schools",
+    "confidenceScore": 66,
+    "confidenceTier": "medium",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:30:53.060113+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.826908+00:00"
+  },
+  {
+    "id": "scraped-puducherry-edu-32bb0455",
+    "title": "KALA UTSAV 2023 - Block Level, State Level & National Level Competitions - Guidelines Communicated - Reg",
+    "shortTitle": "KALA UTSAV 2023 - Block Leve",
+    "category": "debate_mun",
+    "subCategory": "Scraped Circular",
+    "organizer": "UT of Puducherry",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 6 - 12 (Verify Circular)",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from Puducherry Education",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: Puducherry Education",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://schooledn.py.gov.in/ssarmsa/pdf/KU 2023 Circular-Guidelines.pdf",
+    "officialUrl": "https://schooledn.py.gov.in/ssarmsa/pdf/KU 2023 Circular-Guidelines.pdf",
+    "syllabusUrl": "https://schooledn.py.gov.in/ssarmsa/pdf/KU 2023 Circular-Guidelines.pdf",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Puducherry Education",
+      "Scraped"
+    ],
+    "isVerified": false,
+    "sourceHub": "puducherry-edu",
+    "confidenceScore": 66,
+    "confidenceTier": "medium",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:30:57.736221+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.826908+00:00"
+  },
+  {
+    "id": "scraped-puducherry-edu-803794a7",
+    "title": "KALA UTSAV 2019 - District, State & National Level Competitions - Guidelines communicated - Reg",
+    "shortTitle": "KALA UTSAV 2019 - District, ",
+    "category": "debate_mun",
+    "subCategory": "Scraped Circular",
+    "organizer": "UT of Puducherry",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 6 - 12 (Verify Circular)",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from Puducherry Education",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: Puducherry Education",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://schooledn.py.gov.in/ssarmsa/pdf/KALA UTSAV-2019.pdf",
+    "officialUrl": "https://schooledn.py.gov.in/ssarmsa/pdf/KALA UTSAV-2019.pdf",
+    "syllabusUrl": "https://schooledn.py.gov.in/ssarmsa/pdf/KALA UTSAV-2019.pdf",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Puducherry Education",
+      "Scraped"
+    ],
+    "isVerified": false,
+    "sourceHub": "puducherry-edu",
+    "confidenceScore": 66,
+    "confidenceTier": "medium",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:31:05.408320+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.826908+00:00"
+  },
+  {
+    "id": "scraped-nffty-1da92037",
+    "title": "Community Partners",
+    "shortTitle": "Community Partners",
+    "category": "debate_mun",
+    "subCategory": "Scraped Circular",
+    "organizer": "NFFTY",
+    "organizerType": "International",
+    "eligibleGrades": [
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 10 - 12",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from NFFTY Youth Film",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: NFFTY Youth Film",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://www.nffty.org/community-partners",
+    "officialUrl": "https://www.nffty.org/community-partners",
+    "syllabusUrl": "https://www.nffty.org/community-partners",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "NFFTY Youth Film",
+      "Scraped"
+    ],
+    "isVerified": false,
+    "sourceHub": "nffty",
+    "confidenceScore": 60,
+    "confidenceTier": "medium",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Class 10 - 12"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:31:10.093923+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.826908+00:00"
+  },
+  {
+    "id": "scraped-trinity-india-5f547b48",
+    "title": "Sam’s story Sam Bickmore is an impressive young musician, who managed to achieve a distinction at grade 8 in drumming and is now hoping to inspire other musicia",
+    "shortTitle": "Sam’s story Sam Bickmore is ",
+    "category": "tech_science",
+    "subCategory": "Scraped Circular",
+    "organizer": "Trinity College London",
+    "organizerType": "International",
+    "eligibleGrades": [
+      8
+    ],
+    "gradeRange": "Class 8",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from Trinity College London India",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: Trinity College London India",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://www.trinitycollege.com/about-us/success-stories/sam",
+    "officialUrl": "https://www.trinitycollege.com/about-us/success-stories/sam",
+    "syllabusUrl": "https://www.trinitycollege.com/about-us/success-stories/sam",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Trinity College London India",
+      "Scraped"
+    ],
+    "isVerified": true,
+    "sourceHub": "trinity-india",
+    "confidenceScore": 86,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 8",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:30:48.971745+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.826908+00:00"
+  },
+  {
+    "id": "scraped-cbse-academic-bb317b09",
+    "title": "Opening of online nominations for 2025-26 under INSPIRE - MANAK Scheme - reg.",
+    "shortTitle": "Opening of online nomination",
+    "category": "tech_science",
+    "subCategory": "Scraped Circular",
+    "organizer": "CBSE",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 6 - 12",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from CBSE Academic Circulars",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: CBSE Academic Circulars",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://cbseacademic.nic.in/web_material/Circulars/2025/54_Circular_2025.pdf",
+    "officialUrl": "https://cbseacademic.nic.in/web_material/Circulars/2025/54_Circular_2025.pdf",
+    "syllabusUrl": "https://cbseacademic.nic.in/web_material/Circulars/2025/54_Circular_2025.pdf",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Scraped",
+      "CBSE Academic Circulars"
+    ],
+    "isVerified": true,
+    "sourceHub": "cbse-academic",
+    "confidenceScore": 86,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 6 - 12",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:31:12.334330+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.826908+00:00"
+  },
+  {
+    "id": "scraped-dst-inspire-852def8e",
+    "title": "About INSPIRE-MANAK",
+    "shortTitle": "About INSPIRE-MANAK",
+    "category": "tech_science",
+    "subCategory": "Scraped Circular",
+    "organizer": "Dept of Science & Technology",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 6 - 12",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from DST INSPIRE-MANAK",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: DST INSPIRE-MANAK",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://www.inspireawards-dst.gov.in/UserP/award.aspx",
+    "officialUrl": "https://www.inspireawards-dst.gov.in/UserP/award.aspx",
+    "syllabusUrl": "https://www.inspireawards-dst.gov.in/UserP/award.aspx",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "DST INSPIRE-MANAK",
+      "Scraped"
+    ],
+    "isVerified": true,
+    "sourceHub": "dst-inspire",
+    "confidenceScore": 78,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Class 6 - 12",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:30:52.635519+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.826908+00:00"
+  },
+  {
+    "id": "scraped-cbse-academic-5243b8c9",
+    "title": "Results: CBSE National Science Exhibition, 2025-26",
+    "shortTitle": "Results: CBSE National Scien",
+    "category": "tech_science",
+    "subCategory": "Scraped Circular",
+    "organizer": "CBSE",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      6,
+      7,
+      8
+    ],
+    "gradeRange": "Class 6 - 8",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from CBSE Academic Circulars",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: CBSE Academic Circulars",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://cbseacademic.nic.in/web_material/Notifications/2026/15_Notification_2026.pdf",
+    "officialUrl": "https://cbseacademic.nic.in/web_material/Notifications/2026/15_Notification_2026.pdf",
+    "syllabusUrl": "https://cbseacademic.nic.in/web_material/Notifications/2026/15_Notification_2026.pdf",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Scraped",
+      "CBSE Academic Circulars"
+    ],
+    "isVerified": false,
+    "sourceHub": "cbse-academic",
+    "confidenceScore": 68,
+    "confidenceTier": "medium",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 6 - 8"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:31:06.306793+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.826908+00:00"
+  },
+  {
+    "id": "scraped-aim-niti-8b58294d",
+    "title": "ATL Tinkerpreneur 2024 Brochure",
+    "shortTitle": "ATL Tinkerpreneur 2024 Broch",
+    "category": "tech_science",
+    "subCategory": "Scraped Circular",
+    "organizer": "NITI Aayog (AIM)",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 6 - 12",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from Atal Innovation Mission (ATL)",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: Atal Innovation Mission (ATL)",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://aim.gov.in/pdf/Tinkerpreneur-2024-Brochure.pdf",
+    "officialUrl": "https://aim.gov.in/pdf/Tinkerpreneur-2024-Brochure.pdf",
+    "syllabusUrl": "https://aim.gov.in/pdf/Tinkerpreneur-2024-Brochure.pdf",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Scraped",
+      "Atal Innovation Mission (ATL)"
+    ],
+    "isVerified": false,
+    "sourceHub": "aim-niti",
+    "confidenceScore": 68,
+    "confidenceTier": "medium",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 6 - 12"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:31:11.244505+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.826908+00:00"
+  },
+  {
+    "id": "scraped-crest-a3ddcb21",
+    "title": "CREST Mathematics Olympiad (CMO)",
+    "shortTitle": "CREST Mathematics Olympiad (",
+    "category": "olympiads",
+    "subCategory": "Scraped Circular",
+    "organizer": "CREST",
+    "organizerType": "Private/Foundation",
+    "eligibleGrades": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "gradeRange": "Class 1 - 10",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from CREST Olympiads",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "₹275",
+    "feeAmount": 275,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: CREST Olympiads",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://www.crestolympiads.com/maths-olympiad-cmo",
+    "officialUrl": "https://www.crestolympiads.com/maths-olympiad-cmo",
+    "syllabusUrl": "https://www.crestolympiads.com/maths-olympiad-cmo",
+    "featured": false,
+    "tags": [
+      "CREST Olympiads",
+      "Imported from scan",
+      "Scraped"
+    ],
+    "isVerified": true,
+    "sourceHub": "crest",
+    "confidenceScore": 94,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 1 - 10",
+      "Fee ₹275",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:30:44.049165+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.826908+00:00"
+  },
+  {
+    "id": "scraped-crest-177d8401",
+    "title": "International Green Warrior Olympiad (IGWO)",
+    "shortTitle": "International Green Warrior ",
+    "category": "olympiads",
+    "subCategory": "Scraped Circular",
+    "organizer": "CREST",
+    "organizerType": "Private/Foundation",
+    "eligibleGrades": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "gradeRange": "Class 1 - 10",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from CREST Olympiads",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "₹275",
+    "feeAmount": 275,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: CREST Olympiads",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://www.crestolympiads.com/green-olympiad-gwo",
+    "officialUrl": "https://www.crestolympiads.com/green-olympiad-gwo",
+    "syllabusUrl": "https://www.crestolympiads.com/green-olympiad-gwo",
+    "featured": false,
+    "tags": [
+      "CREST Olympiads",
+      "Imported from scan",
+      "Scraped"
+    ],
+    "isVerified": true,
+    "sourceHub": "crest",
+    "confidenceScore": 94,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 1 - 10",
+      "Fee ₹275",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:30:48.655185+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.826908+00:00"
+  },
+  {
+    "id": "scraped-punjab-edu-45c2469e",
+    "title": "Letter regarding Math Olympiad IMO (International Math Olympiad) 2025 â SCERT",
+    "shortTitle": "Letter regarding Math Olympi",
+    "category": "olympiads",
+    "subCategory": "Scraped Circular",
+    "organizer": "SSA Punjab",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      1,
+      2
+    ],
+    "gradeRange": "Class 1 - 2",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from Punjab School Education",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "₹150",
+    "feeAmount": 150,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: Punjab School Education",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: http://download.ssapunjab.org/sub/instructions/2025/July/LetterregardingMathoOlympiadIMO(InternationalMathOlympiad2025SCERT.pdf",
+    "officialUrl": "http://download.ssapunjab.org/sub/instructions/2025/July/LetterregardingMathoOlympiadIMO(InternationalMathOlympiad2025SCERT.pdf",
+    "syllabusUrl": "http://download.ssapunjab.org/sub/instructions/2025/July/LetterregardingMathoOlympiadIMO(InternationalMathOlympiad2025SCERT.pdf",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Scraped",
+      "Punjab School Education"
+    ],
+    "isVerified": true,
+    "sourceHub": "punjab-edu",
+    "confidenceScore": 94,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 1 - 2",
+      "Fee ₹150",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:30:54.470886+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.826908+00:00"
+  },
+  {
+    "id": "scraped-hbcse-olympiads-897dd948",
+    "title": "The international Olympiad movement is aimed at bringing the most gifted secondary and higher secondary students of the world together in a friendly competition",
+    "shortTitle": "The international Olympiad m",
+    "category": "olympiads",
+    "subCategory": "Scraped Circular",
+    "organizer": "HBCSE (TIFR)",
+    "organizerType": "Autonomous/Academic",
+    "eligibleGrades": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 6 - 12 (Verify Circular)",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from HBCSE-TIFR Olympiads",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: HBCSE-TIFR Olympiads",
+    "deadline": "10 December 2026",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://jso.indapt.org.in/",
+    "officialUrl": "https://jso.indapt.org.in/",
+    "syllabusUrl": "https://jso.indapt.org.in/",
+    "featured": false,
+    "tags": [
+      "HBCSE-TIFR Olympiads",
+      "Imported from scan",
+      "Scraped"
+    ],
+    "isVerified": true,
+    "sourceHub": "hbcse-olympiads",
+    "confidenceScore": 88,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Deadline 10 December 2026",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:31:11.073947+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.826908+00:00"
+  },
+  {
+    "id": "scraped-sof-39919375",
+    "title": "About Science Olympiad Foundation (SOF)",
+    "shortTitle": "About Science Olympiad Found",
+    "category": "olympiads",
+    "subCategory": "Scraped Circular",
+    "organizer": "Science Olympiad Foundation",
+    "organizerType": "Private/Foundation",
+    "eligibleGrades": [
+      1
+    ],
+    "gradeRange": "Class 1",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from SOF Olympiads",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: SOF Olympiads",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://sofworld.org/about-science-olympiad-foundation-sof",
+    "officialUrl": "https://sofworld.org/about-science-olympiad-foundation-sof",
+    "syllabusUrl": "https://sofworld.org/about-science-olympiad-foundation-sof",
+    "featured": false,
+    "tags": [
+      "SOF Olympiads",
+      "Imported from scan",
+      "Scraped"
+    ],
+    "isVerified": true,
+    "sourceHub": "sof",
+    "confidenceScore": 86,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 1",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:31:10.649464+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.827907+00:00"
+  },
+  {
+    "id": "scraped-cbse-academic-85711a69",
+    "title": "CBSE Heritage India Quiz â 2026-27",
+    "shortTitle": "CBSE Heritage India Quiz â",
+    "category": "creative_writing",
+    "subCategory": "Scraped Circular",
+    "organizer": "CBSE",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 9 - 12",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from CBSE Academic Circulars",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "₹1500",
+    "feeAmount": 1500,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: CBSE Academic Circulars",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://cbseacademic.nic.in/web_material/Circulars/2026/79_Circular_2026.pdf",
+    "officialUrl": "https://cbseacademic.nic.in/web_material/Circulars/2026/79_Circular_2026.pdf",
+    "syllabusUrl": "https://cbseacademic.nic.in/web_material/Circulars/2026/79_Circular_2026.pdf",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Scraped",
+      "CBSE Academic Circulars"
+    ],
+    "isVerified": true,
+    "sourceHub": "cbse-academic",
+    "confidenceScore": 94,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 9 - 12",
+      "Fee ₹1500",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:30:43.519899+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.827907+00:00"
+  },
+  {
+    "id": "scraped-punjab-edu-a9a2a934",
+    "title": "Regarding Organisation of Quiz Competitions under NSQF for Class 12 Students (2025–26)",
+    "shortTitle": "Regarding Organisation of Qu",
+    "category": "creative_writing",
+    "subCategory": "Scraped Circular",
+    "organizer": "SSA Punjab",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      12
+    ],
+    "gradeRange": "Class 12",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from Punjab School Education",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: Punjab School Education",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: http://download.ssapunjab.org/sub/instructions/2026/January/Regarding%20the%20organisation%20of%20Quiz%20Competitions%20under%20NSQF%20for%2012th%20Class%20Students%20in%20the%20year%202025-26..pdf",
+    "officialUrl": "http://download.ssapunjab.org/sub/instructions/2026/January/Regarding%20the%20organisation%20of%20Quiz%20Competitions%20under%20NSQF%20for%2012th%20Class%20Students%20in%20the%20year%202025-26..pdf",
+    "syllabusUrl": "http://download.ssapunjab.org/sub/instructions/2026/January/Regarding%20the%20organisation%20of%20Quiz%20Competitions%20under%20NSQF%20for%2012th%20Class%20Students%20in%20the%20year%202025-26..pdf",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Scraped",
+      "Punjab School Education"
+    ],
+    "isVerified": true,
+    "sourceHub": "punjab-edu",
+    "confidenceScore": 86,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 12",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:30:48.391220+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.827907+00:00"
+  },
+  {
+    "id": "scraped-karnataka-ssp-41b943d0",
+    "title": "State Scholarship Portal 2026–27",
+    "shortTitle": "State Scholarship Portal 202",
+    "category": "scholarships",
+    "subCategory": "Scraped Circular",
+    "organizer": "Govt of Karnataka",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "gradeRange": "Class 1 - 10",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from SSP (Karnataka)",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: SSP (Karnataka)",
+    "deadline": "31 January 2027",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://ssp.postmatric.karnataka.gov.in",
+    "officialUrl": "https://ssp.postmatric.karnataka.gov.in",
+    "syllabusUrl": "https://ssp.postmatric.karnataka.gov.in",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Scraped",
+      "SSP (Karnataka)"
+    ],
+    "isVerified": true,
+    "sourceHub": "karnataka-ssp",
+    "confidenceScore": 100,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 1 - 10",
+      "Deadline 31 January 2027",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:31:05.882692+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.827907+00:00",
+    "eligibility": {
+      "classMin": 1,
+      "classMax": 10,
+      "states": [
+        "Karnataka"
+      ],
+      "categories": [
+        "*"
+      ],
+      "incomeMax": null,
+      "gender": "any"
+    }
+  },
+  {
+    "id": "scraped-meghalaya-edu-90711c09",
+    "title": "Pragati and Saksham Schemes of Scholarships from AICTE (Apply Online)",
+    "shortTitle": "Pragati and Saksham Schemes ",
+    "category": "scholarships",
+    "subCategory": "Scraped Circular",
+    "organizer": "Govt of Meghalaya",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 6 - 12 (Verify Circular)",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from Meghalaya Education",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: Meghalaya Education",
+    "deadline": "30 November 2026",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: http://scholarships.gov.in",
+    "officialUrl": "http://scholarships.gov.in",
+    "syllabusUrl": "http://scholarships.gov.in",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Scraped",
+      "Meghalaya Education"
+    ],
+    "isVerified": true,
+    "sourceHub": "meghalaya-edu",
+    "confidenceScore": 88,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Deadline 30 November 2026",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-02T10:31:02.931563+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-02T10:43:37.827907+00:00",
+    "eligibility": {
+      "classMin": 6,
+      "classMax": 12,
+      "states": [
+        "Meghalaya"
+      ],
+      "categories": [
+        "*"
+      ],
+      "incomeMax": null,
+      "gender": "any"
+    }
   }
 ]

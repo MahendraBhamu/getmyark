@@ -1,5 +1,5 @@
-import React from 'react';
-import { ArrowRight, Calendar, Sparkles } from 'lucide-react';
+import React, { useRef } from 'react';
+import { ArrowRight, Calendar, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { HeroCategoryIllustration } from '../utils/heroCategoryIllustrations';
 
 const CATEGORIES = [
@@ -25,6 +25,7 @@ const QUICK_CLASSES = [
 
 export default function Hero({
   totalCount,
+  deadlines14Count = 0,
   selectedCategory,
   setSelectedCategory,
   selectedGrade = 'all',
@@ -35,6 +36,12 @@ export default function Hero({
   onSelectOpportunity,
 }) {
   const remembersClass = selectedGrade !== 'all';
+  const railRef = useRef(null);
+
+  const scrollRail = (dir) => {
+    if (!railRef.current) return;
+    railRef.current.scrollBy({ left: dir * 280, behavior: 'smooth' });
+  };
 
   return (
     <section className="relative bg-white border-b border-ink/8">
@@ -47,7 +54,7 @@ export default function Hero({
               <span>Updated daily from official circulars · Classes 1–12</span>
             </div>
 
-            <h1 className="animate-rise-delay font-display text-[1.75rem] sm:text-5xl font-semibold tracking-tight text-ink leading-[1.12]">
+            <h1 className="font-display text-[1.75rem] sm:text-5xl font-semibold tracking-tight text-ink leading-[1.12]">
               Helping school students discover Olympiads, scholarships, and{' '}
               <span className="text-myark">national stages.</span>
             </h1>
@@ -57,6 +64,11 @@ export default function Hero({
                 ? `Showing Class ${selectedGrade} · ${totalCount} open listings with clear eligibility and direct official links.`
                 : `Browse ${totalCount} school competitions, govt scholarships, and sports trials across India. No ads, no middlemen.`}
             </p>
+            {deadlines14Count > 0 && (
+              <p className="text-xs font-semibold text-[#0B7A6C]">
+                {deadlines14Count} {deadlines14Count === 1 ? 'deadline' : 'deadlines'} in the next 14 days
+              </p>
+            )}
 
             {/* 1-Tap Class Quick Selector */}
             {onSelectGrade && (
@@ -126,7 +138,7 @@ export default function Hero({
                       className="w-full text-left p-3.5 rounded-2xl bg-white border border-ink/8 hover:border-myark/40 hover:shadow-xs transition-all cursor-pointer group flex items-start justify-between gap-3"
                     >
                       <div className="min-w-0 space-y-1">
-                        <div className="text-sm font-bold text-ink group-hover:text-myark transition-colors truncate">
+                        <div className="text-sm font-bold text-ink group-hover:text-myark transition-colors line-clamp-2">
                           {item.shortTitle || item.title}
                         </div>
                         <div className="flex items-center gap-2 text-[11px] text-ink/55">
@@ -150,10 +162,20 @@ export default function Hero({
         </div>
 
         {/* Illustrated Category Cards Strip with Live Counts */}
-        <nav
-          aria-label="Categories"
-          className="animate-rise-late mt-6 sm:mt-9 pt-5 sm:pt-6 border-t border-ink/10 flex items-stretch gap-2.5 sm:gap-3 overflow-x-auto scrollbar-none pb-2"
-        >
+        <div className="relative mt-6 sm:mt-9 pt-5 sm:pt-6 border-t border-ink/10">
+          <button
+            type="button"
+            onClick={() => scrollRail(-1)}
+            aria-label="Scroll categories left"
+            className="hidden lg:flex items-center justify-center w-10 h-10 rounded-full bg-white border border-ink/10 shadow-sm text-ink/70 hover:text-ink absolute left-0 top-1/2 -translate-y-1/2 z-10 cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <nav
+            ref={railRef}
+            aria-label="Categories"
+            className="animate-rise-late rail flex items-stretch gap-2.5 sm:gap-3 overflow-x-auto scrollbar-none pb-2 lg:px-12"
+          >
           {CATEGORIES.map((cat) => {
             const active = selectedCategory === cat.id;
             const count = cat.id === 'all' ? totalCount : categoryCounts[cat.id];
@@ -183,7 +205,16 @@ export default function Hero({
               </button>
             );
           })}
-        </nav>
+          </nav>
+          <button
+            type="button"
+            onClick={() => scrollRail(1)}
+            aria-label="Scroll categories right"
+            className="hidden lg:flex items-center justify-center w-10 h-10 rounded-full bg-white border border-ink/10 shadow-sm text-ink/70 hover:text-ink absolute right-0 top-1/2 -translate-y-1/2 z-10 cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
       </div>
     </section>
   );

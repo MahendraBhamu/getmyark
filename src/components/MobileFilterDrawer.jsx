@@ -31,7 +31,7 @@ export default function MobileFilterDrawer({
   const grades = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
   return (
-    <div className="fixed inset-0 z-50 lg:hidden bg-slate-900/60 backdrop-blur-2xs flex flex-col justify-end animate-fade-in">
+    <div className="fixed inset-0 z-50 lg:hidden bg-slate-900/55 flex flex-col justify-end animate-fade-in">
       <div 
         className="bg-white rounded-t-3xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden animate-slide-up"
         onClick={(e) => e.stopPropagation()}

@@ -5,9 +5,23 @@ import {
   CategoryMark,
   statusForOpportunity,
 } from '../utils/categoryMarks';
-import { opportunityUrl, whatsappChannelUrl } from '../utils/seo';
+import { opportunityUrl } from '../utils/seo';
 import { trackOpportunityClick } from '../services/opportunityStore';
-import { Bookmark, Share2, ExternalLink } from 'lucide-react';
+import { Bookmark, Share2, ExternalLink, Clock } from 'lucide-react';
+
+const CHANNEL_URL = 'https://whatsapp.com/channel/0029VbBdZ5O545uvzvZf5V1A';
+
+function buildShareText(item, deadline) {
+  const url = `${opportunityUrl(item.id)}?utm_source=whatsapp&utm_medium=share`;
+  const fee = item.fee || (item.feeAmount === 0 ? 'Free' : `₹${item.feeAmount}`);
+  return (
+    `*${item.title}*\n` +
+    `Class ${item.gradeRange} · ${fee}\n` +
+    `Last date: ${deadline}\n` +
+    `Official details: ${url}\n\n` +
+    `Daily deadline alerts (free): ${CHANNEL_URL}`
+  );
+}
 
 export default function OpportunityCard({
   item,
@@ -26,11 +40,22 @@ export default function OpportunityCard({
   const handleShareWhatsApp = (e) => {
     e.stopPropagation();
     trackOpportunityClick(item.id, 'share');
-    const shareText = `For school students: *${item.title}*\nClass: ${item.gradeRange}\nFee: ${priceLabel}\nDeadline: ${deadline}\nMyark page: ${opportunityUrl(item.id)}\nOfficial link: ${item.officialUrl}\n\nDaily Class 1–12 deadline alerts on WhatsApp: ${whatsappChannelUrl('share_text')}`;
+    if (window.clarity) window.clarity('event', 'share_wa');
     window.open(
-      `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`,
-      '_blank'
+      `https://wa.me/?text=${encodeURIComponent(buildShareText(item, deadline))}`,
+      '_blank',
+      'noopener'
     );
+  };
+
+  const handleShareMore = (e) => {
+    e.stopPropagation();
+    const text = buildShareText(item, deadline);
+    if (navigator.share) {
+      navigator.share({ title: item.title, text }).catch(() => {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
   };
 
   const handleApply = (e) => {
@@ -42,12 +67,12 @@ export default function OpportunityCard({
   return (
     <article
       onClick={() => onSelect(item)}
-      className={`group relative bg-white border rounded-2xl transition-all duration-200 cursor-pointer overflow-hidden ${
+      className={`card group relative bg-white border rounded-2xl cursor-pointer overflow-hidden ${
         closed
           ? 'border-ink/6 opacity-75 shadow-none'
           : status.tone === 'urgent'
-            ? 'border-ink/10 border-l-4 border-l-rose-500 shadow-[0_2px_8px_rgba(21,36,31,0.05)] hover:shadow-[0_8px_22px_rgba(21,36,31,0.1)]'
-            : 'border-ink/8 shadow-[0_2px_8px_rgba(21,36,31,0.04)] hover:shadow-[0_8px_22px_rgba(21,36,31,0.1)] hover:border-myark/30'
+            ? 'border-ink/10 border-l-4 border-l-rose-500 shadow-[0_2px_8px_rgba(21,36,31,0.05)]'
+            : 'border-ink/8 shadow-[0_2px_8px_rgba(21,36,31,0.04)] hover:border-myark/30'
       }`}
     >
       <div className="p-4 sm:p-5 space-y-3">
@@ -61,19 +86,24 @@ export default function OpportunityCard({
                   Free
                 </span>
               )}
-              <span
-                className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                  status.tone === 'urgent'
-                    ? 'bg-rose-50 text-rose-700 border border-rose-200/80'
-                    : status.tone === 'open'
-                      ? 'bg-emerald-50 text-emerald-800 border border-emerald-200/70'
-                      : status.tone === 'fresh'
-                        ? 'bg-myark-light text-myark'
-                        : 'bg-ink/5 text-ink/45'
-                }`}
-              >
-                {status.text}
-              </span>
+              {status.text && (
+                <span
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                    status.tone === 'urgent'
+                      ? 'bg-rose-50 text-rose-700 border border-rose-200/80'
+                      : status.tone === 'soon'
+                        ? 'bg-amber-50 text-amber-800 border border-amber-200/80'
+                        : status.tone === 'fresh'
+                          ? 'bg-myark-light text-myark'
+                          : status.tone === 'closed'
+                            ? 'bg-slate-100 text-slate-600'
+                            : 'bg-slate-100 text-slate-700'
+                  }`}
+                >
+                  <Clock className="w-3 h-3 shrink-0" />
+                  <span>{status.text}</span>
+                </span>
+              )}
             </div>
 
             <h3 className="font-display text-[1.06rem] sm:text-xl font-semibold text-ink leading-snug tracking-tight group-hover:text-myark-dark transition-colors line-clamp-2">
@@ -134,10 +164,17 @@ export default function OpportunityCard({
           </button>
           <button
             onClick={handleShareWhatsApp}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold text-ink/55 hover:text-ink hover:bg-ink/5 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-emerald-50 text-[#0B7A6C] border border-emerald-200/80 hover:bg-emerald-100/70 transition-colors cursor-pointer active:scale-[.97]"
           >
             <Share2 className="w-3.5 h-3.5" />
-            <span>Share</span>
+            <span>Share on WhatsApp</span>
+          </button>
+          <button
+            onClick={handleShareMore}
+            className="inline-flex items-center px-2.5 py-2 rounded-full text-xs font-semibold text-ink/55 hover:text-ink hover:bg-ink/5 transition-colors cursor-pointer"
+            title="More share options"
+          >
+            More
           </button>
           {item.lastScannedAt && (
             <span className="ml-auto text-[11px] text-ink/35 hidden sm:inline">

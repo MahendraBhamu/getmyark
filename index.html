@@ -62,9 +62,23 @@
           y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       })(window, document, "clarity", "script", "zm9lps9nyu");
     </script>
+    <script>
+      (function(){
+        var m=navigator.deviceMemory,c=navigator.hardwareConcurrency,n=navigator.connection;
+        if((m&&m<=4)||(c&&c<=4)||(n&&(n.saveData||/2g/.test(n.effectiveType))))
+          document.documentElement.setAttribute("data-lite","1");
+      })();
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="sk-head"></div><div class="sk-h1"></div><div class="sk-h1 sk-short"></div><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div></div>
+    <style>
+      .sk-head{height:56px;border-bottom:1px solid #e2e8f0}
+      .sk-h1,.sk-card{margin:16px;border-radius:12px;background:#e9eef5;animation:sk 1.4s ease-in-out infinite alternate}
+      .sk-h1{height:28px}.sk-short{width:60%}.sk-card{height:120px}
+      @keyframes sk{from{opacity:.55}to{opacity:1}}
+      @media (prefers-reduced-motion:reduce){.sk-h1,.sk-card{animation:none}}
+    </style>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -1,10 +1,10 @@
 [
   {
     "slug": "/scholarships/nmms/",
-    "title": "NMMS 2026–27: State Dates & ₹12,000 Grant | Myark",
-    "h1": "NMMS 2026–27: State-wise Dates, Eligibility & the ₹12,000 Scholarship",
-    "description": "NMMS 2026–27 provides ₹12,000 per year in Classes 9–12 for Class 8 government and aided school students. Check state-wise last dates, income limit (₹3.5 lakh), and SCERT links.",
-    "quickAnswer": "The National Means-cum-Merit Scholarship (NMMS) 2026–27 awards ₹12,000 per year (₹1,000/month) from Class 9 to 12 to meritorious Class 8 students in government and aided schools whose family income is up to ₹3,50,000. Tamil Nadu closes 4 Dec 2026; most other states closed in Oct–Nov 2026.",
+    "title": "NMMS 2026–27: State Exam Dates, Eligibility, ₹12,000 | Myark",
+    "h1": "NMMS 2026–27: State-wise Exam Dates, Eligibility and the ₹12,000 Scholarship",
+    "description": "NMMS 2026–27 state-wise exam dates, who is eligible (55% in Class 7, income up to ₹3.5 lakh), ₹12,000 a year, and how to apply. Official links.",
+    "quickAnswer": "NMMS 2026–27 awards ₹12,000/year (Class 9–12) to Class 8 government/aided school students with 55% in Class 7 (50% SC/ST) and family income up to ₹3.5 lakh. Clearing the state SCERT exam is step 1; NSP application (closed 15 Nov 2026 per PIB) is step 2.",
     "lastVerified": "2026-12-02",
     "categoryLink": {
       "name": "Scholarships",
@@ -61,16 +61,28 @@
     ],
     "faqs": [
       {
-        "q": "Who is eligible for NMMS 2026–27?",
-        "a": "Students studying in Class 8 in government, government-aided, or local body schools with at least 55% marks in Class 7 (50% for SC/ST) and annual parental income up to ₹3,50,000."
+        "q": "What is the full form of NMMS?",
+        "a": "NMMS stands for National Means-cum-Merit Scholarship Scheme, a central sector scholarship run by the Department of School Education & Literacy (DSEL), Ministry of Education. It supports meritorious Class 8 students from economically weaker families so they can continue schooling through Class 12."
       },
       {
-        "q": "How much is the NMMS scholarship amount?",
-        "a": "Selected students receive ₹12,000 per year (₹1,000 per month) from Class 9 to Class 12, disbursed via the National Scholarship Portal (NSP)."
+        "q": "Who is eligible for the NMMS scholarship?",
+        "a": "Students studying in Class 8 in government, government-aided, or local body schools are eligible if they scored at least 55% marks in Class 7 (50% for SC/ST) and their annual parental income does not exceed ₹3,50,000. Private unaided and residential school students are not eligible."
       },
       {
-        "q": "Which states still have NMMS 2026–27 applications open?",
-        "a": "As of 2 December 2026, Tamil Nadu accepts offline applications through schools until 4 December 2026. Most other states closed applications in October–November 2026."
+        "q": "What is the NMMS exam date in my state?",
+        "a": "Each state SCERT or Directorate of Examinations conducts the NMMS MAT and SAT exam separately between November and March. Check your state SCERT portal linked above for your exact admit card and exam date."
+      },
+      {
+        "q": "What is the last date to apply for NMMS 2026–27?",
+        "a": "NMMS has two separate windows: the state exam registration (most states closed Oct–Nov 2026; Tamil Nadu closes 4 Dec 2026) and the National Scholarship Portal (NSP) claim window for selected students, which closed on 15 November 2026 per PIB."
+      },
+      {
+        "q": "How much is the NMMS scholarship and for how long?",
+        "a": "Selected students receive ₹12,000 per year (₹1,000 per month) for four years from Class 9 to Class 12. The amount is transferred directly to the student’s bank account via DBT through the National Scholarship Portal, subject to annual renewal criteria."
+      },
+      {
+        "q": "How do I apply on NSP after clearing the state exam?",
+        "a": "After your state SCERT publishes the NMMS merit list, register for an OTR (One Time Registration) on scholarships.gov.in, submit the NMMS fresh application with your state roll number, income certificate, and Class 8 marksheet, and have your school verify it."
       }
     ]
   },
@@ -78,7 +90,7 @@
     "slug": "/scholarships/class-8/",
     "title": "Scholarships for Class 8 in India 2026–27 | Myark",
     "h1": "Scholarships for Class 8 Students in India 2026–27",
-    "description": "Verified scholarships for Class 8 students in India for 2026–27: NMMS (₹12,000/yr), Deen Dayal SPARSH Yojana, and state pre-matric portals with official links.",
+    "description": "Class 8 scholarships in India 2026–27: NMMS (₹12,000/yr), SPARSH Yojana, HDFC Parivartan (15 Dec), and state pre-matric last dates. Official links.",
     "quickAnswer": "Class 8 students in India can apply for central schemes like NMMS (₹12,000/year for government and aided schools, income limit ₹3.5 lakh) and Deen Dayal SPARSH Yojana (₹6,000/year philately scholarship), plus state pre-matric portals such as Karnataka SSP (open until 31 Dec 2026).",
     "lastVerified": "2026-12-02",
     "categoryLink": {
@@ -143,7 +155,7 @@
     "slug": "/scholarships/karnataka/",
     "title": "Karnataka Pre-Matric Scholarships 2026–27 | Myark",
     "h1": "Karnataka Pre-Matric Scholarships for Class 1–10, 2026–27: Last Dates",
-    "description": "Karnataka State Scholarship Portal (SSP) pre-matric scholarship last dates for 2026–27. Social Welfare, Tribal Welfare, and Education schemes close 31 Dec 2026.",
+    "description": "Karnataka SSP pre-matric scholarships 2026–27: last dates (30–31 Dec 2026), eligibility, SATS ID, and official ssp.karnataka.gov.in apply links.",
     "quickAnswer": "Karnataka's State Scholarship Portal (SSP) pre-matric scholarships for Classes 1–10 under Social Welfare, Tribal Welfare, and Primary & Secondary Education close on 31 December 2026. Students need a valid SATS ID and Aadhaar-seeded bank account to apply online.",
     "lastVerified": "2026-12-02",
     "categoryLink": {
@@ -198,7 +210,7 @@
     "slug": "/olympiads/sof/",
     "title": "SOF Olympiad 2026–27 Exam Dates & Schedule | Myark",
     "h1": "SOF Olympiad 2026–27 Exam Dates: IMO, ISO, IEO, IGKO, ICSO, ISSO & IHO",
-    "description": "Official SOF Olympiad 2026–27 schedule with exam dates running to 22 January 2027, Level 2 tentative February 2027 dates, and 30-day school registration rule.",
+    "description": "SOF Olympiad 2026–27 exam dates for IEO, IGKO, ISO (NSO), IMO, and ICSO (17 Dec 2026), plus Level 2 schedule and official sofworld.org links.",
     "quickAnswer": "Science Olympiad Foundation (SOF) 2026–27 Level 1 exams run through 22 January 2027, with upcoming dates for ISO (3 Dec), IMO (10 Dec), ICSO (17 Dec), ISSO (19 Jan), and IHO (22 Jan). Schools must register students at least 30 days before each chosen exam date.",
     "lastVerified": "2026-12-02",
     "categoryLink": {
@@ -271,7 +283,7 @@
     "slug": "/olympiads/class-5/",
     "title": "Olympiad Exams for Class 5 in 2026–27 | Myark",
     "h1": "Olympiad Exams for Class 5, 2026–27: Dates, Fees & How to Register",
-    "description": "Compare Class 5 Olympiad exams in India for 2026–27: SOF (₹170, school only), CREST CMO (₹275, 10 & 19 Dec), Unified UIMO (₹150, 11 Dec), and Indian Talent.",
+    "description": "Olympiad exams for Class 5 students in 2026–27: SOF, CREST, SilverZone, and Indian Talent Olympiad dates, fees, and official registration links.",
     "quickAnswer": "Class 5 students in India can take SOF Olympiads (₹170 via school, exams through 22 Jan 2027), CREST Maths Olympiad CMO (₹275 online at home on 10 & 19 Dec 2026), and Unified Council UIMO (₹150 online on 11 Dec 2026).",
     "lastVerified": "2026-12-02",
     "categoryLink": {
@@ -537,9 +549,9 @@
   },
   {
     "slug": "/scholarships/class-9-10/",
-    "title": "Scholarships for Class 9–10 in India 2026–27 | Myark",
+    "title": "Class 9–10 Scholarships 2026–27: Last Dates | Myark",
     "h1": "Scholarships for Class 9 and 10 Students in India 2026–27",
-    "description": "Verified scholarships for Class 9 and 10 students in India for 2026–27: HDFC Parivartan ECSS (15 Dec), Karnataka SSP (31 Dec), PM YASASVI, and NSP pre-matric schemes.",
+    "description": "Scholarships for Class 9 and 10 students in India 2026–27: HDFC Parivartan (15 Dec), state pre-matric portals, and last dates. Official links only.",
     "quickAnswer": "Class 9 and 10 students in India can apply for HDFC Bank Parivartan ECSS (open until 15 Dec 2026, ₹18,000), Karnataka SSP pre-matric scholarships (open until 31 Dec 2026), Buddy4Study Foundation scholarships (31 Dec 2026), and state/NSP pre-matric schemes.",
     "lastVerified": "2026-12-02",
     "categoryLink": {
@@ -612,9 +624,9 @@
   },
   {
     "slug": "/scholarships/girls/",
-    "title": "Scholarships for Girl Students in India 2026–27 | Myark",
+    "title": "Girls Scholarships 2026–27: Class 1–12 Dates | Myark",
     "h1": "Scholarships for Girl Students in India (Classes 1–12), 2026–27",
-    "description": "Verified scholarships for girl students in India across Classes 1–12: HDFC Parivartan ECSS, Tata Capital Pankh (Class 11–12), Begum Hazrat Mahal, and state schemes.",
+    "description": "Verified scholarships for girl students in Classes 1–12 in India (2026–27), including CBSE Single Girl Child updates and December last dates.",
     "quickAnswer": "Girl students in Classes 1–12 can apply for HDFC Bank Parivartan ECSS (closes 15 Dec 2026), Tata Capital Pankh for Class 11–12 (closes 15 Dec 2026), Karnataka SSP pre-matric schemes (31 Dec 2026), and central/state girl-child education grants on NSP.",
     "lastVerified": "2026-12-02",
     "categoryLink": {
@@ -682,6 +694,142 @@
       {
         "q": "Is there a CBSE scholarship specifically for single girl children?",
         "a": "Yes. The CBSE Merit Scholarship Scheme for Single Girl Child supports Class 11–12 girls who scored 60%+ in CBSE Class 10; check cbse.gov.in for the active window."
+      }
+    ]
+  },
+  {
+    "slug": "/scholarships/class-11-12/",
+    "title": "Class 11–12 Scholarships 2026–27: Last Dates | Myark",
+    "h1": "Scholarships for Class 11 and 12 Students in India (2026–27)",
+    "description": "Verified scholarships for Class 11 and 12 students in India 2026–27: Tata Capital Pankh (15 Dec), HDFC Parivartan (15 Dec), and state portals.",
+    "quickAnswer": "Class 11 and 12 students in India can apply right now for Tata Capital Pankh (closes 15 Dec 2026, up to ₹10,000), HDFC Bank Parivartan ECSS (closes 15 Dec 2026, ₹18,000), and Buddy4Study Foundation scholarships (31 Dec 2026), alongside state post-matric portals.",
+    "lastVerified": "2026-12-02",
+    "categoryLink": {
+      "name": "Scholarships",
+      "url": "/c/scholarships/"
+    },
+    "tableCaption": "Open & Key Scholarships for Class 11–12 Students (2026–27)",
+    "tableHeaders": [
+      "Scheme",
+      "Amount",
+      "Eligibility",
+      "Last Date"
+    ],
+    "tableRows": [
+      [
+        "Tata Capital Pankh 2026–27",
+        "Up to ₹10,000 / 80% fee",
+        "Class 11–12, 60% marks, income ≤ ₹4L",
+        "15 Dec 2026"
+      ],
+      [
+        "HDFC Parivartan ECSS",
+        "₹18,000",
+        "Class 7–12, 55% marks, income ≤ ₹2.5L",
+        "15 Dec 2026"
+      ],
+      [
+        "NMMS Renewal (Class 11–12)",
+        "₹12,000 / year",
+        "Existing NMMS awardees in govt/aided schools",
+        "Check NSP"
+      ],
+      [
+        "State Post-Matric Portals",
+        "Varies by state",
+        "SC/ST/OBC/EWS students in Class 11–12",
+        "Dec 2026 – Jan 2027"
+      ]
+    ],
+    "officialLinks": [
+      {
+        "label": "Tata Capital Pankh on Buddy4Study",
+        "url": "https://www.buddy4study.com/page/the-tata-capital-pankh-scholarship-programme"
+      },
+      {
+        "label": "HDFC Parivartan ECSS on Buddy4Study",
+        "url": "https://www.buddy4study.com/page/hdfc-bank-parivartans-ecss-programme"
+      },
+      {
+        "label": "National Scholarship Portal (NSP)",
+        "url": "https://scholarships.gov.in/"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Which scholarships are open for Class 11 and 12 students in December 2026?",
+        "a": "Tata Capital Pankh (up to ₹10,000) and HDFC Bank Parivartan ECSS (₹18,000) are both open until 15 December 2026 via Buddy4Study. Several state post-matric portals also remain open through December 2026."
+      },
+      {
+        "q": "Can Class 11 students apply for NMMS?",
+        "a": "No, fresh NMMS applications are only for Class 8 students. However, students who cleared NMMS in Class 8 continue receiving ₹12,000/year in Class 11 and 12 upon annual renewal on NSP."
+      },
+      {
+        "q": "What documents do Class 11–12 students need for scholarships?",
+        "a": "Keep your Class 10 or 11 marksheet, Aadhaar card, family income certificate, school bonafide/fee receipt, and student bank passbook ready before applying."
+      }
+    ]
+  },
+  {
+    "slug": "/scholarships/pm-yasasvi/",
+    "title": "PM YASASVI 2026–27: Last Date, Eligibility | Myark",
+    "h1": "PM YASASVI Scholarship 2026–27: Eligibility, Amount and Last Date",
+    "description": "PM YASASVI scholarship 2026–27 for Class 9–12 OBC, EBC, and DNT students: ₹75,000 to ₹1,25,000/year, income limit (₹2.5 lakh), and NSP apply steps.",
+    "quickAnswer": "PM YASASVI (Young Achievers Scholarship Award Scheme for Vibrant India) supports OBC, EBC, and DNT students in Classes 9 and 11 with family income up to ₹2.5 lakh/year, offering up to ₹75,000/year (Class 9–10) and ₹1,25,000/year (Class 11–12) via NSP/MSJE.",
+    "lastVerified": "2026-12-02",
+    "categoryLink": {
+      "name": "Scholarships",
+      "url": "/c/scholarships/"
+    },
+    "tableCaption": "PM YASASVI 2026–27 Key Details",
+    "tableHeaders": [
+      "Parameter",
+      "Details"
+    ],
+    "tableRows": [
+      [
+        "Eligible Classes",
+        "Class 9 and Class 11 (Top Class Schools)"
+      ],
+      [
+        "Target Categories",
+        "OBC, EBC, and DNT students"
+      ],
+      [
+        "Family Income Limit",
+        "Up to ₹2,50,000 per annum"
+      ],
+      [
+        "Scholarship Amount",
+        "Up to ₹75,000/yr (Class 9–10) · ₹1,25,000/yr (Class 11–12)"
+      ],
+      [
+        "Application Portal",
+        "National Scholarship Portal (scholarships.gov.in) / MSJE"
+      ]
+    ],
+    "officialLinks": [
+      {
+        "label": "Ministry of Social Justice (MSJE)",
+        "url": "https://socialjustice.gov.in/"
+      },
+      {
+        "label": "National Scholarship Portal (NSP)",
+        "url": "https://scholarships.gov.in/"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Who is eligible for the PM YASASVI scholarship?",
+        "a": "Indian students belonging to OBC, EBC, or DNT categories studying in Class 9 or Class 11 in identified Top Class Schools, with annual family income up to ₹2,50,000, are eligible."
+      },
+      {
+        "q": "How much scholarship is given under PM YASASVI?",
+        "a": "Selected students receive up to ₹75,000 per year in Classes 9 and 10 and up to ₹1,25,000 per year in Classes 11 and 12 to cover tuition and hostel fees."
+      },
+      {
+        "q": "Where do I check the PM YASASVI last date and apply?",
+        "a": "Check official notifications and apply through the National Scholarship Portal (scholarships.gov.in) or the Ministry of Social Justice & Empowerment portal (socialjustice.gov.in)."
       }
     ]
   }

@@ -57,6 +57,7 @@ class SyncCatalogCommand extends Command
                 }
             }
 
+            $isExpired = $deadlineDate && Carbon::parse($deadlineDate)->lt(Carbon::today());
             $attributes = [
                 'title' => (string) $item['title'],
                 'short_title' => $item['shortTitle'] ?? mb_substr((string) $item['title'], 0, 28),
@@ -87,7 +88,7 @@ class SyncCatalogCommand extends Command
                 'tags' => $item['tags'] ?? [],
                 'featured' => (bool) ($item['featured'] ?? false),
                 'is_verified' => array_key_exists('isVerified', $item) ? (bool) $item['isVerified'] : true,
-                'status' => 'published',
+                'status' => $isExpired ? 'expired' : 'published',
             ];
 
             $existing = Opportunity::where('slug', $slug)->first();
@@ -115,7 +116,12 @@ class SyncCatalogCommand extends Command
                 ->update(['status' => 'expired']);
         }
 
-        $this->info("MySQL catalog sync complete: {$created} created, {$updated} updated, {$unchanged} unchanged.");
+        $expiredCount = Opportunity::where('status', 'published')
+            ->whereNotNull('deadline_date')
+            ->where('deadline_date', '<', Carbon::today())
+            ->update(['status' => 'expired']);
+
+        $this->info("MySQL catalog sync complete: {$created} created, {$updated} updated, {$unchanged} unchanged, {$expiredCount} expired.");
         return self::SUCCESS;
     }
 }

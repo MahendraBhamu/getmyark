@@ -1,4 +1,5 @@
 import React from 'react';
+import { shortDeadlineDate } from './opportunityUtils';
 
 /** Flat one-color marks. No 3D, no emoji. */
 export const CATEGORY_LABELS = {
@@ -154,14 +155,21 @@ export function CategoryGlyph({ category, className = 'w-3.5 h-3.5' }) {
 export function statusForOpportunity(item, daysLeft) {
   const expired = daysLeft !== null && daysLeft < 0;
   if (item.linkStatus === 'broken' || item.linkStatus === 'unreachable') {
-    return { text: 'Link down', tone: 'muted', open: false };
+    return { text: 'Link down', tone: 'closed', open: false };
   }
-  if (expired) return { text: 'Closed', tone: 'muted', open: false };
+  if (expired) return { text: 'Closed', tone: 'closed', open: false };
   if (daysLeft === 0) return { text: 'Closes today', tone: 'urgent', open: true };
-  if (daysLeft !== null && daysLeft <= 21) {
-    return { text: `${daysLeft} days left`, tone: 'urgent', open: true };
+  if (daysLeft !== null && daysLeft <= 3) {
+    return { text: `${daysLeft} ${daysLeft === 1 ? 'day' : 'days'} left`, tone: 'urgent', open: true };
   }
-  if (daysLeft !== null) return { text: 'Open', tone: 'open', open: true };
+  if (daysLeft !== null && daysLeft <= 7) {
+    return { text: `${daysLeft} days left`, tone: 'soon', open: true };
+  }
+  if (daysLeft !== null && daysLeft <= 30) {
+    const short = shortDeadlineDate(item.scannedDeadline || item.deadline);
+    return { text: short ? `Closes ${short}` : 'Open', tone: 'calm', open: true };
+  }
+  if (daysLeft !== null) return { text: null, tone: 'none', open: true };
   if (item.fromScan) return { text: 'Newly found', tone: 'fresh', open: true };
-  return { text: 'See deadline', tone: 'muted', open: true };
+  return { text: 'See deadline', tone: 'calm', open: true };
 }

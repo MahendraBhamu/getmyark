@@ -50,7 +50,14 @@ import BookmarksDrawer from './components/BookmarksDrawer';
 import WellnessModal from './components/WellnessModal';
 import AboutPage from './components/AboutPage';
 import GuidePage from './components/GuidePage';
+import EligibilityPage from './components/EligibilityPage';
+import WhatsAppNudgeStrip, {
+  canShowNudge,
+  readNudgeState,
+  writeNudgeState,
+} from './components/WhatsAppNudgeStrip';
 import Footer from './components/Footer';
+import { loadSavedProfile } from './utils/eligibilityQuiz';
 
 import { Filter, X } from 'lucide-react';
 
@@ -102,7 +109,11 @@ function resolveInitialRoute() {
   }
 
   if (loc.kind === 'about') {
-    return { isAdmin: false, isAbout: true, guideSlug: null, category: 'all', opportunity: null, grade: null };
+    return { isAdmin: false, isAbout: true, isEligibility: false, guideSlug: null, category: 'all', opportunity: null, grade: null };
+  }
+
+  if (loc.kind === 'eligibility' || window.__MYARK_BOOT__?.eligibility) {
+    return { isAdmin: false, isAbout: false, isEligibility: true, guideSlug: null, category: 'all', opportunity: null, grade: null };
   }
 
   if (loc.kind === 'guide' || bootGuide) {
@@ -164,7 +175,28 @@ export default function App() {
 
   const [isAdminRoute, setIsAdminRoute] = useState(() => initial.isAdmin);
   const [isAboutRoute, setIsAboutRoute] = useState(() => Boolean(initial.isAbout));
+  const [isEligibilityRoute, setIsEligibilityRoute] = useState(() => Boolean(initial.isEligibility));
   const [guideSlug, setGuideSlug] = useState(() => initial.guideSlug || null);
+
+  const [lastVisitMs] = useState(() => {
+    try {
+      return Number(localStorage.getItem('myark.lastVisit')) || 0;
+    } catch {
+      return 0;
+    }
+  });
+
+  useEffect(() => {
+    const onPageHide = () => {
+      try {
+        localStorage.setItem('myark.lastVisit', String(Date.now()));
+      } catch {
+        /* ignore */
+      }
+    };
+    window.addEventListener('pagehide', onPageHide);
+    return () => window.removeEventListener('pagehide', onPageHide);
+  }, []);
   const activeGuide = useMemo(
     () => (guideSlug ? guidesData.find((g) => g.slug === guideSlug) || null : null),
     [guideSlug]
@@ -227,6 +259,67 @@ export default function App() {
   const [isBookmarksOpen, setIsBookmarksOpen] = useState(false);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
   const [bookmarkToast, setBookmarkToast] = useState(null);
+  const [nudgeOpen, setNudgeOpen] = useState(false);
+
+  const maybeNudge = () => {
+    setTimeout(() => {
+      if (canShowNudge(true)) setNudgeOpen(true);
+    }, 300);
+  };
+  const [showStickyWa, setShowStickyWa] = useState(() => {
+    try {
+      const raw = localStorage.getItem('myark.waNudge');
+      if (!raw) return true;
+      const s = JSON.parse(raw);
+      if (s.followed) return false;
+      if (s.dismissedAt && Date.now() - s.dismissedAt < 14 * 864e5) return false;
+      return true;
+    } catch {
+      return true;
+    }
+  });
+
+  const dismissStickyWa = (followed = false) => {
+    setShowStickyWa(false);
+    try {
+      const prev = JSON.parse(localStorage.getItem('myark.waNudge') || '{}');
+      localStorage.setItem(
+        'myark.waNudge',
+        JSON.stringify({
+          ...prev,
+          ...(followed ? { followed: true } : { dismissedAt: Date.now() }),
+        })
+      );
+    } catch {
+      /* ignore */
+    }
+  };
+
+  useEffect(() => {
+    const canReveal =
+      window.matchMedia('(min-width:1024px) and (hover:hover)').matches &&
+      !window.matchMedia('(prefers-reduced-motion:reduce)').matches &&
+      !document.documentElement.hasAttribute('data-lite');
+    if (!canReveal) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -10% 0px' }
+    );
+    document.querySelectorAll('.card:nth-child(-n+12)').forEach((el) => {
+      if (!el.classList.contains('in')) {
+        el.classList.add('reveal');
+        io.observe(el);
+      }
+    });
+    return () => io.disconnect();
+  }, [activeSegment, selectedCategory, selectedGrade, sortBy]);
 
   const rememberGrade = (grade) => {
     setSelectedGrade(grade);
@@ -269,6 +362,9 @@ export default function App() {
     if (opp?.id) {
       trackOpportunityClick(opp.id, 'view');
       window.history.pushState({ opportunityId: opp.id }, '', opportunityPath(opp.id));
+      const prev = readNudgeState();
+      writeNudgeState({ listingsOpened: (prev.listingsOpened || 0) + 1 });
+      maybeNudge();
     }
   };
 
@@ -276,6 +372,29 @@ export default function App() {
     setActiveOpportunity(null);
     window.history.pushState(null, '', browsePath());
   };
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const tag = document.activeElement?.tagName;
+        if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+          e.preventDefault();
+          const input = document.getElementById('global-search-input');
+          if (input) input.focus();
+        }
+      } else if (e.key === 'Escape') {
+        if (activeOpportunity) closeOpportunity();
+        else if (isMobileFilterOpen) setIsMobileFilterOpen(false);
+        else if (isBookmarksOpen) setIsBookmarksOpen(false);
+        else if (isCheckerOpen) setIsCheckerOpen(false);
+        else if (isSubmitOpen) setIsSubmitOpen(false);
+        else if (isWhatsAppOpen) setIsWhatsAppOpen(false);
+        else if (isWellnessOpen) setIsWellnessOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
 
   // One-time: migrate legacy ?id= / ?category= to clean paths; honor prerender boot
   useEffect(() => {
@@ -352,15 +471,21 @@ export default function App() {
         url: `${SITE_URL}${activeGuide.slug}`,
         type: 'article',
         jsonLd: guideFaqJsonLd(activeGuide),
+        alternates: activeGuide.alternates,
       });
       return;
     }
 
     if (activeOpportunity) {
+      const oppCanonical = activeOpportunity.canonicalUrl
+        ? (activeOpportunity.canonicalUrl.startsWith('http')
+            ? activeOpportunity.canonicalUrl
+            : `${SITE_URL}${activeOpportunity.canonicalUrl}`)
+        : opportunityUrl(activeOpportunity.id);
       applyDocumentSeo({
         title: opportunityTitle(activeOpportunity),
         description: opportunityDescription(activeOpportunity),
-        url: opportunityUrl(activeOpportunity.id),
+        url: oppCanonical,
         type: 'article',
         jsonLd: opportunityJsonLd(activeOpportunity),
       });
@@ -784,7 +909,11 @@ export default function App() {
         bookmarksCount={bookmarkedIds.length}
         onOpenBookmarks={() => setIsBookmarksOpen(true)}
         onOpenSubmit={() => setIsSubmitOpen(true)}
-        onOpenChecker={() => setIsCheckerOpen(true)}
+        onOpenChecker={() => {
+          setIsEligibilityRoute(true);
+          window.history.pushState({}, '', '/eligibility/');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
         onOpenWhatsApp={() => setIsWhatsAppOpen(true)}
         onOpenWellness={() => setIsWellnessOpen(true)}
         onOpenAbout={openAbout}
@@ -795,7 +924,22 @@ export default function App() {
           opportunities={opportunities}
           onBackHome={exitAbout}
           onOpenWellness={() => setIsWellnessOpen(true)}
-          onOpenChecker={() => setIsCheckerOpen(true)}
+          onOpenChecker={() => {
+          setIsEligibilityRoute(true);
+          window.history.pushState({}, '', '/eligibility/');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        />
+      ) : isEligibilityRoute ? (
+        <EligibilityPage
+          opportunities={opportunities}
+          bookmarkedIds={bookmarkedIds}
+          onToggleBookmark={toggleBookmark}
+          onSelectOpportunity={openOpportunity}
+          onBackHome={() => {
+            setIsEligibilityRoute(false);
+            window.history.pushState({}, '', '/');
+          }}
         />
       ) : activeGuide ? (
         <GuidePage
@@ -814,17 +958,123 @@ export default function App() {
         <>
       <Hero
         totalCount={categoryCounts.all ?? opportunities.length}
+        deadlines14Count={
+          opportunities.filter((o) => {
+            const d = getDaysRemaining(o.scannedDeadline || o.deadline);
+            return d !== null && d >= 0 && d <= 14;
+          }).length
+        }
         selectedCategory={selectedCategory}
         setSelectedCategory={selectCategory}
         selectedGrade={selectedGrade}
         onSelectGrade={rememberGrade}
-        onOpenChecker={() => setIsCheckerOpen(true)}
+        onOpenChecker={() => {
+          setIsEligibilityRoute(true);
+          window.history.pushState({}, '', '/eligibility/');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
         categoryCounts={categoryCounts}
         spotlightItems={spotlightItems}
         onSelectOpportunity={openOpportunity}
       />
 
-      <section id="explore-section" className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 pb-24 lg:pb-12">
+      {(() => {
+        const profile = loadSavedProfile();
+        const activeCls =
+          selectedGrade !== 'all' ? Number(selectedGrade) : profile?.cls ? Number(profile.cls) : null;
+        const forClass = (item) => {
+          if (!activeCls) return true;
+          const grades = Array.isArray(item.eligibleGrades) ? item.eligibleGrades : [];
+          return grades.includes(activeCls);
+        };
+
+        const freshItems = lastVisitMs
+          ? opportunities.filter((o) => {
+              const ts = o.addedAt || (o.lastScannedAt ? Date.parse(o.lastScannedAt) : 0);
+              return ts > lastVisitMs && forClass(o);
+            })
+          : [];
+
+        const closingWeek = opportunities
+          .map((o) => ({ item: o, days: getDaysRemaining(o.scannedDeadline || o.deadline) }))
+          .filter(({ item, days }) => days !== null && days >= 0 && days <= 7 && forClass(item))
+          .sort((a, b) => a.days - b.days);
+
+        const nextDeadline =
+          freshItems.length === 0 && (lastVisitMs > 0 || activeCls)
+            ? opportunities
+                .map((o) => ({ item: o, days: getDaysRemaining(o.scannedDeadline || o.deadline) }))
+                .filter(({ item, days }) => days !== null && days >= 0 && forClass(item))
+                .sort((a, b) => a.days - b.days)[0]
+            : null;
+
+        if (freshItems.length === 0 && !nextDeadline && closingWeek.length === 0) return null;
+
+        const sinceDay = lastVisitMs
+          ? new Date(lastVisitMs).toLocaleDateString('en-IN', { weekday: 'long' })
+          : '';
+
+        return (
+          <div className="max-w-[1200px] w-full mx-auto px-4 sm:px-6 pt-5 space-y-4">
+            {freshItems.length > 0 ? (
+              <a
+                href="#explore-section"
+                className="flex items-center justify-between gap-3 rounded-2xl border border-myark/25 bg-myark-light/60 px-4 py-3 text-sm font-semibold text-myark-dark hover:bg-myark-light transition-colors"
+              >
+                <span>
+                  {freshItems.length} new{activeCls ? ` for Class ${activeCls}` : ''} since {sinceDay}
+                </span>
+                <span className="text-xs underline shrink-0">View</span>
+              </a>
+            ) : nextDeadline ? (
+              <button
+                type="button"
+                onClick={() => openOpportunity(nextDeadline.item)}
+                className="w-full text-left flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-ink hover:border-myark/40 transition-colors cursor-pointer"
+              >
+                <span>
+                  Next deadline{activeCls ? ` for Class ${activeCls}` : ''}:{' '}
+                  <strong>{nextDeadline.item.shortTitle || nextDeadline.item.title}</strong>{' '}
+                  {nextDeadline.days === 0
+                    ? 'closes today'
+                    : `closes in ${nextDeadline.days} ${nextDeadline.days === 1 ? 'day' : 'days'}`}
+                </span>
+                <span className="text-xs font-semibold text-myark shrink-0">Open</span>
+              </button>
+            ) : null}
+
+            {closingWeek.length > 0 && (
+              <div className="rounded-2xl border border-amber-200/80 bg-amber-50/50 p-4">
+                <div className="flex items-center justify-between gap-2 mb-2.5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-900">
+                    Closing this week{activeCls ? ` · Class ${activeCls}` : ''}
+                  </span>
+                  <span className="text-xs text-amber-800">{closingWeek.length} open</span>
+                </div>
+                <div className="flex gap-2.5 overflow-x-auto scrollbar-none pb-1">
+                  {closingWeek.slice(0, 6).map(({ item, days }) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => openOpportunity(item)}
+                      className="shrink-0 rounded-xl border border-amber-200 bg-white px-3.5 py-2 text-left hover:border-amber-400 transition-colors cursor-pointer"
+                    >
+                      <div className="text-xs font-bold text-ink line-clamp-1 max-w-[200px]">
+                        {item.shortTitle || item.title}
+                      </div>
+                      <div className="text-[11px] font-semibold text-rose-700 mt-0.5">
+                        {days === 0 ? 'Closes today' : `${days} ${days === 1 ? 'day' : 'days'} left`}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      })()}
+
+      <section id="explore-section" className="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 pt-6 pb-24 lg:pb-12">
         <div className="mb-5 lg:hidden">
           <ChildClassBar
             selectedGrade={selectedGrade}
@@ -836,8 +1086,8 @@ export default function App() {
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-ink/10 pb-4">
           <div className="flex items-center gap-1 overflow-x-auto scrollbar-none">
             {[
-              { id: 'all', label: 'For my class' },
               { id: 'closing', label: 'Closing soon' },
+              { id: 'all', label: 'For my class' },
               { id: 'govt', label: 'Government', desktopOnly: true },
               { id: 'scholarships', label: 'Scholarships' },
               ...(discoveries.length > 0
@@ -847,18 +1097,20 @@ export default function App() {
               <button
                 key={tab.id}
                 onClick={() => setActiveSegment(tab.id)}
-                className={`px-3 py-2 text-sm font-medium whitespace-nowrap cursor-pointer transition-colors relative ${
+                className={`px-3 py-2 text-[15px] font-medium whitespace-nowrap cursor-pointer transition-colors duration-150 relative ${
                   tab.desktopOnly ? 'hidden sm:inline-flex' : ''
                 } ${
                   activeSegment === tab.id
-                    ? 'text-ink'
-                    : 'text-ink/40 hover:text-ink/70'
+                    ? 'text-ink font-semibold'
+                    : 'text-[#334155] hover:text-ink'
                 }`}
               >
                 {tab.label}
-                {activeSegment === tab.id && (
-                  <span className="absolute left-3 right-3 -bottom-[17px] h-0.5 bg-myark rounded-full" />
-                )}
+                <span
+                  className={`absolute left-3 right-3 -bottom-[17px] h-0.5 bg-myark rounded-full transition-transform duration-200 origin-left ${
+                    activeSegment === tab.id ? 'scale-x-100' : 'scale-x-0'
+                  }`}
+                />
               </button>
             ))}
           </div>
@@ -871,33 +1123,39 @@ export default function App() {
           </button>
         </div>
 
-        {/* 2-Column Responsive Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
-          
-          {/* Desktop Left Sticky Filter Sidebar (HIDDEN on Mobile to eliminate scrolling 1,000px!) */}
-          <aside className="hidden lg:block lg:col-span-1 lg:sticky lg:top-20 space-y-4">
-            <ChildClassBar
-              selectedGrade={selectedGrade}
-              setSelectedGrade={rememberGrade}
-              compact={selectedGrade !== 'all'}
-            />
-            <FilterSidebar
-              categories={categoriesMeta}
-              selectedCategory={selectedCategory}
-              setSelectedCategory={selectCategory}
-              selectedFee={selectedFee}
-              setSelectedFee={setSelectedFee}
-              selectedMode={selectedMode}
-              setSelectedMode={setSelectedMode}
-              selectedOrganizer={selectedOrganizer}
-              setSelectedOrganizer={setSelectedOrganizer}
-              categoryCounts={categoryCounts}
-              onResetFilters={handleResetFilters}
-              hasActiveFilters={hasActiveFilters}
-            />
-          </aside>
+        {/* 2-Column Responsive Layout (switches to list + 440px detail pane on desktop when a listing is open) */}
+        <div
+          className={
+            activeOpportunity
+              ? 'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_440px] gap-6 items-start'
+              : 'grid grid-cols-1 lg:grid-cols-4 gap-6 items-start'
+          }
+        >
+          {!activeOpportunity && (
+            <aside className="hidden lg:block lg:col-span-1 lg:sticky lg:top-20 space-y-4">
+              <ChildClassBar
+                selectedGrade={selectedGrade}
+                setSelectedGrade={rememberGrade}
+                compact={selectedGrade !== 'all'}
+              />
+              <FilterSidebar
+                categories={categoriesMeta}
+                selectedCategory={selectedCategory}
+                setSelectedCategory={selectCategory}
+                selectedFee={selectedFee}
+                setSelectedFee={setSelectedFee}
+                selectedMode={selectedMode}
+                setSelectedMode={setSelectedMode}
+                selectedOrganizer={selectedOrganizer}
+                setSelectedOrganizer={setSelectedOrganizer}
+                categoryCounts={categoryCounts}
+                onResetFilters={handleResetFilters}
+                hasActiveFilters={hasActiveFilters}
+              />
+            </aside>
+          )}
 
-          <main className="lg:col-span-3 space-y-4">
+          <main className={`${activeOpportunity ? '' : 'lg:col-span-3'} space-y-4`}>
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="font-display text-xl font-semibold text-ink tracking-tight">
@@ -1079,7 +1337,7 @@ export default function App() {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                 {filteredOpportunities.map((item) => (
                   <OpportunityCard
                     key={item.id}
@@ -1093,26 +1351,69 @@ export default function App() {
             )}
           </main>
 
+          {activeOpportunity && (
+            <aside className="hidden lg:block">
+              <OpportunityModal
+                item={activeOpportunity}
+                onClose={closeOpportunity}
+                isBookmarked={bookmarkedIds.includes(activeOpportunity.id)}
+                onToggleBookmark={toggleBookmark}
+                inlinePane
+              />
+            </aside>
+          )}
+
         </div>
 
       </section>
         </>
       )}
 
-      <div className="lg:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-30">
-        <button
-          onClick={() => setIsMobileFilterOpen(true)}
-          className="px-5 py-3 rounded-2xl bg-ink text-white text-sm font-semibold flex items-center gap-2 cursor-pointer"
+      {!activeOpportunity && (
+        <div
+          id="bottom-bar"
+          className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-slate-200 bg-white px-3 pt-2 pb-[calc(env(safe-area-inset-bottom)+8px)] lg:hidden"
         >
-          <Filter className="w-4 h-4 text-myark-subtle" />
-          <span>Filters</span>
-          {activeFiltersCount > 0 && (
-            <span className="min-w-5 h-5 px-1.5 rounded-lg bg-myark text-white text-[11px] font-bold inline-flex items-center justify-center">
-              {activeFiltersCount}
-            </span>
+          <button
+            type="button"
+            onClick={() => setIsMobileFilterOpen(true)}
+            className="h-12 flex-1 rounded-xl border border-slate-300 bg-white text-[15px] font-semibold text-ink active:scale-[.97] transition-transform duration-75 flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <Filter className="w-4 h-4 text-myark" />
+            <span>Filters</span>
+            {activeFiltersCount > 0 && (
+              <span className="min-w-5 h-5 px-1.5 rounded-lg bg-myark text-white text-[11px] font-bold inline-flex items-center justify-center">
+                {activeFiltersCount}
+              </span>
+            )}
+          </button>
+
+          {showStickyWa && (
+            <div className="flex flex-[1.4] items-stretch gap-1">
+              <a
+                href="https://whatsapp.com/channel/0029VbBdZ5O545uvzvZf5V1A?utm_source=getmyark&utm_medium=sticky_bar"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => {
+                  if (window.clarity) window.clarity('event', 'wa_click_sticky');
+                  dismissStickyWa(true);
+                }}
+                className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[#0B7A6C] px-3 text-[15px] font-semibold text-white active:scale-[.97] transition-transform duration-75"
+              >
+                Follow on WhatsApp
+              </a>
+              <button
+                type="button"
+                onClick={() => dismissStickyWa(false)}
+                aria-label="Hide WhatsApp bar"
+                className="h-12 w-9 shrink-0 rounded-xl border border-slate-200 text-slate-400 hover:text-slate-700 flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
           )}
-        </button>
-      </div>
+        </div>
+      )}
 
       {/* Mobile Bottom-Sheet Filter Drawer */}
       <MobileFilterDrawer
@@ -1134,15 +1435,23 @@ export default function App() {
         totalResults={filteredOpportunities.length}
       />
 
-      {/* Modals & Overlays */}
+      {/* Mobile/Tablet Bottom-Sheet Opportunity Modal */}
       {activeOpportunity && (
-        <OpportunityModal
-          item={activeOpportunity}
-          onClose={closeOpportunity}
-          isBookmarked={bookmarkedIds.includes(activeOpportunity.id)}
-          onToggleBookmark={toggleBookmark}
-        />
+        <div className="lg:hidden">
+          <OpportunityModal
+            item={activeOpportunity}
+            onClose={closeOpportunity}
+            isBookmarked={bookmarkedIds.includes(activeOpportunity.id)}
+            onToggleBookmark={toggleBookmark}
+          />
+        </div>
       )}
+
+      <WhatsAppNudgeStrip
+        visible={nudgeOpen && !activeOpportunity && !isMobileFilterOpen}
+        savedClass={selectedGrade !== 'all' ? selectedGrade : loadSavedProfile()?.cls || null}
+        onClose={() => setNudgeOpen(false)}
+      />
 
       {isCheckerOpen && (
         <EligibilityCheckerModal

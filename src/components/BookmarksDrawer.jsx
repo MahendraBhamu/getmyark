@@ -96,7 +96,7 @@ export default function BookmarksDrawer({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-slate-900/40 backdrop-blur-xs flex justify-end animate-fade-in">
+    <div className="fixed inset-0 z-50 overflow-hidden bg-slate-900/45 flex justify-end animate-fade-in">
       <div 
         className="bg-white w-full max-w-md h-full flex flex-col shadow-2xl border-l border-slate-200 animate-slide-left"
         onClick={(e) => e.stopPropagation()}

@@ -1,4 +1,7 @@
 ﻿/** Shared SEO helpers for client + build scripts (keep logic mirrored in generate-seo.mjs). */
+import guides from '../data/guides.json';
+
+const GUIDE_SLUGS = new Set(guides.map((g) => g.slug));
 
 export const SITE_URL = 'https://getmyark.com';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-preview.jpg`;
@@ -9,7 +12,7 @@ export function whatsappChannelUrl(placement = 'site') {
 }
 
 export const HOME_SEO = {
-  title: "Myark - India's K-12 Opportunity & Olympiad Discovery Platform",
+  title: 'Myark 2026–27: K–12 Scholarships & Olympiads',
   description:
     'Find open Olympiads, government scholarships, debates, and school fests for Classes 1–12 in India. Official links only.',
 };
@@ -19,6 +22,16 @@ export const ABOUT_SEO = {
   description:
     'Learn how Myark helps Indian school students in Classes 1–12 discover verified Olympiads, government scholarships, sports, and wellness resources for free.',
 };
+
+export const ELIGIBILITY_SEO = {
+  title: 'What Am I Eligible For? — Class 1–12 Scholarship & Olympiad Quiz | Myark',
+  description:
+    'Answer 4 quick questions (class, state, category, family income) to find open Indian scholarships and school competitions you qualify for.',
+};
+
+export function eligibilityPath() {
+  return '/eligibility/';
+}
 
 export function aboutPath() {
   return '/about/';
@@ -56,21 +69,12 @@ export function parseAppLocation(pathname = window.location.pathname, search = w
     return { kind: 'about' };
   }
 
+  if (path === '/eligibility') {
+    return { kind: 'eligibility' };
+  }
+
   const normalizedGuide = `${path}/`;
-  if (
-    [
-      '/scholarships/nmms/',
-      '/scholarships/class-8/',
-      '/scholarships/class-9-10/',
-      '/scholarships/girls/',
-      '/scholarships/karnataka/',
-      '/olympiads/sof/',
-      '/olympiads/class-5/',
-      '/olympiads/crest/',
-      '/deadlines/december-2026/',
-      '/guides/ntse-status/',
-    ].includes(normalizedGuide)
-  ) {
+  if (GUIDE_SLUGS.has(normalizedGuide)) {
     return { kind: 'guide', slug: normalizedGuide };
   }
 
@@ -97,12 +101,27 @@ export function parseAppLocation(pathname = window.location.pathname, search = w
   };
 }
 
+function trimMeta(text, max = 155) {
+  const clean = String(text ?? '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 80 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:\-–—]+$/, '')}…`;
+}
+
 export function opportunityDescription(item) {
   const fee =
     item.feeAmount === 0 || item.fee === 'Free'
       ? 'Free entry'
       : item.fee || (item.feeAmount != null ? `Fee ₹${item.feeAmount}` : 'See official fee');
-  return `${item.gradeRange}. ${item.prizeSummary || item.prize}. ${fee}. Deadline: ${item.scannedDeadline || item.deadline}. Official link on Myark.`;
+  const closed = isDeadlinePast(item.deadline);
+  const datePart = closed
+    ? `Closed (${item.deadline}).`
+    : `Last date: ${item.scannedDeadline || item.deadline}.`;
+  const full = `${item.gradeRange}. ${item.prizeSummary || item.prize}. ${fee}. ${datePart} Official link.`;
+  if (full.length <= 155) return full;
+  const compact = `${item.gradeRange}. ${fee}. ${datePart} Official apply link on Myark.`;
+  return trimMeta(compact, 155);
 }
 
 function isDeadlinePast(deadlineStr) {
@@ -114,9 +133,18 @@ function isDeadlinePast(deadlineStr) {
 export function opportunityTitle(item) {
   const base = item.shortTitle || item.title;
   const closed = isDeadlinePast(item.deadline);
-  const suffix = closed ? ' (Closed) | Myark' : ' — Dates & Apply | Myark';
+  const hasYear = /202\d/.test(base);
+  const suffix = closed
+    ? ' (Closed) | Myark'
+    : hasYear
+      ? ' | Myark'
+      : ' 2026–27 | Myark';
   if ((base + suffix).length <= 60) return `${base}${suffix}`;
-  return `${base} | Myark`;
+  if ((base + ' | Myark').length <= 60) return `${base} | Myark`;
+  const maxBase = 52;
+  const cut = base.slice(0, maxBase);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 24 ? cut.slice(0, lastSpace) : cut).trim()} | Myark`;
 }
 
 function toIsoDate(str) {
@@ -178,14 +206,17 @@ export function guideFaqJsonLd(guide) {
 
 export function categorySeo(key, meta, count) {
   const name = meta?.name || key;
+  const withYear = `${name} 2026–27 | Myark`;
+  const title = withYear.length <= 60 ? withYear : `${name} | Myark`;
+  const rawDesc =
+    meta?.description ||
+    `Browse ${count ?? ''} verified ${name} opportunities for Class 1–12 students in India (2026–27). Official apply links only.`.replace(
+      /\s+/g,
+      ' '
+    );
   return {
-    title: `${name} for Classes 1–12 in India | Myark`,
-    description:
-      meta?.description ||
-      `Browse ${count ?? ''} open ${name} opportunities for Indian school students. Official apply links only.`.replace(
-        /\s+/g,
-        ' '
-      ),
+    title,
+    description: trimMeta(rawDesc, 155),
   };
 }
 
@@ -266,6 +297,7 @@ export function applyDocumentSeo({
   image = DEFAULT_OG_IMAGE,
   jsonLd,
   type = 'website',
+  alternates = [],
 }) {
   document.title = title;
 
@@ -284,6 +316,16 @@ export function applyDocumentSeo({
     document.head.appendChild(canonical);
   }
   canonical.setAttribute('href', url);
+
+  document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+  for (const alt of alternates || []) {
+    if (!alt?.hreflang || !alt?.href) continue;
+    const link = document.createElement('link');
+    link.setAttribute('rel', 'alternate');
+    link.setAttribute('hreflang', alt.hreflang);
+    link.setAttribute('href', alt.href.startsWith('http') ? alt.href : `${SITE_URL}${alt.href}`);
+    document.head.appendChild(link);
+  }
 
   ensureMeta('meta[property="og:type"]', { property: 'og:type', content: type });
   ensureMeta('meta[property="og:url"]', { property: 'og:url', content: url });

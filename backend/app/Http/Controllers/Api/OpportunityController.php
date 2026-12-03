@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Opportunity;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 class OpportunityController extends Controller
@@ -13,6 +14,13 @@ class OpportunityController extends Controller
     public function index(Request $request): JsonResponse
     {
         $query = Opportunity::query()->where('status', 'published');
+
+        if (!$request->boolean('include_expired')) {
+            $query->where(function ($sub) {
+                $sub->whereNull('deadline_date')
+                    ->orWhere('deadline_date', '>=', Carbon::today());
+            });
+        }
 
         if ($cat = $request->query('category')) {
             if ($cat !== 'all') {

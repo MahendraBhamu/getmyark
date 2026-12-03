@@ -62,7 +62,7 @@ export default function EligibilityCheckerModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-ink/45 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/45 flex items-center justify-center p-3 sm:p-4">
       <div
         className="bg-surface rounded-[1.75rem] max-w-xl w-full flex flex-col border border-ink/10 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
