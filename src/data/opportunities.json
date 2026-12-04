@@ -8221,5 +8221,253 @@
     "submittedAt": "2026-11-26T11:02:38.944489+00:00",
     "linkStatus": "ok",
     "importedAt": "2026-12-02T22:47:46.720843+00:00"
+  },
+  {
+    "id": "scraped-dst-inspire-c8f3f42c",
+    "title": "From Classroom Ideas to Market-Ready Innovations: 62 Young Minds Felicitated at INSPIRE-MANAK’s 12th NLEPC",
+    "shortTitle": "From Classroom Ideas to Market-Ready",
+    "category": "tech_science",
+    "subCategory": "Scraped Circular",
+    "organizer": "Dept of Science & Technology",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 6 - 12",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from DST INSPIRE-MANAK",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: DST INSPIRE-MANAK",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://neindiabroadcast.com/2026/10/15/from-classroom-ideas-to-market-ready-innovations-62-young-minds-felicitated-at-inspire-manaks-12th-nlepc/",
+    "officialUrl": "https://neindiabroadcast.com/2026/10/15/from-classroom-ideas-to-market-ready-innovations-62-young-minds-felicitated-at-inspire-manaks-12th-nlepc/",
+    "syllabusUrl": "https://neindiabroadcast.com/2026/10/15/from-classroom-ideas-to-market-ready-innovations-62-young-minds-felicitated-at-inspire-manaks-12th-nlepc/",
+    "featured": false,
+    "tags": [
+      "DST INSPIRE-MANAK",
+      "Scraped",
+      "Imported from scan"
+    ],
+    "isVerified": true,
+    "sourceHub": "dst-inspire",
+    "confidenceScore": 86,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 6 - 12",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-04T01:25:58.390830+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-04T02:06:54.898432+00:00"
+  },
+  {
+    "id": "scraped-cbse-academic-164988c6",
+    "title": "Participation of Students in Online Thirukkural Quiz under Kashi Tamil Sangamam 5.0 - reg.",
+    "shortTitle": "Participation of Students in Online Thirukkural",
+    "category": "creative_writing",
+    "subCategory": "Scraped Circular",
+    "organizer": "CBSE",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 6 - 12 (Verify Circular)",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from CBSE Academic Circulars",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: CBSE Academic Circulars",
+    "deadline": "14 January 2027",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://cbseacademic.nic.in/web_material/Circulars/2026/86_Circular_2026.pdf",
+    "officialUrl": "https://cbseacademic.nic.in/web_material/Circulars/2026/86_Circular_2026.pdf",
+    "syllabusUrl": "https://cbseacademic.nic.in/web_material/Circulars/2026/86_Circular_2026.pdf",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "CBSE Academic Circulars",
+      "Scraped"
+    ],
+    "isVerified": true,
+    "sourceHub": "cbse-academic",
+    "confidenceScore": 88,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Deadline 14 January 2027",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-04T01:13:30.367589+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-04T02:06:54.898507+00:00"
+  },
+  {
+    "id": "scraped-ncert-main-a2e2ffcc",
+    "title": "Scheme and General Guidelines of National Online Yoga Quiz Competition",
+    "shortTitle": "Scheme and General Guidelines of National",
+    "category": "creative_writing",
+    "subCategory": "Scraped Circular",
+    "organizer": "NCERT, Govt of India",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 6 - 12",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from NCERT Announcements",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: NCERT Announcements",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://ncert.nic.in/pdf/announcement/YogaCompetition_scheme_guidelines.pdf",
+    "officialUrl": "https://ncert.nic.in/pdf/announcement/YogaCompetition_scheme_guidelines.pdf",
+    "syllabusUrl": "https://ncert.nic.in/pdf/announcement/YogaCompetition_scheme_guidelines.pdf",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "NCERT Announcements",
+      "Scraped"
+    ],
+    "isVerified": true,
+    "sourceHub": "ncert-main",
+    "confidenceScore": 86,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 6 - 12",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-04T01:14:23.542273+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-04T02:06:54.898521+00:00"
+  },
+  {
+    "id": "scraped-meghalaya-edu-1e01f691",
+    "title": "State Sponsored Scholarship Schemes for Meghalaya (Academic Year 2026-27)",
+    "shortTitle": "State Sponsored Scholarship Schemes for",
+    "category": "scholarships",
+    "subCategory": "Scraped Circular",
+    "organizer": "Govt of Meghalaya",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      11,
+      12
+    ],
+    "gradeRange": "Classes 11-12",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Students must be permanent residents of the State of Meghalaya and pursuing studies from Class XI to Post-Graduation (scholarship-specific conditions apply).",
+      "Free Studentship Scholarship (ST/SC) applies to students whose parents' income exceeds ₹2.50 lakhs p.a.; Book Grant (ST) requires 60% or above in the previous year examination and excludes Vocational, Engineering, Medical and Paramedical courses.",
+      "Merit Scholarship requires very high marks in Class X, XII (MBOSE, AIICSE, CBSE) and Degree Examination 2025; Post Graduate Research Scholarship requires 50% or above at Master's level for M.Phil/Ph.D research."
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: Meghalaya Education",
+    "deadline": "08 January 2027",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Apply online through the Meghalaya scholarship portal using the relevant scheme link (Fresh and/or Renewal as applicable).",
+      "Provide a functional personal email address and register with the 'Sandes' mobile app using the same phone number for notifications.",
+      "Upload all required documents clearly in the correct fields, verify the application details for errors, and submit online by 8 January 2027 (no hard copy required)."
+    ],
+    "howToApply": "Visit official link: https://megeducation.gov.in/dhte/notices_and_circulars/2026/ADVT%20State%20Merit,%20Book%20Grant,%20Free%20studentship,%20PG.,%20Border%202026-27.pdf",
+    "officialUrl": "https://megeducation.gov.in/dhte/notices_and_circulars/2026/ADVT%20State%20Merit,%20Book%20Grant,%20Free%20studentship,%20PG.,%20Border%202026-27.pdf",
+    "syllabusUrl": "https://megeducation.gov.in/dhte/notices_and_circulars/2026/ADVT%20State%20Merit,%20Book%20Grant,%20Free%20studentship,%20PG.,%20Border%202026-27.pdf",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Meghalaya Education",
+      "Scraped"
+    ],
+    "isVerified": true,
+    "sourceHub": "meghalaya-edu",
+    "confidenceScore": 100,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 11",
+      "Deadline 8 January 2027",
+      "Official page opened",
+      "AI verified (Gemini)"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-04T01:21:13.464717+00:00",
+    "linkStatus": "ok",
+    "aiVerified": true,
+    "importedAt": "2026-12-04T02:06:54.898543+00:00"
   }
 ]
