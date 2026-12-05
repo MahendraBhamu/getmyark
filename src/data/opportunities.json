@@ -8469,5 +8469,64 @@
     "linkStatus": "ok",
     "aiVerified": true,
     "importedAt": "2026-12-04T02:06:54.898543+00:00"
+  },
+  {
+    "id": "scraped-cbse-academic-8e443b8e",
+    "title": "Spreading Design Awareness among Students (Classes IXâXII) through National Design Contest â Collaboration with Footwear Design & Development Institute (FDD",
+    "shortTitle": "Spreading Design Awareness among Students",
+    "category": "creative_writing",
+    "subCategory": "Scraped Circular",
+    "organizer": "CBSE",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 9 - 12",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from CBSE Academic Circulars",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: CBSE Academic Circulars",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://cbseacademic.nic.in/web_material/Notifications/2025/101_Notification_2025.pdf",
+    "officialUrl": "https://cbseacademic.nic.in/web_material/Notifications/2025/101_Notification_2025.pdf",
+    "syllabusUrl": "https://cbseacademic.nic.in/web_material/Notifications/2025/101_Notification_2025.pdf",
+    "featured": false,
+    "tags": [
+      "CBSE Academic Circulars",
+      "Scraped",
+      "Imported from scan"
+    ],
+    "isVerified": true,
+    "sourceHub": "cbse-academic",
+    "confidenceScore": 86,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 9 - 12",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-05T07:55:46.566988+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-05T08:58:46.165402+00:00"
   }
 ]
