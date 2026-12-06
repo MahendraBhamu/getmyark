@@ -8528,5 +8528,182 @@
     "submittedAt": "2026-12-05T07:55:46.566988+00:00",
     "linkStatus": "ok",
     "importedAt": "2026-12-05T08:58:46.165402+00:00"
+  },
+  {
+    "id": "scraped-cbse-academic-b171f1cb",
+    "title": "Drawing and Painting Competition for Students of Classes 6 to 8 on Maha Kumbh Mela 2025",
+    "shortTitle": "Drawing and Painting Competition for Students",
+    "category": "creative_writing",
+    "subCategory": "Scraped Circular",
+    "organizer": "CBSE",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      6,
+      7,
+      8
+    ],
+    "gradeRange": "Class 6 - 8",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from CBSE Academic Circulars",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "Free",
+    "feeAmount": 0,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: CBSE Academic Circulars",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://cbseacademic.nic.in/web_material/Circulars/2025/05_Circular_2025.pdf",
+    "officialUrl": "https://cbseacademic.nic.in/web_material/Circulars/2025/05_Circular_2025.pdf",
+    "syllabusUrl": "https://cbseacademic.nic.in/web_material/Circulars/2025/05_Circular_2025.pdf",
+    "featured": false,
+    "tags": [
+      "Scraped",
+      "CBSE Academic Circulars",
+      "Imported from scan"
+    ],
+    "isVerified": true,
+    "sourceHub": "cbse-academic",
+    "confidenceScore": 94,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 6 - 8",
+      "Free entry",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-06T07:41:34.445259+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-06T08:44:11.205328+00:00"
+  },
+  {
+    "id": "scraped-cbse-academic-a19a78ec",
+    "title": "Central Board of Secondary Education and Central Vigilance Commission (CBSE-CVC) Poster Making Competition - reg.",
+    "shortTitle": "Central Board of Secondary Education and",
+    "category": "creative_writing",
+    "subCategory": "Scraped Circular",
+    "organizer": "CBSE",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 8 - 12",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from CBSE Academic Circulars",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: CBSE Academic Circulars",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://cbseacademic.nic.in/web_material/Circulars/2026/62_Circular_2026.pdf",
+    "officialUrl": "https://cbseacademic.nic.in/web_material/Circulars/2026/62_Circular_2026.pdf",
+    "syllabusUrl": "https://cbseacademic.nic.in/web_material/Circulars/2026/62_Circular_2026.pdf",
+    "featured": false,
+    "tags": [
+      "Scraped",
+      "CBSE Academic Circulars",
+      "Imported from scan"
+    ],
+    "isVerified": true,
+    "sourceHub": "cbse-academic",
+    "confidenceScore": 86,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 8 - 12",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-06T07:41:30.379556+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-06T08:44:11.205377+00:00"
+  },
+  {
+    "id": "scraped-cbse-academic-f7ed6ea8",
+    "title": "CBSE Storytelling Competition â 2025-26 à¤¸à¥à¤¬à¥à¤à¤¸à¤ à¤à¤¹à¤¾à¤¨à¥-à¤µà¤¾à¤à¤¨ à¤ªà¥à¤°à¤¤à¤¿à¤¯à¥à¤à¤¿à¤¤à¤¾ â 2025-26",
+    "shortTitle": "CBSE Storytelling Competition â 2025-26",
+    "category": "creative_writing",
+    "subCategory": "Scraped Circular",
+    "organizer": "CBSE",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      3,
+      4,
+      5
+    ],
+    "gradeRange": "Class 3 - 5",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from CBSE Academic Circulars",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: CBSE Academic Circulars",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://cbseacademic.nic.in/web_material/Circulars/2025/80_Circular_2025.pdf",
+    "officialUrl": "https://cbseacademic.nic.in/web_material/Circulars/2025/80_Circular_2025.pdf",
+    "syllabusUrl": "https://cbseacademic.nic.in/web_material/Circulars/2025/80_Circular_2025.pdf",
+    "featured": false,
+    "tags": [
+      "Scraped",
+      "CBSE Academic Circulars",
+      "Imported from scan"
+    ],
+    "isVerified": true,
+    "sourceHub": "cbse-academic",
+    "confidenceScore": 86,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 3 - 5",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-06T07:41:33.285206+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-06T08:44:11.205388+00:00"
   }
 ]
