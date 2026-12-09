@@ -8705,5 +8705,66 @@
     "submittedAt": "2026-12-06T07:41:33.285206+00:00",
     "linkStatus": "ok",
     "importedAt": "2026-12-06T08:44:11.205388+00:00"
+  },
+  {
+    "id": "scraped-nffty-f38eef08",
+    "title": "Educators Submitting Films Attending NFFTY 48 Hour Film Off About Our Program Leadership NFFTY News & Press Releases Contact Support Us Donate Now Volunteer Sho",
+    "shortTitle": "Educators Submitting Films Attending NFFTY 48",
+    "category": "film_auditions",
+    "subCategory": "Scraped Circular",
+    "organizer": "NFFTY",
+    "organizerType": "International",
+    "eligibleGrades": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 6 - 12 (Verify Circular)",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from NFFTY Youth Film",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: NFFTY Youth Film",
+    "deadline": "11 December 2026",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://www.nffty.org/educators",
+    "officialUrl": "https://www.nffty.org/educators",
+    "syllabusUrl": "https://www.nffty.org/educators",
+    "featured": false,
+    "tags": [
+      "NFFTY Youth Film",
+      "Imported from scan",
+      "Scraped"
+    ],
+    "isVerified": true,
+    "sourceHub": "nffty",
+    "confidenceScore": 70,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Deadline 11 December 2026"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-09T11:40:53.315870+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-09T12:50:19.017944+00:00"
   }
 ]
