@@ -8766,5 +8766,63 @@
     "submittedAt": "2026-12-09T11:40:53.315870+00:00",
     "linkStatus": "ok",
     "importedAt": "2026-12-09T12:50:19.017944+00:00"
+  },
+  {
+    "id": "scraped-mygov-home-5213c0ae",
+    "title": "SCIENCE NEXT Kal Ke Sapne Aaj Ki Khoj Poster Competition",
+    "shortTitle": "SCIENCE NEXT Kal Ke Sapne Aaj Ki Khoj Poster",
+    "category": "creative_writing",
+    "subCategory": "Scraped Circular",
+    "organizer": "MyGov",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      6,
+      7,
+      8
+    ],
+    "gradeRange": "Class 6 - 8",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from MyGov Contests",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: MyGov Contests",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://www.mygov.in/task/science-next-kal-ke-sapne-aaj-ki-khoj-poster-competition",
+    "officialUrl": "https://www.mygov.in/task/science-next-kal-ke-sapne-aaj-ki-khoj-poster-competition",
+    "syllabusUrl": "https://www.mygov.in/task/science-next-kal-ke-sapne-aaj-ki-khoj-poster-competition",
+    "featured": false,
+    "tags": [
+      "MyGov Contests",
+      "Scraped",
+      "Imported from scan"
+    ],
+    "isVerified": true,
+    "sourceHub": "mygov-home",
+    "confidenceScore": 86,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Class 6 - 8",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-15T20:20:37.667139+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-15T21:05:58.559747+00:00"
   }
 ]
