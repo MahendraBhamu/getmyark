@@ -8824,5 +8824,189 @@
     "submittedAt": "2026-12-15T20:20:37.667139+00:00",
     "linkStatus": "ok",
     "importedAt": "2026-12-15T21:05:58.559747+00:00"
+  },
+  {
+    "id": "scraped-nffty-7abf9e2c",
+    "title": "Home Festivals + Events Filmmaker Meetups Festival Archive Travel & Lodging Submit Submit to NFFTY 2027 Pitch Competition | Post Production Finishing Fund Submi",
+    "shortTitle": "Home Festivals + Events Filmmaker Meetups",
+    "category": "film_auditions",
+    "subCategory": "Scraped Circular",
+    "organizer": "NFFTY",
+    "organizerType": "International",
+    "eligibleGrades": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 6 - 12 (Verify Circular)",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from NFFTY Youth Film",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: NFFTY Youth Film",
+    "deadline": "11 December 2026",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://www.nffty.org/frequently-asked-questions",
+    "officialUrl": "https://www.nffty.org/frequently-asked-questions",
+    "syllabusUrl": "https://www.nffty.org/frequently-asked-questions",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "NFFTY Youth Film",
+      "Scraped"
+    ],
+    "isVerified": true,
+    "sourceHub": "nffty",
+    "confidenceScore": 88,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Specific title",
+      "Deadline 11 December 2026",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-18T05:41:22.488279+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-18T06:48:07.601729+00:00"
+  },
+  {
+    "id": "scraped-tata-building-d4cb7a5b",
+    "title": "Essay Competition",
+    "shortTitle": "Essay Competition",
+    "category": "creative_writing",
+    "subCategory": "Scraped Circular",
+    "organizer": "Tata Group",
+    "organizerType": "Private/Foundation",
+    "eligibleGrades": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 6 - 12",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from Tata Building India",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: Tata Building India",
+    "deadline": "Check Official Circular",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://www.tatabuildingindia.com/essay-competition",
+    "officialUrl": "https://www.tatabuildingindia.com/essay-competition",
+    "syllabusUrl": "https://www.tatabuildingindia.com/essay-competition",
+    "featured": false,
+    "tags": [
+      "Imported from scan",
+      "Tata Building India",
+      "Scraped"
+    ],
+    "isVerified": true,
+    "sourceHub": "tata-building",
+    "confidenceScore": 78,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "School or student context",
+      "Class 6 - 12",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-18T06:23:26.962828+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-18T06:48:07.602130+00:00"
+  },
+  {
+    "id": "scraped-mybharat-youth-69b825fc",
+    "title": "Jan 26 Mar 01 World Digital Detox Day – National Essay Writing Competition 2027 India",
+    "shortTitle": "Jan 26 Mar 01 World Digital Detox Day",
+    "category": "creative_writing",
+    "subCategory": "Scraped Circular",
+    "organizer": "Ministry of Youth Affairs & Sports",
+    "organizerType": "Government",
+    "eligibleGrades": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "gradeRange": "Class 6 - 12 (Verify Circular)",
+    "minAge": 10,
+    "maxAge": 18,
+    "eligibilitySummary": [
+      "Discovered from MY Bharat / Youth Affairs",
+      "Verify exact eligibility & dates in the official circular"
+    ],
+    "registrationMode": "Verify on Portal",
+    "format": "Online / School",
+    "location": "Pan-India / State",
+    "fee": "See official page",
+    "feeAmount": null,
+    "prize": "Official Certificate / Award (Verify Circular)",
+    "prizeSummary": "Source: MY Bharat / Youth Affairs",
+    "deadline": "1 March 2027",
+    "eventDate": "See circular",
+    "pipeline": [
+      "Step 1: Open official circular",
+      "Step 2: Register before cutoff"
+    ],
+    "howToApply": "Visit official link: https://mybharat.gov.in/vo/pages/event_detail?event_name=World-Digital-Detox-Day-National-Essay-Writing-Competition-2027&key=182242319182",
+    "officialUrl": "https://mybharat.gov.in/vo/pages/event_detail?event_name=World-Digital-Detox-Day-National-Essay-Writing-Competition-2027&key=182242319182",
+    "syllabusUrl": "https://mybharat.gov.in/vo/pages/event_detail?event_name=World-Digital-Detox-Day-National-Essay-Writing-Competition-2027&key=182242319182",
+    "featured": false,
+    "tags": [
+      "MY Bharat / Youth Affairs",
+      "Scraped",
+      "Imported from scan"
+    ],
+    "isVerified": true,
+    "sourceHub": "mybharat-youth",
+    "confidenceScore": 78,
+    "confidenceTier": "high",
+    "scanReasons": [
+      "Opportunity wording",
+      "Specific title",
+      "Deadline 1 March 2027",
+      "Official page opened"
+    ],
+    "fromScan": false,
+    "submittedAt": "2026-12-18T05:59:09.080542+00:00",
+    "linkStatus": "ok",
+    "importedAt": "2026-12-18T06:48:07.602146+00:00"
   }
 ]
