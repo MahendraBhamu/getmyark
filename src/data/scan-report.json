@@ -1,9 +1,9 @@
 {
   "latest": {
-    "id": "run-1798091117",
-    "startedAt": "2026-12-24T05:45:17.068932+00:00",
-    "completedAt": "2026-12-24T08:35:15.641924+00:00",
-    "durationSec": 10198,
+    "id": "run-1798176962",
+    "startedAt": "2026-12-25T05:36:02.838301+00:00",
+    "completedAt": "2026-12-25T08:27:25.712489+00:00",
+    "durationSec": 10282,
     "status": "success",
     "trigger": "Nationwide discovery scan",
     "sourcesChecked": 116,
@@ -11,81 +11,81 @@
     "updatedCount": 24,
     "brokenLinksCount": 15,
     "logs": [
-      "[05:45:17 UTC] Full discovery across 116 hubs (central 29, state 48, arts 22, debate/tech 17); Playwright=on; deep=True",
+      "[05:36:02 UTC] Full discovery across 116 hubs (central 29, state 48, arts 22, debate/tech 17); Playwright=on; deep=True",
+      "[OK] CBSE Academic Circulars -> 293 links (+5 sub), 85 new",
       "[OK] IAPT Science Olympiads -> 69 links (+0 sub), 14 new",
-      "[WARN] CBSE Main Portal (https://www.cbse.gov.in/) -> RuntimeError: Failed to fetch https://www.cbse.gov.in/",
       "[WARN] Ministry of Education (https://www.education.gov.in/) -> RuntimeError: Failed to fetch https://www.education.gov.in/",
-      "[OK] CBSE Academic Circulars -> 292 links (+5 sub), 85 new",
+      "[WARN] CBSE Main Portal (https://www.cbse.gov.in/) -> RuntimeError: Failed to fetch https://www.cbse.gov.in/",
       "[WARN] Samagra Shiksha (https://samagra.education.gov.in/) -> RuntimeError: Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://samagra.education.gov.in/\nCall log:\n  - navigating to \"https://samagra.education.gov.in/\", waiting until \"domcontentloaded\"\n",
       "[OK] ISRO Student Programs -> 293 links (+15 sub), 24 new",
       "[OK] CIET-NCERT Digital Contests -> 102 links (+1 sub), 2 new",
-      "[OK] CCRT Ministry of Culture -> 39 links (+9 sub), 15 new",
       "[OK] Atal Innovation Mission (ATL) -> 128 links (+12 sub), 41 new",
       "[OK] Kendriya Vidyalaya Sangathan -> 214 links (+0 sub), 1 new",
+      "[OK] CCRT Ministry of Culture -> 39 links (+10 sub), 14 new",
       "[WARN] Bal Shree / NCERT Talent (https://ncert.nic.in/balshree.php) -> RuntimeError: Failed to fetch https://ncert.nic.in/balshree.php",
       "[OK] Maharashtra SCERT -> 142 links (+1 sub), 0 new",
       "[OK] MTA(I) Math Olympiad -> 69 links (+7 sub), 16 new",
       "[OK] NCERT Announcements -> 1054 links (+17 sub), 94 new",
-      "[WARN] NIOS (https://www.nios.ac.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://www.nios.ac.in/\", waiting until \"domcontentloaded\"\n",
-      "[OK] Gujarat Secondary Education -> 18 links (+0 sub), 1 new",
       "[WARN] Navodaya Vidyalaya (https://navodaya.gov.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://navodaya.gov.in/\", waiting until \"domcontentloaded\"\n",
+      "[OK] Gujarat Secondary Education -> 18 links (+0 sub), 1 new",
+      "[WARN] NIOS (https://www.nios.ac.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://www.nios.ac.in/\", waiting until \"domcontentloaded\"\n",
       "[WARN] Karnataka School Education (https://schooleducation.kar.nic.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://schooleducation.kar.nic.in/\", waiting until \"domcontentloaded\"\n",
       "[WARN] UP Basic Education (https://basiceducation.up.gov.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://basiceducation.up.gov.in/\", waiting until \"domcontentloaded\"\n",
-      "[OK] Kerala General Education -> 114 links (+4 sub), 3 new",
-      "[OK] Delhi Directorate of Education -> 67 links (+14 sub), 12 new",
       "[WARN] West Bengal School Education (https://banglarshiksha.wb.gov.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://banglarshiksha.wb.gov.in/\", waiting until \"domcontentloaded\"\n",
+      "[OK] Kerala General Education -> 114 links (+4 sub), 3 new",
+      "[OK] Delhi Directorate of Education -> 67 links (+14 sub), 13 new",
       "[OK] Tamil Nadu Schools -> 0 links (+0 sub), 0 new",
-      "[OK] TN Directorate of Govt Exams -> 55 links (+0 sub), 4 new",
       "[OK] HBCSE-TIFR Olympiads -> 47 links (+13 sub), 167 new",
-      "[WARN] Rajasthan SJE (https://sje.rajasthan.gov.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://sje.rajasthan.gov.in/\", waiting until \"domcontentloaded\"\n",
+      "[OK] TN Directorate of Govt Exams -> 55 links (+0 sub), 4 new",
       "[OK] Assam Higher/School Ed -> 87 links (+10 sub), 5 new",
-      "[OK] Manipur Education -> 54 links (+9 sub), 3 new",
-      "[WARN] Rajasthan Education (https://education.rajasthan.gov.in/) -> RuntimeError: TimeoutError: ",
-      "[WARN] Goa Education (https://www.education.goa.gov.in/) -> RuntimeError: Failed to fetch https://www.education.goa.gov.in/",
-      "[WARN] MP School Education (https://educationportal.mp.gov.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://educationportal.mp.gov.in/\", waiting until \"domcontentloaded\"\n",
+      "[WARN] Rajasthan SJE (https://sje.rajasthan.gov.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://sje.rajasthan.gov.in/\", waiting until \"domcontentloaded\"\n",
+      "[WARN] Rajasthan Education (https://education.rajasthan.gov.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://education.rajasthan.gov.in/\", waiting until \"domcontentloaded\"\n",
       "[OK] Punjab School Education -> 1213 links (+2 sub), 201 new",
+      "[WARN] Goa Education (https://www.education.goa.gov.in/) -> RuntimeError: Failed to fetch https://www.education.goa.gov.in/",
       "[WARN] Mizoram School Education (https://schooleducation.mizoram.gov.in/) -> RuntimeError: Failed to fetch https://schooleducation.mizoram.gov.in/",
       "[OK] Meghalaya Education -> 122 links (+19 sub), 79 new",
-      "[OK] Puducherry Education -> 184 links (+13 sub), 107 new",
       "[OK] Nagaland School Education -> 42 links (+11 sub), 5 new",
+      "[WARN] MP School Education (https://educationportal.mp.gov.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://educationportal.mp.gov.in/\", waiting until \"domcontentloaded\"\n",
+      "[OK] Puducherry Education -> 184 links (+13 sub), 107 new",
       "[WARN] Ladakh Education (https://ladakh.nic.in/) -> RuntimeError: Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://ladakh.nic.in/\nCall log:\n  - navigating to \"https://ladakh.nic.in/\", waiting until \"domcontentloaded\"\n",
-      "[WARN] Children's Film Society India (https://www.cfsindia.org/) -> RuntimeError: Error: Page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://www.cfsindia.org/\nCall log:\n  - navigating to \"https://www.cfsindia.org/\", waiting until \"domcontentloaded\"\n",
-      "[WARN] National Film Archive / Festival (https://www.nfaipune.gov.in/) -> RuntimeError: Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.nfaipune.gov.in/\nCall log:\n  - navigating to \"https://www.nfaipune.gov.in/\", waiting until \"domcontentloaded\"\n",
-      "[WARN] SCIFF / School Cinema (https://www.schoolcinema.net/) -> RuntimeError: Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.schoolcinema.net/\nCall log:\n  - navigating to \"https://www.schoolcinema.net/\", waiting until \"domcontentloaded\"\n",
-      "[OK] NFFTY Youth Film -> 57 links (+4 sub), 20 new",
-      "[OK] Sangeet Natak Akademi -> 120 links (+8 sub), 111 new",
       "[OK] Sikkim Education -> 140 links (+28 sub), 5 new",
       "[WARN] J&K Scholarships (https://jk.gov.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://jk.gov.in/\", waiting until \"domcontentloaded\"\n",
+      "[WARN] Children's Film Society India (https://www.cfsindia.org/) -> RuntimeError: Error: Page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://www.cfsindia.org/\nCall log:\n  - navigating to \"https://www.cfsindia.org/\", waiting until \"domcontentloaded\"\n",
+      "[WARN] National Film Archive / Festival (https://www.nfaipune.gov.in/) -> RuntimeError: Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.nfaipune.gov.in/\nCall log:\n  - navigating to \"https://www.nfaipune.gov.in/\", waiting until \"domcontentloaded\"\n",
+      "[OK] NFFTY Youth Film -> 57 links (+4 sub), 20 new",
+      "[WARN] Manipur Education (https://manipureducation.gov.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://manipureducation.gov.in/\", waiting until \"domcontentloaded\"\n",
+      "[WARN] SCIFF / School Cinema (https://www.schoolcinema.net/) -> RuntimeError: Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.schoolcinema.net/\nCall log:\n  - navigating to \"https://www.schoolcinema.net/\", waiting until \"domcontentloaded\"\n",
+      "[OK] Sangeet Natak Akademi -> 120 links (+8 sub), 111 new",
       "[WARN] Tripura Education (https://schooleducation.tripura.gov.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://schooleducation.tripura.gov.in/\", waiting until \"domcontentloaded\"\n",
       "[OK] SPIC MACAY -> 69 links (+2 sub), 6 new",
       "[WARN] Arunachal Education (https://education.arunachal.gov.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://education.arunachal.gov.in/\", waiting until \"domcontentloaded\"\n",
       "[OK] Alliance Française India -> 6 links (+0 sub), 0 new",
       "[WARN] NCERT Arts Education (https://ncert.nic.in/departments/nie/deaa/index.php) -> RuntimeError: Failed to fetch https://ncert.nic.in/departments/nie/deaa/index.php",
-      "[OK] Sahitya Akademi -> 57 links (+10 sub), 24 new",
-      "[OK] Oxford Schools Debating -> 38 links (+22 sub), 18 new",
+      "[WARN] Films Division India (https://filmsdivision.org/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://filmsdivision.org/\", waiting until \"domcontentloaded\"\n",
+      "[OK] Prasar Bharati / DD -> 132 links (+12 sub), 49 new",
       "[OK] Silverzone Olympiads -> 0 links (+0 sub), 0 new",
+      "[OK] Oxford Schools Debating -> 38 links (+22 sub), 18 new",
       "[OK] Unified Council -> 94 links (+8 sub), 7 new",
       "[OK] IRIS National Fair -> 40 links (+0 sub), 0 new",
-      "[WARN] Films Division India (https://filmsdivision.org/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://filmsdivision.org/\", waiting until \"domcontentloaded\"\n",
-      "[OK] GENIUS Olympiad -> 54 links (+9 sub), 43 new",
-      "[OK] Prasar Bharati / DD -> 132 links (+12 sub), 49 new",
       "[WARN] Ministry of Culture Schemes (https://www.indiaculture.gov.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://www.indiaculture.gov.in/\", waiting until \"domcontentloaded\"\n",
-      "[OK] Lalit Kala Akademi -> 249 links (+31 sub), 35 new",
       "[WARN] National Youth Festival (https://yas.nic.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://yas.nic.in/\", waiting until \"domcontentloaded\"\n",
-      "[OK] MyGov Innovate India -> 49 links (+0 sub), 2 new",
-      "[OK] MyGov Quiz Portal -> 95 links (+9 sub), 6 new",
+      "[OK] GENIUS Olympiad -> 54 links (+9 sub), 43 new",
+      "[OK] Lalit Kala Akademi -> 249 links (+31 sub), 35 new",
+      "[OK] Sahitya Akademi -> 57 links (+8 sub), 24 new",
+      "[OK] MyGov Innovate India -> 54 links (+0 sub), 2 new",
+      "[OK] MyGov Quiz Portal -> 97 links (+9 sub), 6 new",
       "[OK] DIKSHA Contests -> 54 links (+4 sub), 10 new",
-      "[OK] MyGov Contests -> 297 links (+16 sub), 40 new",
+      "[OK] MyGov Contests -> 267 links (+16 sub), 33 new",
       "[OK] DST INSPIRE-MANAK -> 48 links (+2 sub), 9 new",
       "[OK] National Scholarship Portal -> 65 links (+16 sub), 22 new",
       "[OK] MY Bharat Events & Programs -> 0 links (+0 sub), 0 new",
-      "[OK] MY Bharat / Youth Affairs -> 94 links (+22 sub), 27 new",
-      "[OK] MY Bharat Quiz & Challenges -> 3 links (+0 sub), 0 new",
+      "[OK] MY Bharat Quiz & Challenges -> 17 links (+1 sub), 13 new",
+      "[OK] MY Bharat / Youth Affairs -> 94 links (+22 sub), 25 new",
       "[WARN] Smart India Hackathon (SIH) (https://www.sih.gov.in/) -> RuntimeError: Failed to fetch https://www.sih.gov.in/",
       "[WARN] MoE Innovation Cell (MIC) (https://mic.gov.in/) -> RuntimeError: Failed to fetch https://mic.gov.in/",
       "[OK] Startup India Challenges -> 87 links (+10 sub), 14 new",
+      "[OK] MY Bharat Mega Events -> 59 links (+16 sub), 0 new",
       "[OK] MahaDBT (Maharashtra) -> 86 links (+16 sub), 38 new",
-      "[OK] MY Bharat Mega Events -> 59 links (+13 sub), 0 new",
       "[WARN] SSP (Karnataka) (https://ssp.postmatric.karnataka.gov.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://ssp.postmatric.karnataka.gov.in/\", waiting until \"domcontentloaded\"\n",
       "[WARN] UP Scholarship Portal (https://scholarship.up.gov.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://scholarship.up.gov.in/\", waiting until \"domcontentloaded\"\n",
       "[WARN] WB Oasis (https://oasis.gov.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://oasis.gov.in/\", waiting until \"domcontentloaded\"\n",
@@ -96,10 +96,10 @@
       "[OK] Maharashtra State Innovation Society -> 34 links (+2 sub), 1 new",
       "[WARN] MP Scholarship Portal (https://scholarshipportal.mp.nic.in/) -> RuntimeError: Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://scholarshipportal.mp.nic.in/\nCall log:\n  - navigating to \"https://scholarshipportal.mp.nic.in/\", waiting until \"domcontentloaded\"\n",
       "[OK] Odisha State Scholarship -> 27 links (+3 sub), 9 new",
-      "[OK] Kerala e-Grantz -> 60 links (+9 sub), 8 new",
+      "[OK] Kerala Startup Mission -> 101 links (+20 sub), 7 new",
       "[WARN] Telangana ePASS (https://telanganaepass.cgg.gov.in/) -> RuntimeError: Failed to fetch https://telanganaepass.cgg.gov.in/",
       "[WARN] AP Jnanabhumi (https://jnanabhumi.ap.gov.in/) -> RuntimeError: Failed to fetch https://jnanabhumi.ap.gov.in/",
-      "[OK] Kerala Startup Mission -> 101 links (+20 sub), 7 new",
+      "[OK] Kerala e-Grantz -> 60 links (+9 sub), 8 new",
       "[WARN] Har-Chhatravritti (https://harchhatravritti.highereduhry.ac.in/) -> RuntimeError: Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://harchhatravritti.highereduhry.ac.in/\nCall log:\n  - navigating to \"https://harchhatravritti.highereduhry.ac.in/\", waiting until \"domcontentloaded\"\n",
       "[WARN] Delhi e-District (https://edistrict.delhigovt.nic.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://edistrict.delhigovt.nic.in/\", waiting until \"domcontentloaded\"\n",
       "[WARN] e-Kalyan Jharkhand (https://ekalyan.cgg.gov.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://ekalyan.cgg.gov.in/\", waiting until \"domcontentloaded\"\n",
@@ -109,27 +109,27 @@
       "[WARN] Chhattisgarh Scholarships (https://ekyc.cg.nic.in/) -> RuntimeError: Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://ekyc.cg.nic.in/\nCall log:\n  - navigating to \"https://ekyc.cg.nic.in/\", waiting until \"domcontentloaded\"\n",
       "[WARN] Himachal Scholarships (https://hpepass.cgg.gov.in/) -> RuntimeError: TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://hpepass.cgg.gov.in/\", waiting until \"domcontentloaded\"\n",
       "[OK] Dance World Cup India -> 29 links (+0 sub), 1 new",
+      "[OK] World of Dance India -> 16 links (+4 sub), 7 new",
       "[OK] Hip Hop International India -> 46 links (+0 sub), 3 new",
-      "[OK] World of Dance India -> 16 links (+4 sub), 6 new",
       "[OK] Trinity College London India -> 143 links (+27 sub), 80 new",
       "[WARN] Kala Utsav (https://kalautsav.education.gov.in/) -> RuntimeError: Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://kalautsav.education.gov.in/\nCall log:\n  - navigating to \"https://kalautsav.education.gov.in/\", waiting until \"domcontentloaded\"\n",
       "[WARN] British Council India Creative (https://www.britishcouncil.in/) -> RuntimeError: Error: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.britishcouncil.in/\nCall log:\n  - navigating to \"https://www.britishcouncil.in/\", waiting until \"domcontentloaded\"\n",
-      "[OK] ABRSM Graded Exams -> 313 links (+26 sub), 203 new",
       "[WARN] Goethe-Institut India (https://www.goethe.de/ins/in/en/index.html) -> RuntimeError: Failed to fetch https://www.goethe.de/ins/in/en/index.html",
+      "[OK] Harvard MUN India -> 25 links (+2 sub), 1 new",
       "[WARN] World Scholar's Cup (https://www.worldscholarscup.org/) -> RuntimeError: Failed to fetch https://www.worldscholarscup.org/",
       "[OK] Indian Debating League -> 20 links (+0 sub), 2 new",
-      "[OK] Harvard MUN India -> 21 links (+2 sub), 1 new",
+      "[OK] ABRSM Graded Exams -> 313 links (+26 sub), 203 new",
       "[OK] CREST Olympiads -> 280 links (+55 sub), 231 new",
       "[OK] Regeneron ISEF -> 139 links (+9 sub), 19 new",
       "[OK] Breakthrough Junior Challenge -> 26 links (+0 sub), 2 new",
-      "[WARN] Conrad Challenge (https://www.conradchallenge.org/) -> RuntimeError: Error: Page.goto: net::ERR_CONNECTION_RESET at https://www.conradchallenge.org/\nCall log:\n  - navigating to \"https://www.conradchallenge.org/\", waiting until \"domcontentloaded\"\n",
+      "[WARN] Conrad Challenge (https://www.conradchallenge.org/) -> RuntimeError: Error: Page.goto: net::ERR_CONNECTION_CLOSED at https://www.conradchallenge.org/\nCall log:\n  - navigating to \"https://www.conradchallenge.org/\", waiting until \"domcontentloaded\"\n",
       "[OK] Tata Building India -> 29 links (+1 sub), 0 new",
       "[WARN] Doodle for Google India (https://doodles.google/doodle-for-google/) -> RuntimeError: Failed to fetch https://doodles.google/doodle-for-google/",
       "[OK] Reliance Foundation Scholarships -> 10 links (+2 sub), 2 new",
       "[OK] Vidyasaarathi -> 27 links (+0 sub), 7 new",
       "[OK] SOF Olympiads -> 382 links (+7 sub), 46 new",
       "[GEMINI] Model=gemini-2.5-flash checked=40 verified=0 rejected=0",
-      "[ENRICH] Read 2007 new + 3140 cached -> 100 balanced listings (94 high). Mix: {'film_auditions': 12, 'dance_arts': 11, 'music_theatre': 12, 'debate_mun': 14, 'foreign_exchanges': 5, 'tech_science': 16, 'olympiads': 14, 'creative_writing': 12, 'scholarships': 4}",
+      "[ENRICH] Read 2009 new + 3162 cached -> 100 balanced listings (94 high). Mix: {'film_auditions': 12, 'dance_arts': 11, 'music_theatre': 12, 'debate_mun': 14, 'foreign_exchanges': 5, 'tech_science': 16, 'olympiads': 14, 'creative_writing': 12, 'scholarships': 4}",
       "[CATALOG] Re-checking 140 curated official links...",
       "[CATALOG] 125 live links."
     ],
@@ -278,32 +278,20 @@
       {
         "type": "updated",
         "source": "Catalog link check",
-        "title": "IOQM - Indian Olympiad Qualifier in Mathematics (PRMO Stage 1)",
-        "detail": "Official page states deadline 1 April 2025. Catalog says August 12, 2026."
-      },
-      {
-        "type": "updated",
-        "source": "Catalog link check",
         "title": "NSEP - National Standard Examination in Physics (Stage 1)",
         "detail": "Official page states deadline 16 September 2026. Catalog says September 14, 2026."
       },
       {
         "type": "updated",
         "source": "Catalog link check",
-        "title": "RMO - Regional Mathematical Olympiad (Stage 2)",
-        "detail": "Official page states deadline 12 January 2024. Catalog says Qualified automatically via IOQM."
+        "title": "IOQM - Indian Olympiad Qualifier in Mathematics (PRMO Stage 1)",
+        "detail": "Official page states deadline 1 April 2025. Catalog says August 12, 2026."
       },
       {
         "type": "updated",
         "source": "Catalog link check",
         "title": "NSEC - National Standard Examination in Chemistry (Stage 1)",
         "detail": "Official page states deadline 16 September 2026. Catalog says September 14, 2026."
-      },
-      {
-        "type": "updated",
-        "source": "Catalog link check",
-        "title": "Harvard US-India MUN (HMUN India) - Model United Nations",
-        "detail": "Official page states deadline 15 February 2027. Catalog says May 31, 2026."
       },
       {
         "type": "updated",
@@ -320,20 +308,32 @@
       {
         "type": "updated",
         "source": "Catalog link check",
+        "title": "RMO - Regional Mathematical Olympiad (Stage 2)",
+        "detail": "Official page states deadline 12 January 2024. Catalog says Qualified automatically via IOQM."
+      },
+      {
+        "type": "updated",
+        "source": "Catalog link check",
+        "title": "Harvard US-India MUN (HMUN India) - Model United Nations",
+        "detail": "Official page states deadline 15 February 2027. Catalog says May 31, 2026."
+      },
+      {
+        "type": "updated",
+        "source": "Catalog link check",
         "title": "School Innovation Marathon (formerly ATL Marathon) 2026–27",
         "detail": "Official page states deadline 15 December 2024. Catalog says 2026–27 dates not announced yet."
       },
       {
         "type": "broken",
         "source": "Catalog link check",
-        "title": "International Competition for Young Debaters (ICYD) & Oxford/Cambridge Schools",
-        "detail": "Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://oxfordschools.oxford-union.org/\nCall log:\n  - navigating to \"https://oxfordschools.oxford-union.org/\", waiting until \"domcontentloaded\"\n"
+        "title": "Conrad Challenge (Global High School Tech & Entrepreneurship)",
+        "detail": "Error: Page.goto: net::ERR_CONNECTION_CLOSED at https://www.conradchallenge.org/\nCall log:\n  - navigating to \"https://www.conradchallenge.org/\", waiting until \"domcontentloaded\"\n"
       },
       {
         "type": "broken",
         "source": "Catalog link check",
-        "title": "Conrad Challenge (Global High School Tech & Entrepreneurship)",
-        "detail": "Error: Page.goto: net::ERR_CONNECTION_CLOSED at https://www.conradchallenge.org/\nCall log:\n  - navigating to \"https://www.conradchallenge.org/\", waiting until \"domcontentloaded\"\n"
+        "title": "International Competition for Young Debaters (ICYD) & Oxford/Cambridge Schools",
+        "detail": "Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://oxfordschools.oxford-union.org/\nCall log:\n  - navigating to \"https://oxfordschools.oxford-union.org/\", waiting until \"domcontentloaded\"\n"
       },
       {
         "type": "updated",
@@ -366,6 +366,12 @@
         "detail": "broken"
       },
       {
+        "type": "broken",
+        "source": "Catalog link check",
+        "title": "Fit India School Week & Fit India Quiz",
+        "detail": "Error: Page.goto: net::ERR_CONNECTION_REFUSED at https://fitindia.gov.in/\nCall log:\n  - navigating to \"https://fitindia.gov.in/\", waiting until \"domcontentloaded\"\n"
+      },
+      {
         "type": "updated",
         "source": "Catalog link check",
         "title": "NCERT National Yoga Olympiad",
@@ -376,12 +382,6 @@
         "source": "Catalog link check",
         "title": "All India Children’s Educational e-Content Competition (AICEeCC)",
         "detail": "TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://ciet.nic.in/\", waiting until \"domcontentloaded\"\n"
-      },
-      {
-        "type": "broken",
-        "source": "Catalog link check",
-        "title": "National School of Drama (NSD) Bal Sangam & Children’s Theatre Festival",
-        "detail": "TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://nsd.gov.in/\", waiting until \"domcontentloaded\"\n"
       }
     ],
     "queuedCount": 100
@@ -393,7 +393,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.hsfilmfest.com/",
-      "checkedAt": "2026-12-24T08:32:55.596762+00:00",
+      "checkedAt": "2026-12-25T08:25:11.289059+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -403,7 +403,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.abrsm.org/en-us",
-      "checkedAt": "2026-12-24T08:33:00.502812+00:00",
+      "checkedAt": "2026-12-25T08:25:18.321409+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -413,7 +413,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://schoolinnovationmarathon.org/lp",
-      "checkedAt": "2026-12-24T08:32:53.169926+00:00",
+      "checkedAt": "2026-12-25T08:25:05.685477+00:00",
       "scannedDeadline": "15 December 2024",
       "note": "Official page states deadline 15 December 2024. Catalog says 2026–27 dates not announced yet."
     },
@@ -423,7 +423,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://breakthroughjuniorchallenge.org/",
-      "checkedAt": "2026-12-24T08:32:52.974465+00:00",
+      "checkedAt": "2026-12-25T08:25:05.638832+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -433,7 +433,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.buddy4study.com/",
-      "checkedAt": "2026-12-24T08:33:47.352540+00:00",
+      "checkedAt": "2026-12-25T08:26:04.543455+00:00",
       "scannedDeadline": "31 December 2026",
       "note": "Official page states deadline 31 December 2026. Catalog says December 31, 2026."
     },
@@ -443,7 +443,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://ccrtindia.gov.in/",
-      "checkedAt": "2026-12-24T08:32:57.135867+00:00",
+      "checkedAt": "2026-12-25T08:25:15.037045+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -453,7 +453,7 @@
       "linkStatus": "unreachable",
       "httpStatus": 0,
       "finalUrl": "https://ciet.nic.in",
-      "checkedAt": "2026-12-24T08:32:55.550229+00:00",
+      "checkedAt": "2026-12-25T08:25:11.150598+00:00",
       "scannedDeadline": null,
       "note": "TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://ciet.nic.in/\", waiting until \"domcontentloaded\"\n"
     },
@@ -463,7 +463,7 @@
       "linkStatus": "unreachable",
       "httpStatus": 0,
       "finalUrl": "https://www.conradchallenge.org",
-      "checkedAt": "2026-12-24T08:32:53.250499+00:00",
+      "checkedAt": "2026-12-25T08:25:05.736015+00:00",
       "scannedDeadline": null,
       "note": "Error: Page.goto: net::ERR_CONNECTION_CLOSED at https://www.conradchallenge.org/\nCall log:\n  - navigating to \"https://www.conradchallenge.org/\", waiting until \"domcontentloaded\"\n"
     },
@@ -473,7 +473,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.crestolympiads.com/",
-      "checkedAt": "2026-12-24T08:32:51.623953+00:00",
+      "checkedAt": "2026-12-25T08:25:02.699345+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -483,7 +483,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://dwcworld.com/",
-      "checkedAt": "2026-12-24T08:32:58.649709+00:00",
+      "checkedAt": "2026-12-25T08:25:16.146763+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -493,7 +493,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://doodleforgoogle.doodles.google/",
-      "checkedAt": "2026-12-24T08:33:02.448788+00:00",
+      "checkedAt": "2026-12-25T08:25:20.568073+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -503,7 +503,7 @@
       "linkStatus": "broken",
       "httpStatus": 401,
       "finalUrl": "https://ekbharat.gov.in/",
-      "checkedAt": "2026-12-24T08:33:06.651241+00:00",
+      "checkedAt": "2026-12-25T08:25:25.059826+00:00",
       "scannedDeadline": null,
       "note": ""
     },
@@ -513,7 +513,7 @@
       "linkStatus": "unreachable",
       "httpStatus": 0,
       "finalUrl": "https://fitindia.gov.in",
-      "checkedAt": "2026-12-24T08:33:20.109879+00:00",
+      "checkedAt": "2026-12-25T08:25:35.154768+00:00",
       "scannedDeadline": null,
       "note": "Error: Page.goto: net::ERR_CONNECTION_REFUSED at https://fitindia.gov.in/\nCall log:\n  - navigating to \"https://fitindia.gov.in/\", waiting until \"domcontentloaded\"\n"
     },
@@ -523,7 +523,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://geniusolympiad.org/",
-      "checkedAt": "2026-12-24T08:32:53.449144+00:00",
+      "checkedAt": "2026-12-25T08:25:05.903177+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -533,7 +533,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.buddy4study.com/page/hdfc-bank-parivartans-ecss-programme",
-      "checkedAt": "2026-12-24T08:33:44.245612+00:00",
+      "checkedAt": "2026-12-25T08:25:59.813487+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -543,7 +543,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://hiphopinternational.com/",
-      "checkedAt": "2026-12-24T08:32:59.076274+00:00",
+      "checkedAt": "2026-12-25T08:25:16.848036+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -553,7 +553,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.hmunindia.org/",
-      "checkedAt": "2026-12-24T08:32:53.635139+00:00",
+      "checkedAt": "2026-12-25T08:25:06.097887+00:00",
       "scannedDeadline": "15 February 2027",
       "note": "Official page states deadline 15 February 2027. Catalog says May 31, 2026."
     },
@@ -563,7 +563,7 @@
       "linkStatus": "unreachable",
       "httpStatus": 0,
       "finalUrl": "https://cfsindia.org",
-      "checkedAt": "2026-12-24T08:32:56.087104+00:00",
+      "checkedAt": "2026-12-25T08:25:11.916290+00:00",
       "scannedDeadline": null,
       "note": "Error: Page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://cfsindia.org/\nCall log:\n  - navigating to \"https://cfsindia.org/\", waiting until \"domcontentloaded\"\n"
     },
@@ -573,7 +573,7 @@
       "linkStatus": "unreachable",
       "httpStatus": 0,
       "finalUrl": "https://oxfordschools.oxford-union.org",
-      "checkedAt": "2026-12-24T08:32:55.321748+00:00",
+      "checkedAt": "2026-12-25T08:25:10.826076+00:00",
       "scannedDeadline": null,
       "note": "Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://oxfordschools.oxford-union.org/\nCall log:\n  - navigating to \"https://oxfordschools.oxford-union.org/\", waiting until \"domcontentloaded\"\n"
     },
@@ -583,7 +583,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.imo-official.org/",
-      "checkedAt": "2026-12-24T08:32:35.307578+00:00",
+      "checkedAt": "2026-12-25T08:24:52.772619+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -593,7 +593,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.indiandebatingleague.com/",
-      "checkedAt": "2026-12-24T08:32:55.280415+00:00",
+      "checkedAt": "2026-12-25T08:25:10.798262+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -603,7 +603,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.indiantalent.org/",
-      "checkedAt": "2026-12-24T08:33:46.214628+00:00",
+      "checkedAt": "2026-12-25T08:26:03.261154+00:00",
       "scannedDeadline": "30 December 2026",
       "note": "Official page states deadline 30 December 2026. Catalog says December 15, 2026."
     },
@@ -613,7 +613,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://olympiads.hbcse.tifr.res.in/",
-      "checkedAt": "2026-12-24T08:32:42.735133+00:00",
+      "checkedAt": "2026-12-25T08:24:57.666961+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -623,7 +623,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://olympiads.hbcse.tifr.res.in/",
-      "checkedAt": "2026-12-24T08:32:33.841421+00:00",
+      "checkedAt": "2026-12-25T08:24:52.707358+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -633,7 +633,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://olympiads.hbcse.tifr.res.in/",
-      "checkedAt": "2026-12-24T08:32:46.084862+00:00",
+      "checkedAt": "2026-12-25T08:24:58.090605+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -643,7 +643,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.inspireawards-dst.gov.in/",
-      "checkedAt": "2026-12-24T08:32:31.930961+00:00",
+      "checkedAt": "2026-12-25T08:24:51.153990+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -653,7 +653,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://olympiads.hbcse.tifr.res.in/",
-      "checkedAt": "2026-12-24T08:32:48.282405+00:00",
+      "checkedAt": "2026-12-25T08:25:00.431046+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -663,7 +663,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.mtai.org.in/",
-      "checkedAt": "2026-12-24T08:32:31.932595+00:00",
+      "checkedAt": "2026-12-25T08:24:51.156665+00:00",
       "scannedDeadline": "1 April 2025",
       "note": "Official page states deadline 1 April 2025. Catalog says August 12, 2026."
     },
@@ -673,7 +673,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://iris.exstemplar.com/",
-      "checkedAt": "2026-12-24T08:32:52.715047+00:00",
+      "checkedAt": "2026-12-25T08:25:05.156714+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -683,7 +683,7 @@
       "linkStatus": "broken",
       "httpStatus": 403,
       "finalUrl": "https://www.mofa.go.jp/p_pd/ep/page22e_000676.html",
-      "checkedAt": "2026-12-24T08:33:06.525789+00:00",
+      "checkedAt": "2026-12-25T08:25:24.093393+00:00",
       "scannedDeadline": null,
       "note": ""
     },
@@ -693,7 +693,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://worldforumforartandculture.com",
-      "checkedAt": "2026-12-24T08:32:59.343079+00:00",
+      "checkedAt": "2026-12-25T08:25:17.085880+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -703,7 +703,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.johnlockeinstitute.com/",
-      "checkedAt": "2026-12-24T08:33:03.371938+00:00",
+      "checkedAt": "2026-12-25T08:25:21.008809+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -713,7 +713,7 @@
       "linkStatus": "unreachable",
       "httpStatus": 0,
       "finalUrl": "https://kalautsav.in",
-      "checkedAt": "2026-12-24T08:32:56.949229+00:00",
+      "checkedAt": "2026-12-25T08:25:14.089727+00:00",
       "scannedDeadline": null,
       "note": "TimeoutError: "
     },
@@ -723,9 +723,9 @@
       "linkStatus": "unreachable",
       "httpStatus": 0,
       "finalUrl": "https://ssp.karnataka.gov.in/homepage/Schemes",
-      "checkedAt": "2026-12-24T08:33:43.186716+00:00",
+      "checkedAt": "2026-12-25T08:25:41.584073+00:00",
       "scannedDeadline": null,
-      "note": "TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://ssp.karnataka.gov.in/homepage/Schemes\", waiting until \"domcontentloaded\"\n"
+      "note": "TimeoutError: "
     },
     {
       "id": "khelo-india-youth-games",
@@ -733,7 +733,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.kheloindia.gov.in/",
-      "checkedAt": "2026-12-24T08:33:18.395932+00:00",
+      "checkedAt": "2026-12-25T08:25:34.581155+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -743,7 +743,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://innovateindia.mygov.in/",
-      "checkedAt": "2026-12-24T08:33:03.553922+00:00",
+      "checkedAt": "2026-12-25T08:25:21.326624+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -753,7 +753,7 @@
       "linkStatus": "unreachable",
       "httpStatus": 0,
       "finalUrl": "http://nationalbalbhavan.nic.in",
-      "checkedAt": "2026-12-24T08:33:07.112863+00:00",
+      "checkedAt": "2026-12-25T08:25:25.313431+00:00",
       "scannedDeadline": null,
       "note": "TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"http://nationalbalbhavan.nic.in/\", waiting until \"domcontentloaded\"\n"
     },
@@ -763,7 +763,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://sangeetnatak.gov.in/",
-      "checkedAt": "2026-12-24T08:33:00.997647+00:00",
+      "checkedAt": "2026-12-25T08:25:18.776563+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -773,7 +773,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://mybharat.gov.in/",
-      "checkedAt": "2026-12-24T08:32:53.783233+00:00",
+      "checkedAt": "2026-12-25T08:25:06.470575+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -783,7 +783,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://ncert.nic.in/",
-      "checkedAt": "2026-12-24T08:33:21.303285+00:00",
+      "checkedAt": "2026-12-25T08:25:37.422678+00:00",
       "scannedDeadline": "6 March 2026",
       "note": "Official page states deadline 6 March 2026. Catalog says April 30, 2027."
     },
@@ -793,7 +793,7 @@
       "linkStatus": "broken",
       "httpStatus": 403,
       "finalUrl": "https://www.nytimes.com/spotlight/learning-student-contests",
-      "checkedAt": "2026-12-24T08:33:04.411486+00:00",
+      "checkedAt": "2026-12-25T08:25:23.134098+00:00",
       "scannedDeadline": null,
       "note": ""
     },
@@ -803,7 +803,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.nffty.org/",
-      "checkedAt": "2026-12-24T08:32:55.747175+00:00",
+      "checkedAt": "2026-12-25T08:25:11.613958+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -813,7 +813,7 @@
       "linkStatus": "broken",
       "httpStatus": 403,
       "finalUrl": "https://www.dsel-education.gov.in/offerings/schemes-and-services/details/national-means-cum-merit-scholarship-scheme-IzNyYTMtQWa",
-      "checkedAt": "2026-12-24T08:33:28.095151+00:00",
+      "checkedAt": "2026-12-25T08:25:39.174627+00:00",
       "scannedDeadline": null,
       "note": ""
     },
@@ -823,7 +823,7 @@
       "linkStatus": "unreachable",
       "httpStatus": 0,
       "finalUrl": "https://nsd.gov.in",
-      "checkedAt": "2026-12-24T08:32:56.792639+00:00",
+      "checkedAt": "2026-12-25T08:25:13.799812+00:00",
       "scannedDeadline": null,
       "note": "TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://nsd.gov.in/\", waiting until \"domcontentloaded\"\n"
     },
@@ -833,7 +833,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://iapt.org.in/",
-      "checkedAt": "2026-12-24T08:32:42.564943+00:00",
+      "checkedAt": "2026-12-25T08:24:57.199514+00:00",
       "scannedDeadline": "16 September 2026",
       "note": "Official page states deadline 16 September 2026. Catalog says September 14, 2026."
     },
@@ -843,7 +843,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://iapt.org.in/",
-      "checkedAt": "2026-12-24T08:32:40.800500+00:00",
+      "checkedAt": "2026-12-25T08:24:56.388100+00:00",
       "scannedDeadline": "16 September 2026",
       "note": "Official page states deadline 16 September 2026. Catalog says September 14, 2026."
     },
@@ -853,7 +853,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://iapt.org.in/",
-      "checkedAt": "2026-12-24T08:32:37.267146+00:00",
+      "checkedAt": "2026-12-25T08:24:56.371106+00:00",
       "scannedDeadline": "16 September 2026",
       "note": "Official page states deadline 16 September 2026. Catalog says September 14, 2026."
     },
@@ -863,7 +863,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://olympiads.hbcse.tifr.res.in/",
-      "checkedAt": "2026-12-24T08:32:35.406002+00:00",
+      "checkedAt": "2026-12-25T08:24:52.908333+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -873,7 +873,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://iapt.org.in/",
-      "checkedAt": "2026-12-24T08:32:35.590628+00:00",
+      "checkedAt": "2026-12-25T08:24:54.828677+00:00",
       "scannedDeadline": "16 September 2026",
       "note": "Official page states deadline 16 September 2026. Catalog says September 14, 2026."
     },
@@ -883,7 +883,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://innovateindia.mygov.in/ppc-2021/",
-      "checkedAt": "2026-12-24T08:33:04.034983+00:00",
+      "checkedAt": "2026-12-25T08:25:21.811050+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -893,7 +893,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://scholarships.gov.in/",
-      "checkedAt": "2026-12-24T08:32:31.928808+00:00",
+      "checkedAt": "2026-12-25T08:24:51.152917+00:00",
       "scannedDeadline": "31 December 2026",
       "note": "Official page states deadline 31 December 2026. Catalog says State-wise (Check NSP portal)."
     },
@@ -903,7 +903,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://scholarships.gov.in/",
-      "checkedAt": "2026-12-24T08:32:31.929629+00:00",
+      "checkedAt": "2026-12-25T08:24:51.153156+00:00",
       "scannedDeadline": "31 December 2026",
       "note": "Official page states deadline 31 December 2026. Catalog says November 30, 2026."
     },
@@ -913,7 +913,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.royalcwsociety.org/",
-      "checkedAt": "2026-12-24T08:33:03.158333+00:00",
+      "checkedAt": "2026-12-25T08:25:20.815647+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -923,7 +923,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.societyforscience.org/isef/",
-      "checkedAt": "2026-12-24T08:32:52.972058+00:00",
+      "checkedAt": "2026-12-25T08:25:05.478846+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -933,7 +933,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.scholarships.reliancefoundation.org/",
-      "checkedAt": "2026-12-24T08:32:31.932100+00:00",
+      "checkedAt": "2026-12-25T08:24:51.155332+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -943,7 +943,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://olympiads.hbcse.tifr.res.in/mathematical-olympiad-2023-2024/",
-      "checkedAt": "2026-12-24T08:32:33.685159+00:00",
+      "checkedAt": "2026-12-25T08:24:52.649985+00:00",
       "scannedDeadline": "12 January 2024",
       "note": "Official page states deadline 12 January 2024. Catalog says Qualified automatically via IOQM."
     },
@@ -953,7 +953,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://ssp.jst.go.jp/en/",
-      "checkedAt": "2026-12-24T08:33:05.681612+00:00",
+      "checkedAt": "2026-12-25T08:25:23.319608+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -963,7 +963,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://sciff.in/",
-      "checkedAt": "2026-12-24T08:32:56.475568+00:00",
+      "checkedAt": "2026-12-25T08:25:13.316570+00:00",
       "scannedDeadline": "15 January 2027",
       "note": "Official page states deadline 15 January 2027. Catalog says September 30, 2026."
     },
@@ -973,7 +973,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://aim.gov.in/pdf/Tinkerpreneur-2024-Brochure.pdf",
-      "checkedAt": "2026-12-24T08:34:16.677906+00:00",
+      "checkedAt": "2026-12-25T08:26:34.904417+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -983,7 +983,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://aim.gov.in/iace-hackathon.php",
-      "checkedAt": "2026-12-24T08:33:10.826857+00:00",
+      "checkedAt": "2026-12-25T08:25:29.211092+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -993,7 +993,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://cbseacademic.nic.in/web_material/Circulars/2026/86_Circular_2026.pdf",
-      "checkedAt": "2026-12-24T08:34:27.667035+00:00",
+      "checkedAt": "2026-12-25T08:26:43.940725+00:00",
       "scannedDeadline": "14 January 2027",
       "note": "Official page responded."
     },
@@ -1003,7 +1003,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://cbseacademic.nic.in/web_material/Circulars/2025/69_Circular_2025.pdf",
-      "checkedAt": "2026-12-24T08:34:25.224420+00:00",
+      "checkedAt": "2026-12-25T08:26:41.671699+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1013,7 +1013,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://cbseacademic.nic.in/web_material/Circulars/2026/74_Circular_2026.pdf",
-      "checkedAt": "2026-12-24T08:34:24.180122+00:00",
+      "checkedAt": "2026-12-25T08:26:40.837408+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1023,7 +1023,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://cbseacademic.nic.in/web_material/Notifications/2026/15_Notification_2026.pdf",
-      "checkedAt": "2026-12-24T08:34:16.370113+00:00",
+      "checkedAt": "2026-12-25T08:26:33.746580+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1033,7 +1033,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://cbseacademic.nic.in/web_material/Circulars/2025/53_Circular_2025.pdf",
-      "checkedAt": "2026-12-24T08:34:25.580148+00:00",
+      "checkedAt": "2026-12-25T08:26:42.193441+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1043,7 +1043,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://cbseacademic.nic.in/web_material/Circulars/2026/79_Circular_2026.pdf",
-      "checkedAt": "2026-12-24T08:34:19.636243+00:00",
+      "checkedAt": "2026-12-25T08:26:36.892617+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1053,7 +1053,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://cbseacademic.nic.in/web_material/Notifications/2025/101_Notification_2025.pdf",
-      "checkedAt": "2026-12-24T08:34:28.373867+00:00",
+      "checkedAt": "2026-12-25T08:26:44.824048+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1063,7 +1063,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://cbseacademic.nic.in/web_material/Circulars/2025/16_Circular_2025.pdf",
-      "checkedAt": "2026-12-24T08:34:25.314104+00:00",
+      "checkedAt": "2026-12-25T08:26:41.931916+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1073,7 +1073,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://cbseacademic.nic.in/web_material/Circulars/2026/62_Circular_2026.pdf",
-      "checkedAt": "2026-12-24T08:34:29.161171+00:00",
+      "checkedAt": "2026-12-25T08:26:45.534945+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1083,7 +1083,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://cbseacademic.nic.in/web_material/Circulars/2026/67_Circular_2026.pdf",
-      "checkedAt": "2026-12-24T08:34:25.065480+00:00",
+      "checkedAt": "2026-12-25T08:26:41.424998+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1093,7 +1093,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://cbseacademic.nic.in/web_material/Circulars/2025/40_Circular_2025.pdf",
-      "checkedAt": "2026-12-24T08:34:23.831666+00:00",
+      "checkedAt": "2026-12-25T08:26:40.260258+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1103,7 +1103,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://cbseacademic.nic.in/web_material/Circulars/2025/05_Circular_2025.pdf",
-      "checkedAt": "2026-12-24T08:34:28.866470+00:00",
+      "checkedAt": "2026-12-25T08:26:45.082195+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1113,7 +1113,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://cbseacademic.nic.in/web_material/Circulars/2025/54_Circular_2025.pdf",
-      "checkedAt": "2026-12-24T08:34:15.144680+00:00",
+      "checkedAt": "2026-12-25T08:26:32.852706+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1123,7 +1123,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://cbseacademic.nic.in/web_material/Circulars/2026/40_Circular_2026.pdf",
-      "checkedAt": "2026-12-24T08:33:12.619407+00:00",
+      "checkedAt": "2026-12-25T08:25:30.185695+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1133,7 +1133,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://cbseacademic.nic.in/web_material/Notifications/2026/57_Notification_2026.pdf",
-      "checkedAt": "2026-12-24T08:34:23.461093+00:00",
+      "checkedAt": "2026-12-25T08:26:40.056906+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1143,7 +1143,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://cbseacademic.nic.in/web_material/Circulars/2025/80_Circular_2025.pdf",
-      "checkedAt": "2026-12-24T08:34:29.451495+00:00",
+      "checkedAt": "2026-12-25T08:26:45.570182+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1153,7 +1153,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://cbseacademic.nic.in/web_material/Circulars/2025/35_Circular_2025.pdf",
-      "checkedAt": "2026-12-24T08:34:10.089226+00:00",
+      "checkedAt": "2026-12-25T08:26:26.403645+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1163,7 +1163,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://ciet.ncert.gov.in/AICEeCC",
-      "checkedAt": "2026-12-24T08:34:08.806689+00:00",
+      "checkedAt": "2026-12-25T08:26:26.095441+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1173,7 +1173,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.crestolympiads.com/green-olympiad-gwo",
-      "checkedAt": "2026-12-24T08:34:18.190857+00:00",
+      "checkedAt": "2026-12-25T08:26:35.125476+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1183,7 +1183,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.crestolympiads.com/inspiring-stories",
-      "checkedAt": "2026-12-24T08:34:22.561580+00:00",
+      "checkedAt": "2026-12-25T08:26:39.731195+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1193,7 +1193,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.crestolympiads.com/maths-olympiad-cmo",
-      "checkedAt": "2026-12-24T08:34:17.872018+00:00",
+      "checkedAt": "2026-12-25T08:26:34.922622+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1203,7 +1203,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.inspireawards-dst.gov.in/UserP/award.aspx",
-      "checkedAt": "2026-12-24T08:34:15.438311+00:00",
+      "checkedAt": "2026-12-25T08:26:33.404724+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1213,7 +1213,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://neindiabroadcast.com/2026/10/15/from-classroom-ideas-to-market-ready-innovations-62-young-minds-felicitated-at-inspire-manaks-12th-nlepc/",
-      "checkedAt": "2026-12-24T08:34:26.669997+00:00",
+      "checkedAt": "2026-12-25T08:26:43.478000+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1223,7 +1223,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.inspireawards-dst.gov.in/download/updates/SAKURA-Ltr-2026.pdf",
-      "checkedAt": "2026-12-24T08:34:22.153895+00:00",
+      "checkedAt": "2026-12-25T08:26:39.678282+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1233,7 +1233,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://jso.indapt.org.in/",
-      "checkedAt": "2026-12-24T08:34:18.687730+00:00",
+      "checkedAt": "2026-12-25T08:26:35.939341+00:00",
       "scannedDeadline": "10 December 2026",
       "note": "Official page responded."
     },
@@ -1243,7 +1243,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.isro.gov.in/ISRO_Robotics_Challenge_URSC_2026.html",
-      "checkedAt": "2026-12-24T08:33:10.482995+00:00",
+      "checkedAt": "2026-12-25T08:25:28.792752+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1253,7 +1253,7 @@
       "linkStatus": "unreachable",
       "httpStatus": 0,
       "finalUrl": "https://ssp.postmatric.karnataka.gov.in",
-      "checkedAt": "2026-12-24T08:34:21.572769+00:00",
+      "checkedAt": "2026-12-25T08:26:38.051656+00:00",
       "scannedDeadline": null,
       "note": "TimeoutError: Page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://ssp.postmatric.karnataka.gov.in/\", waiting until \"domcontentloaded\"\n"
     },
@@ -1263,7 +1263,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://megeducation.gov.in/dhte/notices_and_circulars/2026/ADVT%20State%20Merit,%20Book%20Grant,%20Free%20studentship,%20PG.,%20Border%202026-27.pdf",
-      "checkedAt": "2026-12-24T08:34:27.994062+00:00",
+      "checkedAt": "2026-12-25T08:26:44.634597+00:00",
       "scannedDeadline": "8 January 2027",
       "note": "Official page responded."
     },
@@ -1273,7 +1273,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://scholarships.gov.in:443/",
-      "checkedAt": "2026-12-24T08:34:21.710553+00:00",
+      "checkedAt": "2026-12-25T08:26:38.337028+00:00",
       "scannedDeadline": "31 December 2026",
       "note": "Official page states deadline 31 December 2026. Catalog says 30 November 2026."
     },
@@ -1283,7 +1283,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://megeducation.gov.in/edu_dept/notices_and_circulars/2025/Notification%20CISL.pdf",
-      "checkedAt": "2026-12-24T08:34:14.261782+00:00",
+      "checkedAt": "2026-12-25T08:26:30.920806+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1293,7 +1293,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://mybharat.gov.in/vo/pages/event_detail?event_name=World-Digital-Detox-Day-National-Essay-Writing-Competition-2027&key=182242319182",
-      "checkedAt": "2026-12-24T08:34:31.643810+00:00",
+      "checkedAt": "2026-12-25T08:26:47.660205+00:00",
       "scannedDeadline": "1 March 2027",
       "note": "Official page responded."
     },
@@ -1303,7 +1303,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.mygov.in/task/science-next-kal-ke-sapne-aaj-ki-khoj-poster-competition",
-      "checkedAt": "2026-12-24T08:34:29.930287+00:00",
+      "checkedAt": "2026-12-25T08:26:46.139371+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1313,7 +1313,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.mygov.in/task/essay-competition-viksit-bharat-%E2%80%93-samarthya-aur-sankalp",
-      "checkedAt": "2026-12-24T08:33:15.837236+00:00",
+      "checkedAt": "2026-12-25T08:25:32.753460+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1323,7 +1323,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.mygov.in/task/painting-contest-samarth-bharat-viksit-bharat",
-      "checkedAt": "2026-12-24T08:33:17.880576+00:00",
+      "checkedAt": "2026-12-25T08:25:33.823478+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1333,7 +1333,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.mygov.in/",
-      "checkedAt": "2026-12-24T08:34:23.051682+00:00",
+      "checkedAt": "2026-12-25T08:26:39.764961+00:00",
       "scannedDeadline": "14 April 2027",
       "note": "Official page states deadline 14 April 2027. Catalog says 5 December 2026."
     },
@@ -1343,7 +1343,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://ncert.nic.in/pdf/announcement/YogaCompetition_scheme_guidelines.pdf",
-      "checkedAt": "2026-12-24T08:34:27.726767+00:00",
+      "checkedAt": "2026-12-25T08:26:44.160051+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1353,7 +1353,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://ncert.nic.in/national-talent-examination.php?ln=en",
-      "checkedAt": "2026-12-24T08:33:08.704908+00:00",
+      "checkedAt": "2026-12-25T08:25:26.275685+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1363,7 +1363,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.nffty.org/community-partners",
-      "checkedAt": "2026-12-24T08:34:14.817329+00:00",
+      "checkedAt": "2026-12-25T08:26:32.224775+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1373,7 +1373,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.nffty.org/educators-films",
-      "checkedAt": "2026-12-24T08:34:08.270488+00:00",
+      "checkedAt": "2026-12-25T08:26:25.309862+00:00",
       "scannedDeadline": "11 December 2026",
       "note": "Official page responded."
     },
@@ -1383,7 +1383,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.nffty.org/frequently-asked-questions",
-      "checkedAt": "2026-12-24T08:34:31.243884+00:00",
+      "checkedAt": "2026-12-25T08:26:46.197801+00:00",
       "scannedDeadline": "11 December 2026",
       "note": "Official page responded."
     },
@@ -1393,7 +1393,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.nffty.org/pitch",
-      "checkedAt": "2026-12-24T08:33:58.895073+00:00",
+      "checkedAt": "2026-12-25T08:26:16.023420+00:00",
       "scannedDeadline": "22 January 2027",
       "note": "Official page responded."
     },
@@ -1403,7 +1403,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://youngarts.org/discipline/film/",
-      "checkedAt": "2026-12-24T08:33:58.985940+00:00",
+      "checkedAt": "2026-12-25T08:26:16.357935+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1413,7 +1413,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.nffty.org/educators-films",
-      "checkedAt": "2026-12-24T08:34:29.761168+00:00",
+      "checkedAt": "2026-12-25T08:26:45.872000+00:00",
       "scannedDeadline": "11 December 2026",
       "note": "Official page responded."
     },
@@ -1423,7 +1423,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.oxford-union.org/join",
-      "checkedAt": "2026-12-24T08:34:08.363521+00:00",
+      "checkedAt": "2026-12-25T08:26:25.571837+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1433,7 +1433,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.oxford-union.org/event-6867123",
-      "checkedAt": "2026-12-24T08:34:14.308111+00:00",
+      "checkedAt": "2026-12-25T08:26:31.488524+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1443,7 +1443,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://schooledn.py.gov.in/ssarmsa/pdf/SHS-LETTERWRITING-COMP.pdf",
-      "checkedAt": "2026-12-24T08:33:15.169369+00:00",
+      "checkedAt": "2026-12-25T08:25:30.706597+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1453,7 +1453,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://schooledn.py.gov.in/ssarmsa/pdf/SamShiksha.pdf",
-      "checkedAt": "2026-12-24T08:34:14.030667+00:00",
+      "checkedAt": "2026-12-25T08:26:30.776850+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1463,7 +1463,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://schooledn.py.gov.in/ssarmsa/pdf/KU%202023%20Circular-Guidelines.pdf",
-      "checkedAt": "2026-12-24T08:34:14.499159+00:00",
+      "checkedAt": "2026-12-25T08:26:31.688041+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1473,7 +1473,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://schooledn.py.gov.in/ssarmsa/pdf/KALA%20UTSAV-2019.pdf",
-      "checkedAt": "2026-12-24T08:34:14.523110+00:00",
+      "checkedAt": "2026-12-25T08:26:31.997946+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1483,7 +1483,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://schooledn.py.gov.in/ssarmsa/pdf/KU%202025%20-%20District%20level%20result.pdf",
-      "checkedAt": "2026-12-24T08:34:11.015979+00:00",
+      "checkedAt": "2026-12-25T08:26:27.878144+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1493,7 +1493,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "http://download.ssapunjab.org/sub/instructions/2025/July/LetterregardingMathoOlympiadIMO(InternationalMathOlympiad2025SCERT.pdf",
-      "checkedAt": "2026-12-24T08:34:18.634563+00:00",
+      "checkedAt": "2026-12-25T08:26:35.338287+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1503,7 +1503,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "http://download.ssapunjab.org/sub/instructions/2026/January/Regarding%20the%20organisation%20of%20Quiz%20Competitions%20under%20NSQF%20for%2012th%20Class%20Students%20in%20the%20year%202025-26..pdf",
-      "checkedAt": "2026-12-24T08:34:19.880761+00:00",
+      "checkedAt": "2026-12-25T08:26:38.043895+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1513,7 +1513,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "http://download.ssapunjab.org/sub/instructions/2017/April/3.PRE_MATRIC_SCHOLARSHIP_FOR_OBC_STUDENTS.pdf",
-      "checkedAt": "2026-12-24T08:34:26.078700+00:00",
+      "checkedAt": "2026-12-25T08:26:42.684504+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1523,7 +1523,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "http://download.ssapunjab.org/sub/instructions/2017/April/2.PRE_MATRIC_SCHOLARSHIP_TO_CHILDREN_OF_THOSE_PARENTS_ENGAGED_IN_UNCLEAN_OCCUPATIONS.pdf",
-      "checkedAt": "2026-12-24T08:34:25.761666+00:00",
+      "checkedAt": "2026-12-25T08:26:42.481919+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1533,7 +1533,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://sofworld.org/about-science-olympiad-foundation-sof",
-      "checkedAt": "2026-12-24T08:34:18.922206+00:00",
+      "checkedAt": "2026-12-25T08:26:36.177134+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1543,7 +1543,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.tatabuildingindia.com/essay-competition",
-      "checkedAt": "2026-12-24T08:34:31.274556+00:00",
+      "checkedAt": "2026-12-25T08:26:46.266301+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1553,7 +1553,7 @@
       "linkStatus": "broken",
       "httpStatus": 403,
       "finalUrl": "https://telanganaepass.cgg.gov.in/OverseasLinks.do",
-      "checkedAt": "2026-12-24T08:34:25.702222+00:00",
+      "checkedAt": "2026-12-25T08:26:42.376270+00:00",
       "scannedDeadline": null,
       "note": ""
     },
@@ -1563,7 +1563,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.trinitycollege.com/qualifications/music/theory/digital-music-theory",
-      "checkedAt": "2026-12-24T08:34:13.947804+00:00",
+      "checkedAt": "2026-12-25T08:26:30.759729+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1573,7 +1573,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.trinitycollege.com/about-us/success-stories/sam",
-      "checkedAt": "2026-12-24T08:34:14.948638+00:00",
+      "checkedAt": "2026-12-25T08:26:32.545954+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1583,7 +1583,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.trinitycollege.com/qualifications/music/theory",
-      "checkedAt": "2026-12-24T08:34:13.507714+00:00",
+      "checkedAt": "2026-12-25T08:26:30.051237+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1593,7 +1593,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.trinitycollege.com/qualifications/music/theory/free-ebook",
-      "checkedAt": "2026-12-24T08:34:13.842896+00:00",
+      "checkedAt": "2026-12-25T08:26:30.522528+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1603,7 +1603,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.trinitycollege.com/resource?id=10710",
-      "checkedAt": "2026-12-24T08:34:12.419837+00:00",
+      "checkedAt": "2026-12-25T08:26:28.464838+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1613,7 +1613,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.trinitycollege.com/qualifications/digital/digital-grades-diplomas/record",
-      "checkedAt": "2026-12-24T08:34:10.587544+00:00",
+      "checkedAt": "2026-12-25T08:26:27.248131+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1623,7 +1623,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.trinitycollege.com/qualifications/music",
-      "checkedAt": "2026-12-24T08:34:13.386761+00:00",
+      "checkedAt": "2026-12-25T08:26:29.881514+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1633,7 +1633,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://sgfi.org.in/",
-      "checkedAt": "2026-12-24T08:33:26.784176+00:00",
+      "checkedAt": "2026-12-25T08:25:37.692806+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1643,7 +1643,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://childrensbooktrust.com/",
-      "checkedAt": "2026-12-24T08:33:03.416130+00:00",
+      "checkedAt": "2026-12-25T08:25:21.193749+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1653,7 +1653,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.silverzone.org/",
-      "checkedAt": "2026-12-24T08:32:51.978679+00:00",
+      "checkedAt": "2026-12-25T08:25:04.125133+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1663,7 +1663,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://sofworld.org/",
-      "checkedAt": "2026-12-24T08:32:50.196556+00:00",
+      "checkedAt": "2026-12-25T08:25:01.354466+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1673,7 +1673,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.tatabuildingindia.com/",
-      "checkedAt": "2026-12-24T08:33:04.174574+00:00",
+      "checkedAt": "2026-12-25T08:25:22.785484+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1683,7 +1683,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.buddy4study.com/page/the-tata-capital-pankh-scholarship-programme",
-      "checkedAt": "2026-12-24T08:33:44.825770+00:00",
+      "checkedAt": "2026-12-25T08:26:00.988879+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1693,7 +1693,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.toyotabharat.com/dream-car-contest/",
-      "checkedAt": "2026-12-24T08:33:02.552277+00:00",
+      "checkedAt": "2026-12-25T08:25:20.615379+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1703,7 +1703,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.trinitycollege.com/",
-      "checkedAt": "2026-12-24T08:33:00.077831+00:00",
+      "checkedAt": "2026-12-25T08:25:17.688861+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1713,7 +1713,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.sonyliv.com/",
-      "checkedAt": "2026-12-24T08:32:56.929874+00:00",
+      "checkedAt": "2026-12-25T08:25:14.048231+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1723,7 +1723,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.unifiedcouncil.com/about-uimo.html",
-      "checkedAt": "2026-12-24T08:33:43.944679+00:00",
+      "checkedAt": "2026-12-25T08:25:58.750384+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1733,7 +1733,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.vidyasaarathi.co.in/Vidyasaarathi/",
-      "checkedAt": "2026-12-24T08:32:31.930369+00:00",
+      "checkedAt": "2026-12-25T08:24:51.153394+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1743,7 +1743,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://worldofdance.com/",
-      "checkedAt": "2026-12-24T08:32:57.779473+00:00",
+      "checkedAt": "2026-12-25T08:25:15.224033+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1753,7 +1753,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://scholarscup.org/",
-      "checkedAt": "2026-12-24T08:32:54.916421+00:00",
+      "checkedAt": "2026-12-25T08:25:10.089696+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1763,7 +1763,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://schoolsdebate.com/",
-      "checkedAt": "2026-12-24T08:32:54.248807+00:00",
+      "checkedAt": "2026-12-25T08:25:07.804054+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1773,7 +1773,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://www.yesprograms.org/",
-      "checkedAt": "2026-12-24T08:33:06.477611+00:00",
+      "checkedAt": "2026-12-25T08:25:23.844175+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     },
@@ -1783,7 +1783,7 @@
       "linkStatus": "ok",
       "httpStatus": 200,
       "finalUrl": "https://ymun.org/",
-      "checkedAt": "2026-12-24T08:32:55.417547+00:00",
+      "checkedAt": "2026-12-25T08:25:10.986251+00:00",
       "scannedDeadline": null,
       "note": "Official page responded."
     }
